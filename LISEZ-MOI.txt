@@ -1,0 +1,27 @@
+PAPYRUS SRL - SALLE D'ENTRAÎNEMENT
+==================================
+
+L'application fonctionne SANS INTERNET, de deux façons.
+
+A. INSTALLÉE SUR TON APPAREIL (iPad, Chromebook, ordinateur) - conseillé
+   1. Une seule fois, AVEC internet, ouvre : https://prof-cfrancois.github.io/papyrus/
+      (ou scanne le QR code de l'affiche).
+   2. Installe l'icône :
+      - iPad (Safari) : bouton Partager, puis « Sur l'écran d'accueil », puis « Ajouter ».
+      - Chromebook, Windows, Linux (Chrome ou Edge) : icône « Installer » à droite de la barre d'adresse.
+      - Mac (Safari) : menu Fichier, puis « Ajouter au Dock ».
+   3. Ouvre toujours Papyrus par son icône. Ta progression est enregistrée automatiquement sur l'appareil.
+
+B. SUR UNE CLÉ USB (ordinateur seulement)
+   Double-clique sur le fichier « papyrus.html » de la clé.
+
+CHANGER D'APPAREIL (iPad en classe, PC à la maison…)
+   - En fin de séance : bouton « 💾 Ma sauvegarde » puis « Sauvegarder ma progression ».
+     Garde le fichier « Papyrus-(ton prénom)-sauvegarde.json » (clé USB, mail, Teams, AirDrop…).
+   - Sur l'autre appareil : « 💾 Ma sauvegarde » puis « Reprendre ma progression », et choisis ce fichier.
+   - Sur un nouvel appareil, tu peux aussi cliquer sur « 📂 J'ai déjà une sauvegarde » dès l'introduction.
+
+SANS INTERNET, deux choses ne fonctionnent pas :
+   - le correcteur d'orthographe de « Relire mon e-mail »
+     (les conseils de présentation de l'e-mail restent disponibles) ;
+   - les liens vers les textes officiels dans « Réglementation ».
