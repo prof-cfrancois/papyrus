@@ -1,9 +1,9 @@
 /* Papyrus SRL – mémoire hors connexion.
    Changer CACHE à chaque nouvelle version : les appareils téléchargent alors la mise à jour. */
-const CACHE = 'papyrus-v39';
+const CACHE = 'papyrus-v41';
 const FILES = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png'];
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './apple-touch-icon.png', './favicon-32.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, {cache: 'reload'})))));

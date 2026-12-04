@@ -537,6 +537,141 @@ body.tutomode #btnRev,body.tutomode .work > .actions .b-s{display:none}
 .unitbox .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#475569;font-size:13px;pointer-events:none}
 footer{text-align:center;color:var(--lt);font-size:11px;padding:10px 14px 20px}
 @media print{header,.stepper,.actions,.drawer,.shade,footer,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none;border:none}}
+/* ===================== VERSION A : carte de compétences, boucle, tableur, fiches ===================== */
+.amap .amh{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.amsub{font-weight:600;font-size:12.5px;color:var(--mut);margin-left:6px}
+.amstat{background:var(--gbg);border:1px solid var(--gbd);border-radius:12px;padding:8px 14px;text-align:center;color:#14532d;min-width:110px}
+.amstat b{font-size:26px}.amstat small{display:block;font-size:11px}
+.amnext{margin:10px 0;padding:9px 12px;border-radius:10px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.amnext.good{background:var(--okbg);border-color:#a7f3d0;color:#065f46}
+.amnext .btn{margin-left:auto}.amu{color:var(--mut);font-size:12px}
+.aunits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.aunit{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.aunit.udone{border-color:var(--gbd);background:var(--gbg)}
+.aunit.soon{background:var(--sub);opacity:.75}
+.aunit.u0{background:#f8fafc}
+.aunit p{font-size:12px;color:var(--mut)}
+.auh{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.aun{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex-shrink:0}
+.acm{font-size:10.5px;color:var(--mut);margin-left:auto;font-weight:700}
+.aopt{font-size:10.5px;background:var(--warnbg);border:1px solid var(--warnbd);color:var(--warn);border-radius:6px;padding:1px 6px}
+.asoon{font-size:12px;color:var(--mut);font-weight:700}
+.ask{display:flex;flex-direction:column;gap:4px}
+.askrow{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 8px;font-size:12.5px;text-align:left;cursor:pointer;min-height:40px}
+.askrow:hover{border-color:var(--g)}
+.askrow .ast{flex:1}
+.askrow.s-ok{background:var(--okbg);border-color:#a7f3d0}.askrow.s-rem{background:var(--warnbg);border-color:var(--warnbd)}.askrow.s-flag{background:var(--kobg);border-color:#fecaca}.askrow.s-test{background:#eef2ff;border-color:#c7d2fe}
+.asi{width:18px;text-align:center}
+.auf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;flex-wrap:wrap}
+.aprog{font-size:12px;font-weight:800;color:var(--mut)}.aok{font-size:12px;color:var(--ok);font-weight:700}
+.alv{display:inline-block;min-width:30px;text-align:center;font-weight:800;font-size:11.5px;border-radius:7px;padding:2px 6px;background:#e2e8f0;color:#334155}
+.alv.lTB{background:#059669;color:#fff}.alv.lB{background:#16a34a;color:#fff}.alv.lS{background:#84cc16;color:#1a2e05}.alv.lI{background:#f59e0b;color:#fff}.alv.lTI{background:#dc2626;color:#fff}
+.alock{opacity:.8}
+/* page compétence */
+.askill .ahead{display:flex;gap:12px;align-items:flex-start}
+.ahtit small{color:var(--mut);font-weight:700}
+.achips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag.s-ok{background:var(--okbg);border-color:#a7f3d0;color:#065f46}.tag.s-rem{background:var(--warnbg);color:var(--warn)}.tag.s-flag{background:var(--kobg);color:var(--ko)}
+.aobj{margin:10px 0;font-size:13.5px}
+.aphases{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:10px 0 12px}
+.aphases i{color:var(--lt);font-style:normal}
+.aph{border:1px solid var(--line2);background:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12.5px;cursor:pointer;display:inline-flex;gap:5px;align-items:center;min-height:38px}
+.aph.cur{border-color:var(--g);box-shadow:0 0 0 2px var(--gbd)}
+.aph.done{background:var(--gbg);border-color:var(--gbd)}
+.aph.lock{opacity:.5}
+.aph small{font-weight:600;color:var(--mut)}
+.alesson,.aapply,.aremed{display:flex;gap:14px;align-items:flex-start}
+.amarc{width:92px;flex-shrink:0;text-align:center;font-size:12.5px}
+.amarc svg{width:84px;height:84px;display:block;margin:0 auto 2px}
+.amarc small{display:block;color:var(--mut)}
+.abub{flex:1;background:#fff;border:2px solid var(--gbd);border-radius:14px;padding:14px 16px;position:relative}
+.abub:before{content:'';position:absolute;left:-10px;top:26px;border:9px solid transparent;border-right-color:var(--gbd);border-left:0}
+.abt{font-size:12.5px;color:var(--mut);margin-bottom:6px}.abt b{color:var(--ink);font-size:15px}
+.abx{font-size:15px;line-height:1.6}.abx ul,.abx ol{padding-left:22px;margin:4px 0}
+.lform{margin:8px 0;padding:8px 12px;background:#fefce8;border:1px dashed #facc15;border-radius:8px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.adots{display:flex;gap:6px;margin:12px 0 4px}
+.adots span{width:11px;height:11px;border-radius:50%;background:#e2e8f0;cursor:pointer}.adots span.past{background:var(--gbd)}.adots span.on{background:var(--g)}
+.amemo{margin:12px 0;border:1px solid var(--warnbd);background:var(--warnbg);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.amemo summary{cursor:pointer;font-weight:800}.amemo ul,.amemo ol{padding-left:20px;margin-top:6px}
+.aexh{font-size:13px;background:var(--sub);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10px}
+.aexh.atest{background:#eef2ff;border-color:#c7d2fe}
+.aq{font-size:14.5px;line-height:1.55;margin-bottom:10px}
+.aq .mail{margin-top:8px;max-width:720px}
+.atbl{margin:8px 0;max-width:760px}
+.afields .frow label{font-weight:600}
+.ahint{display:block;color:#92400e;font-weight:500;font-size:12px;margin-top:3px}
+.afb{font-size:12px;color:#7f1d1d;margin-top:3px}.afb:empty{display:none}
+.amoney{display:inline-flex;align-items:center;gap:4px;width:100%}
+.amoney .fld{flex:1;min-width:0}
+.acalc{border:1px solid var(--line2);background:#fff;border-radius:8px;min-width:38px;min-height:36px;cursor:pointer}
+.aeu{color:var(--mut);font-weight:700}
+.fld.rev{border-color:var(--blue);background:var(--bluebg)}
+.aex{margin-top:6px;line-height:1.6}
+.atbar{display:flex;gap:5px;margin-bottom:10px}.atbar span{flex:1;height:7px;border-radius:9px;background:#e2e8f0}.atbar span.past{background:var(--g)}.atbar span.on{background:var(--blue)}
+.ares{display:flex;gap:14px;align-items:center;border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.arl{font-size:30px;font-weight:900;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.ares.lTB .arl{background:#059669}.ares.lB .arl{background:#16a34a}.ares.lS .arl{background:#84cc16;color:#1a2e05}.ares.lI .arl{background:#f59e0b}.ares.lTI .arl{background:#dc2626}
+.adet{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}.adet summary{cursor:pointer;font-weight:700}
+.agrid td{vertical-align:top}.algc{white-space:nowrap}
+.aerr{margin-top:6px;padding-left:20px;font-size:14px}
+.aremsteps{display:flex;flex-direction:column;gap:8px}
+.ars{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.ars.off{opacity:.55}
+@media(max-width:700px){.alesson,.aapply,.aremed{flex-direction:column}.amarc{width:auto;display:flex;gap:8px;align-items:center}.amarc svg{width:48px;height:48px;margin:0}.abub:before{display:none}.amap .amh{flex-direction:column}}
+/* mini-tableur */
+.shx{border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
+.shbar{display:flex;align-items:center;gap:6px;padding:6px;background:#f1f5f9;border-bottom:1px solid var(--line2)}
+.shname{min-width:44px;text-align:center;font-weight:800;font-family:ui-monospace,Menlo,monospace;background:#fff;border:1px solid var(--line2);border-radius:6px;padding:6px 4px}
+.shfx{font-style:italic;font-weight:800;color:var(--mut)}
+.shin{flex:1;min-width:0;border:1px solid var(--line2);border-radius:6px;padding:8px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.shin[readonly]{background:#f8fafc;color:var(--mut)}
+.shok{padding:7px 12px}
+.shscroll{overflow:auto;max-width:100%}
+table.shg{border-collapse:collapse;font-size:13px;user-select:none}
+table.shg th{background:#f1f5f9;color:#475569;font-weight:700;border:1px solid #d9dee5;padding:4px 6px;min-width:34px;font-size:12px}
+table.shg td{border:1px solid #e2e8f0;padding:0;height:32px;min-width:90px;cursor:cell;position:relative}
+table.shg td .shv{display:block;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.shg td.nm .shv{text-align:right;font-family:ui-monospace,Menlo,monospace}
+table.shg td.lk{background:#f8fafc;color:#334155}
+table.shg td.bd{font-weight:700}
+table.shg td.tg{background:#fef9c3}
+table.shg td.ok{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}
+table.shg td.ko{background:var(--kobg);box-shadow:inset 0 0 0 2px var(--ko)}
+table.shg td.rev{background:var(--bluebg);box-shadow:inset 0 0 0 2px var(--blue)}
+table.shg td.sel{box-shadow:inset 0 0 0 2px var(--g)!important}
+.shtools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);align-items:center}
+.shtools code{background:#f1f5f9;border-radius:4px;padding:1px 4px}
+.shexp{display:flex;gap:6px}.shexp .btn{padding:5px 9px;font-size:12px}
+/* fiches imprimables */
+#printzone{display:none}
+.fi-fpreview{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;max-height:none}
+.fiche{font-size:12.5px;line-height:1.5;color:#111}
+.fiche h1{font-size:20px;margin:2px 0}.fiche h2{font-size:15px;margin:14px 0 6px;border-bottom:2px solid #1f8a3b;color:#14532d;padding-bottom:2px}
+.fiche h3{font-size:13.5px;margin:6px 0 2px}.fiche h4{font-size:13px;margin:8px 0 4px}
+.fi-fhead{display:flex;gap:12px;align-items:center;border-bottom:3px solid #1f8a3b;padding-bottom:6px}.fi-fhead img{height:56px}
+.fi-fname{margin:8px 0;font-size:13px}
+.fi-fl{margin-bottom:6px;break-inside:avoid}.fi-fl ul,.fi-fl ol,.fi-fmemo ul,.fi-fmemo ol{padding-left:20px}
+.fi-fmemo{border:1px solid #fde68a;background:#fffbeb;border-radius:6px;padding:6px 10px}
+.fi-fex{border:1px solid #d1d5db;border-radius:6px;padding:6px 10px;margin-bottom:8px;break-inside:avoid}
+.fi-fex .mail{box-shadow:none}.fi-fex .paper{box-shadow:none}
+.fi-fans{width:100%;border-collapse:collapse;margin-top:6px}.fi-fans td{border:1px solid #d1d5db;padding:5px 7px;vertical-align:top}.fi-fans td:first-child{width:55%}
+.fi-fblank{height:28px}.fi-fexp{font-weight:700;color:#1e3a8a}.fi-fopts{font-size:11.5px;color:#374151;margin-top:3px}
+.fi-fcor{margin-top:6px;font-size:12px;background:#eff6ff;border-radius:6px;padding:5px 8px}
+.fi-fsh{border-collapse:collapse;margin:6px 0;font-size:11.5px}.fi-fsh th,.fi-fsh td{border:1px solid #9ca3af;padding:3px 6px;min-width:50px}.fi-fsh th{background:#f3f4f6}.fi-fsh td.tg{background:#fef9c3;min-width:110px}
+.fi-fsmall{font-size:11px;color:#4b5563;margin-top:6px}.fi-fsrc{padding-left:18px;font-size:11.5px}
+.fiche table.t th{background:#1f2937}
+.pbreak{page-break-after:always;height:0;border-top:2px dashed #cbd5e1;margin:18px 0}
+@media print{
+ body.printing > *:not(#printzone){display:none!important}
+ body.printing #printzone{display:block!important}
+ body.printing{background:#fff}
+ .fiche{font-size:11pt}.fiche h1{font-size:17pt}
+ .pbreak{border:none;margin:0}
+ .fi-fl,.fi-fex,.fi-fmemo,table{break-inside:avoid}
+}
+.fiche table.t th{background:#e5e7eb;color:#111;border-bottom:2px solid #1f8a3b}
+.fiche h2{break-after:avoid}
+
 </style>
 </head>
 <body>
@@ -548,6 +683,7 @@ footer{text-align:center;color:var(--lt);font-size:11px;padding:10px 14px 20px}
       <button class="btn b-s" onclick="goHome()">🏠 Mes dossiers</button>
       <button class="btn b-s" onclick="openArmoire()">🗄️ Armoire de classement</button>
       <button class="btn b-g" onclick="openFarde()">📁 Ma farde Papyrus</button>
+      <button class="btn b-s" onclick="openTableur()" title="Mini-tableur hors connexion (export Excel)">🧮 Tableur</button>
       <button class="btn b-s" onclick="openSave()" title="Sauvegarder ou reprendre ma progression (clé USB, carte SD)">💾 Ma sauvegarde</button>
     </div>
   </div>
@@ -2001,7 +2137,7 @@ function legalQuestions(s, x){
    SAUVEGARDE SUR CLÉ USB / CARTE SD — fonctionnement hors connexion
    La progression vit dans le navigateur ; l'élève l'emporte dans un petit fichier .json.
    ===================================================================== */
-const SAVE_KEYS = ['papyrus_parcours','papyrus_armoire','papyrus_intro_v2','papyrus_tuto'];
+const SAVE_KEYS = ['papyrus_parcours','papyrus_armoire','papyrus_intro_v2','papyrus_tuto','papyrus_comp','papyrus_tableur'];
 const SAVE_VER = 1;
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); return true; }catch(e){ return false; } }
@@ -2009,7 +2145,7 @@ function savePrenom(){ try{ return (JSON.parse(lsGet('papyrus_intro_v2')||'{}').
 function saveSummary(data){
   let camp=null, arch=null; try{ camp=JSON.parse(data['papyrus_parcours']||'null'); }catch(e){} try{ arch=JSON.parse(data['papyrus_armoire']||'null'); }catch(e){}
   const nd = camp&&camp.res ? camp.res.length : 0, pal = camp ? camp.palier : 1, docs = arch&&arch.items ? Object.keys(arch.items).length : 0;
-  return `palier ${pal} – ${nd} dossier(s) terminé(s) – ${docs} document(s) dans l'armoire`;
+  return `${compSummaryOf(data)} – palier ${pal} du mode défi – ${nd} dossier(s) terminé(s) – ${docs} document(s) dans l'armoire`;
 }
 function openSave(){
   const prenom=savePrenom();
@@ -2285,7 +2421,7 @@ const STEPFN=[step0,step1,step2,step3,step4,step5];
    9. AFFICHAGE DU DOSSIER
    ===================================================================== */
 function noteOf(ratio){ return ratio>=0.95?5:ratio>=0.8?4:ratio>=0.6?3:ratio>=0.45?2:ratio>=0.25?1:0; }
-const NOTE_LAB=['IG','I','F','S','B','TB'];
+const NOTE_LAB=['TI','TI','I','S','B','TB'];
 function unlocked(i){ return i===0 || DOS.steps[i-1].ok || DOS.steps[i-1].revealed; }
 function events(s){
   const ev=[];
@@ -2514,7 +2650,7 @@ function campReport(){
 function showBilan(){
   const s=DOS.s; const notes=DOS.steps.map(t=>t.first);
   const done=notes.filter(n=>n!=null); const moy=done.length?(done.reduce((a,b)=>a+b,0)/done.length):null;
-  $('app').innerHTML=`<div class="card"><h2>📊 Bilan – ${esc(s.titre)}</h2><p class="lead">${esc(s.niveau)}${events(s).length?' • Situations rencontrées : '+events(s).join(', '):''}<br>Notes obtenues au <b>premier essai</b> de chaque étape (TB 5/5 – B 4/5 – S 3/5 – F 2/5 – I 1/5 – IG 0/5).</p>
+  $('app').innerHTML=`<div class="card"><h2>📊 Bilan – ${esc(s.titre)}</h2><p class="lead">${esc(s.niveau)}${events(s).length?' • Situations rencontrées : '+events(s).join(', '):''}<br>Notes obtenues au <b>premier essai</b> de chaque étape (TB 5/5 – B 4/5 – S 3/5 – I 2/5 – TI 0 ou 1/5).</p>
    <table class="t" style="margin-top:10px"><tr><th>Étape</th><th>Note au 1er essai</th><th>Essais</th><th>Correction consultée</th></tr>
    ${STEPS.map((S,j)=>{const t=DOS.steps[j]; return `<tr><td>${S.ic} ${j+1}. ${S.t}</td><td>${t.first!=null?`<span class="note n${t.first}">${NOTE_LAB[t.first]} (${t.first}/5)</span>`:'—'}</td><td>${t.tries}</td><td>${t.revealed?'oui':'non'}</td></tr>`;}).join('')}
    </table>
@@ -2530,7 +2666,7 @@ function goHome(){
     <p class="lead">Tu es stagiaire au service Administration &amp; comptabilité. Traite un dossier de vente complet, de l'e-mail du client jusqu'à la facture, en suivant les procédures de la farde. Chaque dossier est différent : clients, articles, quantités, demandes particulières, consignes du patron, ruptures de stock, problèmes à la livraison… Ta farde est toujours à portée de main (📁). Prends ta calculatrice !</p>
     <div class="flow"><span>📧 Demande de prix</span><i>→</i><span>🧾 Devis</span><i>→</i><span>📨 Commande</span><i>→</i><span>✉️ Accusé de réception</span><i>→</i><span>🚚 Bon de livraison</span><i>→</i><span>💶 Facture</span></div>
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-s" onclick="introStart()">🎬 Revoir l'introduction</button><button class="btn b-s" onclick="openCodeEntry()">🔑 J'ai un code de progression</button></div></div></div></div>
-  ${tutoRequired()?tutoLockCard():campCard()}
+  ${tutoRequired()?tutoLockCard():compMapCard()+defiCard()}
   <div class="g2${tutoRequired()?' lockedg':''}" style="margin-top:14px">
    <div class="dcard guided"><h3>🎓 Formation : mon premier dossier avec Marc</h3><p style="font-size:13px">Marc Dupont, ton tuteur, te guide case par case dans un dossier complet : il te montre, puis vous faites ensemble, puis tu fais seul. Pas de note : on apprend. Durée : 30 à 40 minutes.</p><div><button class="btn b-g" onclick="startTuto()">${tutoGet().done?'🔁 Refaire la formation':'▶ Commencer la formation'}</button>${tutoGet().done?' <span style="font-size:12px;color:var(--ok)">✓ Formation terminée</span>':''}</div></div>
    <div class="dcard"><h3>🎲 Entraînement libre (un seul dossier)</h3>
@@ -3803,10 +3939,11 @@ function teacherPanel(msg){
   const c=store.get(), g=tutoGet(), it=introGet(), P=c?c.palier:1;
   modalOpen(`<h3>🔓 Espace professeur</h3>
    <table class="t" style="font-size:13px;margin:6px 0 10px"><tr><td>Élève</td><td><b>${esc(it.prenom||'—')}</b> ${it.debutant===true?'(débutant)':it.debutant===false?'(a déjà suivi des cours)':''}</td></tr>
-    <tr><td>Parcours</td><td>palier <b>${P}</b> – ${PALIERS[P].t} • ${c&&c.res?c.res.length:0} dossier(s) terminé(s)</td></tr>
+    <tr><td>Mode défi</td><td>palier <b>${P}</b> – ${PALIERS[P].t} • ${c&&c.res?c.res.length:0} dossier(s) terminé(s)</td></tr>
     <tr><td>Formation avec Marc</td><td>${g.done?'✅ terminée':'⏳ pas encore faite'}</td></tr>
     <tr><td>Mini-tutoriels vus</td><td>${(g.seen||[]).length}</td></tr>
     <tr><td>Code de progression</td><td class="mono">${it.prenom?progCode(it.prenom,P):'— (pas de prénom)'}</td></tr></table>
+   ${compTeacherHtml()}
    <label class="pml">Placer l'élève au palier
     <select id="tcPal" class="fld">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}" ${i===P?'selected':''}>${i} – ${PALIERS[i].t}</option>`).join('')}</select></label>
    <div class="actions" style="flex-wrap:wrap"><button class="btn b-g" onclick="setPalier(+$('tcPal').value); teacherPanel('Palier appliqué.')">Appliquer le palier</button>
@@ -3814,6 +3951,1138 @@ function teacherPanel(msg){
     <button class="btn b-s" onclick="(()=>{const g=tutoGet(); g.seen=[]; tutoSet(g); teacherPanel('Mini-tutoriels remis à zéro.');})()">Remettre les mini-tutoriels à zéro</button></div>
    ${msg?`<div class="fb good" style="margin:8px 0">✅ ${msg}</div>`:''}
    <div class="actions" style="justify-content:flex-end"><button class="btn b-b" onclick="modalClose(); goHome()">Fermer et revenir à l'accueil</button></div>`);
+}
+
+/* =====================================================================
+   A1. MINI-TABLEUR PAPYRUS (hors connexion)
+   Formules à la française : =B2*C2  =SOMME(D2:D5)  =ARRONDI(D6*21%;2)  =SI(D6<150;9,5;0)
+   Séparateur d'arguments « ; », virgule décimale. Export .xlsx (formules conservées) et .csv.
+   ===================================================================== */
+const SH = {};                                   // feuilles ouvertes, par identifiant
+const shCol = i => String.fromCharCode(65+i);
+const shRef = (c,r) => shCol(c)+(r+1);
+const shParseRef = ref => { const m=/^([A-Z])(\d+)$/.exec(ref); return m?{c:m[1].charCodeAt(0)-65, r:+m[2]-1}:null; };
+const SH_FN = {SOMME:'SUM', MOYENNE:'AVERAGE', MIN:'MIN', MAX:'MAX', ARRONDI:'ROUND', SI:'IF', ABS:'ABS', PRODUIT:'PRODUCT', NB:'COUNT'};
+const SH_FN_EN = Object.fromEntries(Object.entries(SH_FN).map(([a,b])=>[b,a]));
+
+/* Lecture d'une saisie brute (hors formule) : nombre français, pourcentage, ou texte */
+function shLiteral(raw){
+  const t=String(raw??'').trim(); if(t==='') return null;
+  const s=t.replace(/€/g,'').replace(/[\s  ]/g,'');
+  const pc=/%$/.test(s);
+  const n=s.replace(/%$/,'');
+  if(/^[-+]?\d+([.,]\d+)?$/.test(n)){ const v=parseFloat(n.replace(',','.')); return pc?v/100:v; }
+  if(/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(n)){ const v=parseFloat(n.replace(/\./g,'').replace(',','.')); return pc?v/100:v; }
+  return t;
+}
+/* Analyse et calcul d'une formule */
+function shTokens(src){
+  const T=[]; let i=0; const s=src;
+  while(i<s.length){
+    const ch=s[i];
+    if(/\s/.test(ch)){ i++; continue; }
+    let m;
+    if((m=/^\d+(?:[.,]\d+)?/.exec(s.slice(i)))){ T.push({t:'n', v:parseFloat(m[0].replace(',','.'))}); i+=m[0].length; continue; }
+    if((m=/^\$?([A-Za-z])\$?(\d+)(?::\$?([A-Za-z])\$?(\d+))?(?![A-Za-zÀ-ÿ(])/.exec(s.slice(i)))){
+      if(m[3]) T.push({t:'rg', a:(m[1]+m[2]).toUpperCase(), b:(m[3]+m[4]).toUpperCase()}); else T.push({t:'r', v:(m[1]+m[2]).toUpperCase()});
+      i+=m[0].length; continue; }
+    if((m=/^[A-Za-zÀ-ÿ]+(?=\s*\()/.exec(s.slice(i)))){ T.push({t:'f', v:m[0].toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}); i+=m[0].length; continue; }
+    if((m=/^"([^"]*)"/.exec(s.slice(i)))){ T.push({t:'s', v:m[1]}); i+=m[0].length; continue; }
+    if((m=/^(<=|>=|<>|[-+*\/^%()<>=;&])/.exec(s.slice(i)))){ T.push({t:'o', v:m[0]}); i+=m[0].length; continue; }
+    if(ch===','){ T.push({t:'o', v:';'}); i++; continue; }          // virgule hors nombre = séparateur (habitude Google Sheets)
+    if(/[×xX·]/.test(ch)){ T.push({t:'o', v:'*'}); i++; continue; }
+    if(/[÷:]/.test(ch)){ T.push({t:'o', v:'/'}); i++; continue; }
+    if(/[−–]/.test(ch)){ T.push({t:'o', v:'-'}); i++; continue; }
+    throw {err:'#NOM?'};
+  }
+  return T;
+}
+function shRange(a,b){
+  const A=shParseRef(a), B=shParseRef(b); if(!A||!B) throw {err:'#REF!'};
+  const out=[]; for(let r=Math.min(A.r,B.r); r<=Math.max(A.r,B.r); r++) for(let c=Math.min(A.c,B.c); c<=Math.max(A.c,B.c); c++) out.push(shRef(c,r));
+  return out;
+}
+function shEvalFormula(st, src, stack){
+  const T=shTokens(src); let i=0;
+  const pk=()=>T[i], isO=v=>T[i]&&T[i].t==='o'&&T[i].v===v;
+  const num=v=>{ if(v&&v.err) throw v; if(v===null||v==='') return 0; if(typeof v==='number') return v; if(typeof v==='boolean') return v?1:0; const x=shLiteral(v); if(typeof x==='number') return x; throw {err:'#VALEUR!'}; };
+  const cell=ref=>{ const p=shParseRef(ref); if(!p||p.c>=st.cols||p.r>=st.rows) throw {err:'#REF!'}; return shValue(st, ref, stack); };
+  function args(){ const a=[]; if(isO(')')){ i++; return a; }
+    while(true){ if(pk()&&pk().t==='rg'){ const t=T[i++]; a.push({range:shRange(t.a,t.b).map(cell)}); } else a.push(cmp());
+      if(isO(';')){ i++; continue; } if(isO(')')){ i++; return a; } throw {err:'#NOM?'}; } }
+  const flat=a=>a.flatMap(x=>x&&x.range?x.range.filter(v=>v!==null&&v!==''&&!(typeof v==='string'&&typeof shLiteral(v)!=='number')).map(num):[num(x)]);
+  function call(name, a){
+    switch(name){
+      case 'SOMME': case 'SUM': return flat(a).reduce((s,v)=>s+v,0);
+      case 'MOYENNE': case 'AVERAGE': { const f=flat(a); if(!f.length) throw {err:'#DIV/0!'}; return f.reduce((s,v)=>s+v,0)/f.length; }
+      case 'MIN': { const f=flat(a); return f.length?Math.min(...f):0; }
+      case 'MAX': { const f=flat(a); return f.length?Math.max(...f):0; }
+      case 'PRODUIT': case 'PRODUCT': return flat(a).reduce((s,v)=>s*v,1);
+      case 'NB': case 'COUNT': return flat(a).length;
+      case 'ABS': return Math.abs(num(a[0]));
+      case 'ARRONDI': case 'ROUND': { const x=num(a[0]), n=a.length>1?num(a[1]):0, f=Math.pow(10,n); return Math.sign(x)*Math.round(Math.abs(x)*f+1e-9)/f; }
+      case 'SI': case 'IF': { const c=a[0]; const ok = typeof c==='boolean'?c:num(c)!==0; return ok ? (a.length>1?a[1]:true) : (a.length>2?a[2]:false); }
+    }
+    throw {err:'#NOM?'};
+  }
+  function prim(){
+    const t=T[i++]; if(!t) throw {err:'#NOM?'};
+    if(t.t==='n') return t.v;
+    if(t.t==='s') return t.v;
+    if(t.t==='r') return cell(t.v);
+    if(t.t==='rg') throw {err:'#VALEUR!'};
+    if(t.t==='f'){ if(!isO('(')) throw {err:'#NOM?'}; i++; return call(t.v, args()); }
+    if(t.t==='o'&&t.v==='('){ const v=cmp(); if(!isO(')')) throw {err:'#NOM?'}; i++; return v; }
+    if(t.t==='o'&&(t.v==='-'||t.v==='+')){ const v=num(unary()); return t.v==='-'?-v:v; }
+    throw {err:'#NOM?'};
+  }
+  function unary(){ let v=prim(); while(isO('%')){ i++; v=num(v)/100; } return v; }
+  function pow(){ let v=unary(); while(isO('^')){ i++; v=Math.pow(num(v), num(unary())); } return v; }
+  function term(){ let v=pow(); while(isO('*')||isO('/')){ const o=T[i++].v; const w=num(pow()); if(o==='/'&&w===0) throw {err:'#DIV/0!'}; v=o==='*'?num(v)*w:num(v)/w; } return v; }
+  function add(){ let v=term(); while(isO('+')||isO('-')){ const o=T[i++].v; const w=num(term()); v=o==='+'?num(v)+w:num(v)-w; } return v; }
+  function cat(){ let v=add(); while(isO('&')){ i++; v=String(v??'')+String(add()??''); } return v; }
+  function cmp(){ let v=cat(); while(pk()&&pk().t==='o'&&['<','>','<=','>=','=','<>'].includes(pk().v)){ const o=T[i++].v, w=cat();
+      const a=typeof v==='string'&&typeof w==='string'?v:num(v), b=typeof v==='string'&&typeof w==='string'?w:num(w);
+      v={'<':a<b,'>':a>b,'<=':a<=b,'>=':a>=b,'=':a===b,'<>':a!==b}[o]; } return v; }
+  const v=cmp(); if(i<T.length) throw {err:'#NOM?'}; return v;
+}
+function shValue(st, ref, stack=[]){
+  const raw=st.raw[ref];
+  if(raw==null || String(raw).trim()==='') return null;
+  const s=String(raw).trim();
+  if(s[0]!=='=') return shLiteral(s);
+  if(stack.includes(ref)) throw {err:'#CIRC!'};
+  try{ return shEvalFormula(st, s.slice(1), stack.concat(ref)); }
+  catch(e){ if(e&&e.err) return e; return {err:'#NOM?'}; }
+}
+function shVal(st, ref){ try{ return shValue(st, ref); }catch(e){ return e&&e.err?e:{err:'#NOM?'}; } }
+function shShow(v, fmt){
+  if(v===null||v===undefined) return '';
+  if(v&&v.err) return v.err;
+  if(typeof v==='boolean') return v?'VRAI':'FAUX';
+  if(typeof v==='number'){
+    if(fmt==='pct') return (Math.round(v*10000)/100).toLocaleString('fr-BE')+' %';
+    if(fmt==='int' || (Number.isInteger(v) && fmt!=='eur')) return v.toLocaleString('fr-BE');
+    return v.toLocaleString('fr-BE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  return String(v);
+}
+
+/* ---------- Affichage et saisie ---------- */
+/* opts : {rows, cols, raw:{A1:..}, lock:{A1:true}, fmt:{D:'eur'}, widths:[..], targets:{D2:{..}}, title, onchange} */
+function sheetMount(host, id, opts){
+  const st = SH[id] = Object.assign({id, rows:12, cols:6, raw:{}, lock:{}, fmt:{}, widths:[], targets:{}, sel:'A1', marks:{}}, opts||{});
+  host.innerHTML = `<div class="shx" id="shx-${id}">
+    <div class="shbar"><span class="shname" id="shn-${id}">A1</span><span class="shfx">fx</span><input class="shin" id="shi-${id}" autocomplete="off" spellcheck="false" placeholder="Écris un nombre, un texte ou une formule qui commence par =">
+      <button type="button" class="btn b-s shok" title="Valider (Entrée)" onclick="shCommit('${id}',1,0)">✓</button></div>
+    <div class="shscroll"><table class="shg" id="shg-${id}"></table></div>
+    <div class="shtools"><span class="shhelp">Formules : <code>=B2*C2</code> · <code>=SOMME(D2:D4)</code> · <code>=ARRONDI(D5*21%;2)</code> · <code>=SI(D5&lt;150;9,5;0)</code></span>
+     <span class="shexp"><button type="button" class="btn b-s" onclick="shExportXlsx('${id}')">⬇ Excel (.xlsx)</button><button type="button" class="btn b-s" onclick="shExportCsv('${id}')">⬇ .csv</button></span></div></div>`;
+  shPaint(id); shSelect(id, st.sel||'A1', true);
+  const inp=$('shi-'+id);
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ e.preventDefault(); shCommit(id, e.shiftKey?-1:1, 0); }
+    else if(e.key==='Tab'){ e.preventDefault(); shCommit(id, 0, e.shiftKey?-1:1); }
+    else if(e.key==='Escape'){ inp.value=st.raw[st.sel]??''; }
+    else if((e.key==='ArrowDown'||e.key==='ArrowUp') && !String(inp.value).startsWith('=')){ e.preventDefault(); shCommit(id, e.key==='ArrowDown'?1:-1, 0); }
+  });
+  inp.addEventListener('input',()=>{ st.editing=true; const td=document.querySelector(`#shg-${id} td[data-r="${st.sel}"]`); if(td) td.querySelector('.shv').textContent=inp.value; });
+  const g=$('shg-'+id);
+  g.addEventListener('pointerdown',e=>{
+    const td=e.target.closest('td[data-r]'); if(!td) return;
+    const ref=td.dataset.r, v=inp.value;
+    /* pendant l'écriture d'une formule : un clic sur une cellule insère son adresse (comme dans Excel) */
+    if(st.editing && v.startsWith('=') && /[=+\-*\/(;:<>&^]\s*$/.test(v) && ref!==st.sel){ e.preventDefault(); inp.value=v+ref; inp.dispatchEvent(new Event('input')); setTimeout(()=>inp.focus(),0); return; }
+    if(st.editing) shCommit(id,0,0,true);
+    e.preventDefault(); shSelect(id, ref, true); if(!st.lock[ref]) inp.focus();
+  });
+  return st;
+}
+function shPaint(id){
+  const st=SH[id], g=$('shg-'+id); if(!g) return;
+  let h='<tr><th class="shc0"></th>'+Array.from({length:st.cols},(_,c)=>`<th style="${st.widths[c]?'min-width:'+st.widths[c]+'px':''}">${shCol(c)}</th>`).join('')+'</tr>';
+  for(let r=0;r<st.rows;r++){
+    h+=`<tr><th class="shc0">${r+1}</th>`;
+    for(let c=0;c<st.cols;c++){
+      const ref=shRef(c,r), v=shVal(st,ref), raw=st.raw[ref];
+      const isF=raw!=null&&String(raw).trim().startsWith('='), num=typeof v==='number';
+      const cls=[st.lock[ref]?'lk':'', st.targets[ref]?'tg':'', st.marks[ref]||'', num||isF?'nm':'', (st.bold||{})[ref]?'bd':''].filter(Boolean).join(' ');
+      h+=`<td data-r="${ref}" class="${cls}" title="${isF?esc(raw):''}"><span class="shv">${esc(shShow(v, st.fmt[ref]||st.fmt[shCol(c)]))}</span></td>`;
+    }
+    h+='</tr>';
+  }
+  g.innerHTML=h; shHighlight(id);
+}
+function shHighlight(id){ const st=SH[id]; document.querySelectorAll(`#shg-${id} td.sel`).forEach(t=>t.classList.remove('sel')); const td=document.querySelector(`#shg-${id} td[data-r="${st.sel}"]`); if(td) td.classList.add('sel'); }
+function shSelect(id, ref, quiet){
+  const st=SH[id]; st.sel=ref; st.editing=false;
+  $('shn-'+id).textContent=ref; const inp=$('shi-'+id);
+  inp.value=st.raw[ref]??''; inp.readOnly=!!st.lock[ref];
+  inp.placeholder = st.lock[ref] ? '🔒 Donnée de l\'exercice (non modifiable)' : (st.targets[ref]&&st.targets[ref].ph) || 'Écris un nombre, un texte ou une formule qui commence par =';
+  shHighlight(id);
+  if(!quiet) setTimeout(()=>{ if(!st.lock[ref]) inp.focus(); },0);
+}
+function shCommit(id, dr, dc, stay){
+  const st=SH[id], inp=$('shi-'+id); if(!st) return;
+  if(!st.lock[st.sel]){ const v=inp.value; if(String(v).trim()==='') delete st.raw[st.sel]; else st.raw[st.sel]=v.replace(/^\s*=/,'='); delete st.marks[st.sel]; }
+  st.editing=false;
+  shPaint(id);
+  if(st.onchange) st.onchange(st);
+  if(stay) return;
+  const p=shParseRef(st.sel); const r=Math.max(0,Math.min(st.rows-1,p.r+dr)), c=Math.max(0,Math.min(st.cols-1,p.c+dc));
+  shSelect(id, shRef(c,r));
+}
+
+/* ---------- Export ---------- */
+const XML = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* formule française → formule Excel (anglais, virgules) */
+function shToExcel(f){
+  const T=shTokens(f.replace(/^=/,'')); let out='';
+  T.forEach(t=>{ if(t.t==='n') out+=String(t.v); else if(t.t==='r') out+=t.v; else if(t.t==='rg') out+=t.a+':'+t.b; else if(t.t==='f') out+=(SH_FN[t.v]||t.v); else if(t.t==='s') out+='"'+t.v.replace(/"/g,'""')+'"'; else out+=(t.v===';'?',':t.v); });
+  return out;
+}
+const CRC_T=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c=CRC_T[(c^u8[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+/* archive ZIP sans compression (suffit pour un .xlsx) */
+function zipStore(files){
+  const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+  const d=new Date(), dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(), tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  files.forEach(([name,txt])=>{
+    const nb=enc.encode(name), data=enc.encode(txt), crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true); h.setUint16(10,tm,true); h.setUint16(12,dt,true);
+    h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,nb.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer), nb, data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true); c.setUint16(12,tm,true); c.setUint16(14,dt,true);
+    c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,nb.length,true); c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer), nb);
+    off+=30+nb.length+data.length;
+  });
+  const cs=cen.reduce((s,a)=>s+a.length,0), e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function shXlsxBlob(st){
+  let rows='';
+  for(let r=0;r<st.rows;r++){
+    let cells='';
+    for(let c=0;c<st.cols;c++){
+      const ref=shRef(c,r), raw=st.raw[ref]; if(raw==null||String(raw).trim()==='') continue;
+      const s=String(raw).trim(), v=shVal(st,ref), bold=(st.bold||{})[ref]||(r===0&&st.headRow!==false);
+      const sty = bold?2:(typeof v==='number'&&!Number.isInteger(v)||st.fmt[ref]==='eur'||st.fmt[shCol(c)]==='eur')?1:0;
+      if(s[0]==='='){
+        let f; try{ f=shToExcel(s); }catch(e){ f=null; }
+        if(f){ const cv = typeof v==="number"?`<v>${Math.round(v*1e9)/1e9}</v>`:''; cells+=`<c r="${ref}"${sty?` s="${sty}"`:''}${typeof v==='string'?' t="str"':''}><f>${XML(f)}</f>${typeof v==='string'?`<v>${XML(v)}</v>`:cv}</c>`; continue; }
+      }
+      if(typeof v==='number') cells+=`<c r="${ref}"${sty?` s="${sty}"`:''}><v>${v}</v></c>`;
+      else cells+=`<c r="${ref}" t="inlineStr"${sty?` s="${sty}"`:''}><is><t xml:space="preserve">${XML(s)}</t></is></c>`;
+    }
+    if(cells) rows+=`<row r="${r+1}">${cells}</row>`;
+  }
+  const cols='<cols>'+Array.from({length:st.cols},(_,c)=>`<col min="${c+1}" max="${c+1}" width="${Math.max(10,Math.round((st.widths[c]||90)/7))}" customWidth="1"/>`).join('')+'</cols>';
+  const ws=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${rows}</sheetData></worksheet>`;
+  const name=XML((st.title||'Papyrus').slice(0,31).replace(/[\\\/\?\*\[\]:]/g,' '));
+  return zipStore([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${name}" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ['xl/worksheets/sheet1.xml', ws]
+  ]);
+}
+function shDownload(blob, name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); }
+const shFile = st => (st.title||'Papyrus-tableur').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9-]+/g,'-').replace(/^-|-$/g,'');
+function shExportXlsx(id){ const st=SH[id]; if(st.editing) shCommit(id,0,0,true); shDownload(shXlsxBlob(st), shFile(st)+'.xlsx'); }
+function shExportCsv(id){
+  const st=SH[id]; if(st.editing) shCommit(id,0,0,true);
+  const lines=[]; for(let r=0;r<st.rows;r++){ const row=[]; for(let c=0;c<st.cols;c++){ const v=shVal(st,shRef(c,r)); let t=v===null?'':(v&&v.err)?v.err:typeof v==='number'?String(Math.round(v*1e9)/1e9).replace('.',','):String(v); if(/[;"\n]/.test(t)) t='"'+t.replace(/"/g,'""')+'"'; row.push(t); } lines.push(row.join(';')); }
+  while(lines.length && /^;*$/.test(lines[lines.length-1])) lines.pop();
+  shDownload(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}), shFile(st)+'.csv');
+}
+
+/* ---------- Le tableur libre (bouton de l'en-tête) ---------- */
+const TAB_KEY='papyrus_tableur';
+function openTableur(){
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem(TAB_KEY)||'null'); }catch(e){}
+  $('app').innerHTML=`<div class="card"><h2>🧮 Mon tableur Papyrus</h2>
+   <p class="lead">Un petit tableur qui fonctionne sans internet. Les formules s'écrivent comme dans Excel en français : elles commencent par <b>=</b> et utilisent les adresses des cellules. Quand tu as internet, tu peux télécharger ta feuille pour l'ouvrir dans Excel ou Google Sheets : les formules sont gardées.</p>
+   <div id="tabHost" style="margin-top:10px"></div>
+   <div class="actions noprint" style="margin-top:10px"><button class="btn b-w" onclick="if(tabArmed||(tabArmed=true,this.textContent='⚠ Cliquer encore pour tout effacer',setTimeout(()=>tabArmed=false,4000),false)){ localStorage.removeItem(TAB_KEY); openTableur(); }">🗑 Tout effacer</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+  sheetMount($('tabHost'),'libre',{rows:20, cols:8, title:'Mon tableur Papyrus', headRow:false, widths:[220,90,90,90,90,90,90,90], raw: saved||{A1:'Désignation',B1:'Quantité',C1:'Prix unitaire',D1:'Montant'},
+    onchange:st=>{ try{ localStorage.setItem(TAB_KEY, JSON.stringify(st.raw)); }catch(e){} }});
+}
+let tabArmed=false;
+
+/* =====================================================================
+   A2. VERSION A – LES COMPÉTENCES (unités 2 à 5) : leçons de Marc et exercices générés
+   Chaque compétence : leçon (écrans courts), fiche mémo, exercices générés (niveau 1 ou 2),
+   grille d'évaluation. Les données viennent de la farde (catalogue P3, clients P6, CGV P7).
+   ===================================================================== */
+const mkR = seed => { const g = typeof seed==='function' ? seed : (seed==null ? Math.random : seedRng(String(seed)));
+  return {g, i:(a,b)=>a+Math.floor(g()*(b-a+1)), pick:a=>a[Math.floor(g()*a.length)], ch:p=>g()<p, sh:a=>seedShuffle(a,g)}; };
+const ART21 = CATDATA.cat.filter(a=>a.t===4 && a.f!=='10');
+const ART6 = CATDATA.cat.filter(a=>a.t===2);
+const desig = a => a.d.split(' (')[0];
+const qtyOf = (R,a) => { const q=QTY[a.c]||[2,10]; return R.i(q[0],q[1]); };
+const unitTxt = (a,q) => { const u=a.u||'pièce'; return q>1 && !/[sx]$/.test(u) ? u.replace(/^(\S+)/,'$1s') : u; };
+const PROS_MAIL = ['C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12'];
+const e2 = v => eur(r2(v));
+const pc = v => String(v).replace('.',',')+' %';
+const F = {
+  form:(k,l,exp,o)=>Object.assign({k,l,type:'formula',kind:'formula',needOp:true,exp},o||{}),
+  money:(k,l,exp,o)=>Object.assign({k,l,type:'money',kind:'money',exp},o||{}),
+  int:(k,l,exp,o)=>Object.assign({k,l,type:'int',kind:'int',exp},o||{}),
+  date:(k,l,exp,o)=>Object.assign({k,l,type:'date',kind:'date',exp},o||{}),
+  sel:(k,l,exp,opts,o)=>Object.assign({k,l,type:'choice',kind:'sel',exp,opts},o||{}),
+  one:(k,l,exps,opts,o)=>Object.assign({k,l,type:'oneof',kind:'sel',exps,opts},o||{}),
+  txt:(k,l,exp,o)=>Object.assign({k,l,type:'text',kind:'txt',exp},o||{}),
+  has:(k,l,exp,o)=>Object.assign({k,l,type:'has',kind:'txt',exp},o||{})
+};
+const ARTF = (k='art', exps, o) => F.one(k,'Article des CGV (farde, P7) qui le justifie', exps, ART_OPTS, Object.assign({rem:'Relis les titres des 10 articles des CGV (farde, P7) : chaque situation renvoie à un article.'},o||{}));
+const tblLines = (rows, cols) => `<table class="t atbl"><tr>${cols.map(c=>`<th${c.r?' class="r"':''}>${c.h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td${c.r?' class="r mono"':''}>${c.v(r)}</td>`).join('')}</tr>`).join('')}</table>`;
+const weekday = (R, from, to) => { let d; do{ d=addDays(from, R.i(0, Math.round((to-from)/86400000))); }while(isWE(d)); return d; };
+const YEAR0 = D(2026,9,1), YEAR1 = D(2027,6,15);
+const SRC = {
+  cgv:['CGV de Papyrus SRL (farde, partie 7)', null],
+  tva:['Code de la TVA, art. 26 (base d\'imposition) et 28 (exclusions de la base)', 'https://www.ejustice.just.fgov.be/eli/wet/1969/07/03/1969070305/justel'],
+  taux:['SPF Finances – Taux de TVA', 'https://finances.belgium.be/fr/entreprises/tva'],
+  efac:['SPF Finances – efacture.belgium.be (arrondi de la TVA par taux)', 'https://efacture.belgium.be'],
+  liv5:['Code civil, Livre 5 « Les obligations », art. 5.22 à 5.27 (offre et acceptation), en vigueur depuis le 1er janvier 2023', 'https://www.ejustice.just.fgov.be'],
+  vente:['Ancien Code civil, art. 1582 et 1583 (la vente ; vente parfaite dès l\'accord sur la chose et le prix)', 'https://www.ejustice.just.fgov.be'],
+  prog:['Programme Technicien(ne) de bureau, Enseignement de la Province de Liège, 2010 (réf. 357212 3D)', null],
+  fesec:['Programme FESeC Technicien de bureau D/2010/7362/3/24 et addenda 2016-2023', null],
+  farde:['Farde Papyrus 2026-2027 : catalogue (P3), clients (P6), checklists (P8)', null]
+};
+
+/* ---------------------------------------------------------------------
+   UNITÉS DU CYCLE 1 « GESTION DE LA CLIENTÈLE »
+   --------------------------------------------------------------------- */
+const UNITS = [
+ {n:0, t:'Premier jour', ic:'🎓', cm:'—', txt:'La formation avec Marc : ton premier dossier complet, case par case.', live:'tuto'},
+ {n:1, t:'Le client', ic:'👤', cm:'3.2.1 · 5.2.1', txt:'Recevoir le courrier, identifier le client et sa fiche.', soon:'B'},
+ {n:2, t:'Les calculs', ic:'🧮', cm:'7.3.2', txt:'Montants, remises, frais, TVA, escompte… à la main et au tableur.', apply:3},
+ {n:3, t:'L\'offre', ic:'🧾', cm:'5.2.1 · 3.4.1', txt:'Lire la demande, établir et vérifier le devis, le droit de l\'offre.', apply:2},
+ {n:4, t:'La commande', ic:'📨', cm:'3.4.1', txt:'Contrôler la commande, le contrat de vente, l\'accusé de réception.', apply:4},
+ {n:5, t:'La livraison', ic:'🚚', cm:'3.4.1 · 7.3.2', txt:'Le bon de livraison, les réserves, ce qu\'on facture.', apply:5},
+ {n:6, t:'La facture', ic:'💶', cm:'7.3.2', txt:'La facture de vente et la facture électronique Peppol.', soon:'C'},
+ {n:7, t:'La note de crédit', ic:'↩️', cm:'5.3.7', txt:'Corriger une facture : retour, erreur, geste commercial.', soon:'C'},
+ {n:8, t:'Le paiement', ic:'🏦', cm:'7.2.1', txt:'Échéance, virement SEPA, communication structurée, rappel.', soon:'C', opt:true}
+];
+
+/* ---------------------------------------------------------------------
+   LES COMPÉTENCES
+   --------------------------------------------------------------------- */
+const SKILLS = [
+
+/* ===================== UNITÉ 2 – LES CALCULS ===================== */
+{id:'u2-ligne', u:2, t:'Le montant d\'une ligne et la remise', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Calculer le montant brut d\'une ligne, la réduction et le montant net HTVA.',
+ lesson:[
+  {h:'Une ligne = un article', t:`Sur un devis ou une facture, <b>chaque ligne</b> correspond à <b>un article</b>.<br>Le <b>montant brut</b> de la ligne, c'est :<div class="lform">quantité × prix unitaire HTVA</div>Exemple : 12 rames de papier A4 à 5,45 € → 12 × 5,45 = <b>65,40 €</b>.`},
+  {h:'Quel prix prendre ?', t:`Regarde le <b>catalogue</b> (farde, P3).<ul><li>École, administration, entreprise → <b>prix pro HTVA</b>.</li><li>Particulier → <b>prix magasin TVAC</b> (on le verra plus tard).</li></ul>HTVA = <b>hors TVA</b> : la TVA n'est pas encore comptée.`},
+  {h:'La remise', t:`Certains clients ont une <b>remise</b> : c'est écrit dans leur <b>fiche client</b> (farde, P6).<div class="lform">réduction = montant brut × taux ÷ 100</div>Exemple : remise de 10 % sur 65,40 € → 65,40 × 10 ÷ 100 = <b>6,54 €</b>.`},
+  {h:'Le montant net', t:`<div class="lform">montant net = montant brut − réduction</div>65,40 − 6,54 = <b>58,86 €</b>.<br>💡 Astuce : 10 % de remise, c'est payer 90 %. 65,40 × 0,90 = 58,86 €. Même résultat !`},
+  {h:'Arrondir au cent', t:`Un montant en euros a <b>2 chiffres après la virgule</b>.<br>On regarde le <b>3e chiffre</b> : de 0 à 4 → on garde ; de 5 à 9 → on monte d'un cent.<br>Exemples : 4,234 → <b>4,23</b> · 4,235 → <b>4,24</b>.<br>Arrondis <b>chaque montant</b> de la ligne.`},
+  {h:'Dans Papyrus', t:`Tu écris d'abord <b>ta formule</b> avec les nombres (exemple : <span class="mono">12 × 5,45</span>), puis le résultat.<br>Le bouton 🧮 ouvre la calculatrice : elle reprend ta formule et met le résultat dans la case.<br>À toi ! Prends ton temps : la précision compte plus que la vitesse.`}
+ ],
+ memo:`<ul><li><b>Montant brut</b> = quantité × prix unitaire HTVA (prix pro, P3).</li><li><b>Réduction</b> = montant brut × taux ÷ 100 (remise de la fiche client, P6).</li><li><b>Montant net</b> = montant brut − réduction.</li><li>On arrondit chaque montant <b>au cent</b> (2 décimales).</li></ul>`,
+ grid:[['Montant brut','La formule quantité × prix unitaire est juste et le résultat est arrondi au cent.','Quantité × prix pro HTVA du catalogue (P3)'],['Réduction','Le taux de la fiche client est appliqué au montant brut.','Montant brut × taux ÷ 100'],['Montant net','La réduction est soustraite du montant brut.','Montant brut − réduction']],
+ src:['farde','prog'],
+ gen(R, lv){
+  const a=R.pick(ART21), q=qtyOf(R,a), rate=lv===1?R.pick([0,5,10,10]):R.pick([3,5,8,10,12,15]), cid=R.pick(PROS_MAIL);
+  const brut=r2(q*a.p), red=r2(brut*rate/100), net=r2(brut-red);
+  const f=[F.form('f1','Formule du montant brut',brut,{show:`${q} × ${num2(a.p)}`, ph:'ex. 12 × 5,45', rem:'Le montant brut, c\'est quantité × prix unitaire HTVA (prix pro du catalogue).'}),
+   F.money('brut','Montant brut HTVA',brut,{f:'f1', rem:'Calcule quantité × prix unitaire, puis arrondis au cent.'})];
+  if(rate) f.push(F.money('red',`Réduction (remise de ${pc(rate)})`,red,{rem:'Réduction = montant brut × taux ÷ 100. Exemple : 65,40 × 10 ÷ 100 = 6,54 €.'}));
+  f.push(F.money('net','Montant net HTVA',net,{acc:[r2(brut*(1-rate/100))], rem:'Montant net = montant brut − réduction. Sans remise, le net est égal au brut.'}));
+  return {q:`<b>${esc(CLIENTS[cid].nom)}</b> commande <b>${q} ${unitTxt(a,q)}</b> de « ${esc(desig(a))} » (code ${a.c}).<br>Prix pro HTVA (P3) : <b>${e2(a.p)}</b>. ${rate?`Remise de sa fiche client : <b>${pc(rate)}</b>.`:'Ce client n\'a <b>pas de remise</b>.'}<br>Calcule la ligne.`, f,
+   ex:`Montant brut : ${q} × ${num2(a.p)} = <b>${e2(brut)}</b>${rate?`<br>Réduction : ${num2(brut)} × ${rate} ÷ 100 = <b>${e2(red)}</b><br>Montant net : ${num2(brut)} − ${num2(red)} = <b>${e2(net)}</b>`:`<br>Pas de remise : montant net = montant brut = <b>${e2(net)}</b>`}`};
+ }},
+
+{id:'u2-port', u:2, t:'Le total HTVA et les frais de livraison', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Additionner les lignes, appliquer la règle des frais de livraison (CGV, art. 5) et trouver le total HTVA.',
+ lesson:[
+  {h:'Le total des marchandises', t:`Quand toutes les lignes sont calculées, on les <b>additionne</b> :<div class="lform">total marchandises HTVA = somme des montants nets</div>On prend les montants <b>nets</b> (après la remise).`},
+  {h:'Les frais de livraison', t:`Les CGV de Papyrus (farde, P7, <b>article 5</b>) disent :<ul><li>commande de <b>150 € HTVA ou plus</b> → livraison <b>gratuite</b> ;</li><li>commande de <b>moins de 150 € HTVA</b> → <b>9,50 € HTVA</b> de frais de livraison ;</li><li><b>retrait au magasin</b> → toujours <b>gratuit</b>.</li></ul>`},
+  {h:'Quel montant comparer à 150 € ?', t:`On compare le total des marchandises <b>HTVA</b>, <b>après la remise</b>.<br>Exemple : 158,00 € de marchandises − 15,80 € de remise = 142,20 € → <b>moins de 150 €</b> → 9,50 € de frais !<br>Le piège : comparer le montant avant la remise.`},
+  {h:'Le total HTVA', t:`<div class="lform">total HTVA = total marchandises HTVA + frais de livraison HTVA</div>Exemple : 142,20 + 9,50 = <b>151,70 €</b>.<br>La TVA viendra après : c'est la compétence suivante.`}
+ ],
+ memo:`<ul><li><b>Total marchandises HTVA</b> = somme des montants nets des lignes.</li><li><b>Frais de livraison</b> (CGV, art. 5) : 9,50 € HTVA si le total des marchandises HTVA après remise est <b>inférieur à 150 €</b> ; gratuit à partir de 150 € ; retrait au magasin toujours gratuit.</li><li><b>Total HTVA</b> = marchandises + frais de livraison.</li></ul>`,
+ grid:[['Total des marchandises','Les montants nets sont additionnés sans oubli.','Somme des montants nets HTVA'],['Frais de livraison','La règle des 150 € HTVA (CGV, art. 5) est appliquée sur le montant après remise.','9,50 € si < 150 € ; 0 € si ≥ 150 € ou retrait'],['Total HTVA','Les frais sont ajoutés au total des marchandises.','Marchandises + frais']],
+ src:['cgv','farde'],
+ gen(R, lv){
+  const n=lv===1?2:R.i(2,3), arts=R.sh(ART21).slice(0,n);
+  const target = lv===1 ? R.pick([R.i(55,135),R.i(170,300)]) : R.i(125,175);
+  const rows=arts.map(a=>{ const q=Math.max(1,Math.round(target/n/a.p)); return {a,q,net:r2(q*a.p)}; });
+  const rate = lv===2 && R.ch(.5) ? R.pick([5,10]) : 0;
+  if(rate) rows.forEach(r=>{ r.br=r.net; r.net=r2(r.br*(1-rate/100)); });
+  const mht=r2(rows.reduce((s,r)=>s+r.net,0)), retrait = lv===2 && R.ch(.25), port = (!retrait && mht<150)?9.5:0, tot=r2(mht+port);
+  const t=tblLines(rows,[{h:'Code',v:r=>r.a.c},{h:'Désignation',v:r=>esc(desig(r.a))},{h:'Qté',r:1,v:r=>r.q},{h:'Prix HTVA',r:1,v:r=>num2(r.a.p)},...(rate?[{h:'Brut',r:1,v:r=>num2(r.br)},{h:'Remise',r:1,v:()=>pc(rate)}]:[]),{h:'Montant net HTVA',r:1,v:r=>num2(r.net)}]);
+  return {q:`Voici les lignes d'un devis${rate?' (les remises sont déjà calculées)':''}. Le client ${retrait?'<b>viendra chercher</b> la marchandise <b>au magasin</b>':'demande une <b>livraison</b>'}.${t}Complète le pied du devis.`,
+   f:[F.money('mht','Total des marchandises HTVA',mht,{rem:'Additionne les montants nets de toutes les lignes.'}),
+      F.money('port','Frais de livraison HTVA (écris 0 si gratuit)',port,{zeroOk:true, rem:'CGV, art. 5 : 9,50 € HTVA si les marchandises font moins de 150 € HTVA après remise ; 0 € à partir de 150 € ou en cas de retrait au magasin.'}),
+      F.money('tot','Total HTVA',tot,{rem:'Total HTVA = total des marchandises + frais de livraison.'})],
+   ex:`Marchandises : ${rows.map(r=>num2(r.net)).join(' + ')} = <b>${e2(mht)}</b><br>${retrait?'Retrait au magasin : <b>pas de frais</b> (CGV, art. 5).':mht<150?`${num2(mht)} € &lt; 150 € → frais de livraison : <b>9,50 €</b> (CGV, art. 5).`:`${num2(mht)} € ≥ 150 € → livraison <b>gratuite</b> (CGV, art. 5).`}<br>Total HTVA : ${num2(mht)} + ${num2(port)} = <b>${e2(tot)}</b>`};
+ }},
+
+{id:'u2-tva', u:2, t:'La TVA : une ligne par taux', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Trouver la base de chaque taux de TVA, calculer la TVA et le total TVAC.',
+ lesson:[
+  {h:'La TVA, c\'est quoi ?', t:`La <b>TVA</b> (taxe sur la valeur ajoutée) est un impôt payé par le consommateur.<br>Papyrus l'ajoute sur ses factures, la <b>reçoit</b> du client et la <b>reverse à l'État</b>. Ce n'est pas un bénéfice pour Papyrus.`},
+  {h:'Les taux en Belgique', t:`<ul><li><b>21 %</b> : taux normal → papeterie, fournitures de bureau, frais de livraison.</li><li><b>6 %</b> : taux réduit → livres et dictionnaires.</li><li>12 % et 0 % existent aussi (cas particuliers).</li></ul>Dans le catalogue (P3), la colonne <b>code TVA</b> te donne le taux : <b>2 = 6 %</b>, <b>4 = 21 %</b> (1 = 0 %, 3 = 12 %).`},
+  {h:'Une ligne par taux', t:`On ne mélange pas les taux. Pour <b>chaque taux</b> présent :<div class="lform">base = total HTVA des articles à ce taux<br>TVA = base × taux ÷ 100</div>Les frais de livraison vont dans la base à 21 %.<br>On arrondit la TVA <b>sur le total de chaque taux</b>, pas ligne par ligne.`},
+  {h:'Exemple', t:`Papier : 180,00 € (21 %) · Dictionnaire : 37,70 € (6 %).<br>Base 21 % = 180,00 → TVA = 180,00 × 21 ÷ 100 = <b>37,80 €</b><br>Base 6 % = 37,70 → TVA = 37,70 × 6 ÷ 100 = 2,262 → <b>2,26 €</b><br>Total TVAC = 180,00 + 37,70 + 37,80 + 2,26 = <b>257,76 €</b>`},
+  {h:'Le total TVAC', t:`<div class="lform">total TVAC = total HTVA + toutes les TVA</div>TVAC = <b>TVA comprise</b>. C'est le montant que le client paie.`}
+ ],
+ memo:`<ul><li>Taux : <b>21 %</b> (papeterie, frais de livraison) · <b>6 %</b> (livres, dictionnaires). Code TVA du catalogue : 2 = 6 %, 4 = 21 %.</li><li><b>Une ligne par taux</b> : base = total HTVA des articles à ce taux (les frais de livraison vont à 21 %).</li><li>TVA = base × taux ÷ 100, arrondie au cent <b>sur le total du taux</b>.</li><li><b>Total TVAC</b> = total HTVA + toutes les TVA.</li></ul>`,
+ grid:[['Base par taux','Les articles sont classés par taux ; les frais de livraison vont dans la base à 21 %.','Base 21 % = articles à 21 % + frais ; base 6 % = dictionnaires'],['Montant de TVA','Chaque TVA est calculée sur sa base et arrondie au cent.','Base × taux ÷ 100'],['Total TVAC','Toutes les TVA sont ajoutées au total HTVA.','Total HTVA + TVA 21 % + TVA 6 %']],
+ src:['taux','efac','farde'],
+ gen(R, lv){
+  const n=R.i(1,2), arts=R.sh(ART21).slice(0,n), rows=arts.map(a=>{ const q=qtyOf(R,a); return {a,q,net:r2(q*a.p),code:4}; });
+  if(lv===2){ const d=R.pick(ART6), q=R.i(1,6); rows.push({a:d,q,net:r2(q*d.p),code:2}); }
+  const n21=r2(rows.filter(r=>r.code===4).reduce((s,r)=>s+r.net,0)), n6=r2(rows.filter(r=>r.code===2).reduce((s,r)=>s+r.net,0));
+  const port = r2(n21+n6)<150 ? 9.5 : 0, b21=r2(n21+port), t21=r2(b21*0.21), t6=r2(n6*0.06), ttc=r2(b21+n6+t21+t6);
+  const t=tblLines(rows,[{h:'Code',v:r=>r.a.c},{h:'Désignation',v:r=>esc(desig(r.a))},{h:'Qté',r:1,v:r=>r.q},{h:'Montant net HTVA',r:1,v:r=>num2(r.net)},{h:lv===1?'Taux':'Code TVA (P3)',r:1,v:r=>lv===1?(r.code===4?'21 %':'6 %'):r.code}]);
+  const f=[F.money('b21','Base imposable à 21 %',b21,{rem:'Base 21 % = articles à 21 % + frais de livraison.'}),F.money('t21','TVA à 21 %',t21,{rem:'TVA = base × 21 ÷ 100, arrondie au cent.'})];
+  if(n6) f.push(F.money('b6','Base imposable à 6 %',n6,{rem:'Les dictionnaires (code TVA 2) sont à 6 % : ils ont leur propre base.'}),F.money('t6','TVA à 6 %',t6,{rem:'TVA = base × 6 ÷ 100, arrondie au cent.'}));
+  f.push(F.money('ttc','Total TVAC',ttc,{rem:'Total TVAC = total HTVA (marchandises + frais) + toutes les TVA.'}));
+  return {q:`Lignes d'un devis pour un établissement scolaire.${lv===2?' <span class="hint2">Code TVA : 1 = 0 % · 2 = 6 % · 3 = 12 % · 4 = 21 %</span>':''}${t}<div>Frais de livraison : <b>${port?'9,50 € HTVA':'gratuits'}</b>.</div>Calcule le récapitulatif de TVA et le total.`, f,
+   ex:`Base 21 % : ${num2(n21)}${port?' + 9,50':''} = <b>${e2(b21)}</b> → TVA : ${num2(b21)} × 21 ÷ 100 = <b>${e2(t21)}</b>${n6?`<br>Base 6 % : <b>${e2(n6)}</b> → TVA : ${num2(n6)} × 6 ÷ 100 = <b>${e2(t6)}</b>`:''}<br>Total TVAC : ${num2(b21)}${n6?' + '+num2(n6):''} + ${num2(t21)}${n6?' + '+num2(t6):''} = <b>${e2(ttc)}</b>`};
+ }},
+
+{id:'u2-ttc', u:2, t:'Du prix TVAC au prix HTVA (particulier)', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Retrouver le montant HTVA et la TVA comprise dans un prix TVAC.',
+ lesson:[
+  {h:'Le particulier paie le prix TVAC', t:`Pour un <b>particulier</b>, on part du <b>prix magasin TVAC</b> du catalogue (CGV, art. 4).<br>La TVA est déjà <b>dedans</b>. Sur la facture, on doit quand même montrer le HTVA et la TVA.`},
+  {h:'Le piège', t:`❌ On ne fait <b>pas</b> TVAC × 21 %. Ce serait la TVA d'un montant plus grand.<br>Le prix TVAC vaut <b>121 %</b> du prix HTVA (100 % + 21 %).`},
+  {h:'La bonne méthode', t:`<div class="lform">HTVA = TVAC ÷ 1,21 &nbsp;(ou ÷ 1,06 pour 6 %)<br>TVA = TVAC − HTVA</div>Exemple : 66,90 € TVAC à 21 % → 66,90 ÷ 1,21 = 55,289… → <b>55,29 €</b> HTVA<br>TVA = 66,90 − 55,29 = <b>11,61 €</b>.`},
+  {h:'Par taux', t:`Comme toujours : <b>un calcul par taux</b>.<br>Additionne d'abord les montants TVAC de chaque taux, puis divise.<br>Frais de livraison pour un particulier : 9,50 € HTVA = <b>11,50 € TVAC</b> (à 21 %).`}
+ ],
+ memo:`<ul><li>Particulier : prix magasin <b>TVAC</b> (CGV, art. 4).</li><li><b>HTVA = TVAC ÷ 1,21</b> (ou ÷ 1,06), arrondi au cent.</li><li><b>TVA = TVAC − HTVA</b>. Jamais TVAC × 21 % !</li><li>Un calcul par taux ; frais de livraison : 11,50 € TVAC à 21 %.</li></ul>`,
+ grid:[['Total TVAC par taux','Les montants TVAC sont regroupés par taux.','Somme des lignes TVAC du taux (+ 11,50 € de frais à 21 %)'],['Montant HTVA','Le TVAC est divisé par 1,21 ou 1,06.','TVAC ÷ (1 + taux)'],['TVA comprise','La TVA est obtenue par différence.','TVAC − HTVA']],
+ src:['taux','cgv','farde'],
+ gen(R, lv){
+  const n=R.i(1,2), arts=R.sh(POOL_PART.map(c=>CAT[c]).filter(a=>a&&a.t===4)).slice(0,n);
+  const rows=arts.map(a=>{ const qq=QTY_PART[a.c]||QTY_PART.default; const q=R.i(qq[0],qq[1]); return {a,q,ttc:r2(q*a.m),code:4}; });
+  if(lv===2){ const d=CAT[R.pick([907,908])]; rows.push({a:d,q:1,ttc:r2(d.m),code:2}); }
+  const t21m=r2(rows.filter(r=>r.code===4).reduce((s,r)=>s+r.ttc,0)), t6=r2(rows.filter(r=>r.code===2).reduce((s,r)=>s+r.ttc,0));
+  const liv = lv===2 && R.ch(.5), port=liv?11.5:0, t21=r2(t21m+port), h21=r2(t21/1.21), v21=r2(t21-h21), h6=r2(t6/1.06), v6=r2(t6-h6);
+  const t=tblLines(rows,[{h:'Code',v:r=>r.a.c},{h:'Désignation',v:r=>esc(desig(r.a))},{h:'Qté',r:1,v:r=>r.q},{h:'Prix magasin TVAC',r:1,v:r=>num2(r.a.m)},{h:'Montant TVAC',r:1,v:r=>num2(r.ttc)},{h:'Taux',r:1,v:r=>r.code===4?'21 %':'6 %'}]);
+  const f=[F.money('t21','Total TVAC à 21 %'+(liv?' (frais de livraison compris)':''),t21,{rem:liv?'Ajoute les frais de livraison (11,50 € TVAC) aux articles à 21 %.':'Additionne les montants TVAC des articles à 21 %.'}),
+    F.money('h21','Montant HTVA à 21 %',h21,{rem:'HTVA = TVAC ÷ 1,21. Jamais TVAC × 21 % !'}),F.money('v21','TVA comprise à 21 %',v21,{rem:'TVA = TVAC − HTVA.'})];
+  if(t6) f.push(F.money('h6','Montant HTVA à 6 %',h6,{rem:'Pour 6 % : HTVA = TVAC ÷ 1,06.'}),F.money('v6','TVA comprise à 6 %',v6,{rem:'TVA = TVAC − HTVA.'}));
+  return {q:`<b>Mme Laurence Petit</b> (particulier, fiche C15) achète :${t}${liv?'<div>Livraison à domicile : <b>11,50 € TVAC</b> (moins de 150 € HTVA).</div>':'<div>Elle vient chercher ses achats <b>au magasin</b>.</div>'}Retrouve le HTVA et la TVA comprise, pour chaque taux.`, f,
+   ex:`À 21 % : ${rows.filter(r=>r.code===4).map(r=>num2(r.ttc)).join(' + ')}${liv?' + 11,50':''} = <b>${e2(t21)}</b> TVAC → HTVA : ${num2(t21)} ÷ 1,21 = <b>${e2(h21)}</b> → TVA : ${num2(t21)} − ${num2(h21)} = <b>${e2(v21)}</b>${t6?`<br>À 6 % : ${num2(t6)} ÷ 1,06 = <b>${e2(h6)}</b> HTVA → TVA : ${num2(t6)} − ${num2(h6)} = <b>${e2(v6)}</b>`:''}`};
+ }},
+
+{id:'u2-esc', u:2, t:'Escompte, frais accessoires et emballages consignés', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Établir un pied de facture complet en respectant la base imposable de la TVA (Code de la TVA, art. 26 et 28).',
+ lesson:[
+  {h:'Les frais accessoires', t:`Assurance transport, emballage spécial… Ce sont des <b>frais accessoires</b> (CGV, art. 5).<br>Ils s'ajoutent HTVA et ils sont <b>soumis à la TVA</b> : ils font partie de la base imposable (Code de la TVA, <b>art. 26</b>).`},
+  {h:'L\'escompte', t:`L'<b>escompte</b> est une petite réduction si le client paie <b>vite</b> (exemple : 2 % s'il paie dans les 8 jours).<br>Seulement si sa <b>fiche client</b> le prévoit (CGV, art. 6). La fiche dit aussi sur quoi le calculer : les marchandises après remise, ou le total HTVA.`},
+  {h:'Escompte et TVA', t:`On calcule la TVA sur le montant <b>diminué de l'escompte</b>.<br>Même si le client paie trop tard ! (Code de la TVA, <b>art. 28</b>)<div class="lform">base imposable = total HTVA − escompte</div>`},
+  {h:'Les emballages consignés', t:`Les caisses de transport sont <b>consignées</b> : 5,00 € la pièce (CGV, art. 5). Papyrus les rembourse quand le client les rend.<br>Elles ne sont <b>pas</b> soumises à la TVA (art. 28) : on les ajoute <b>après</b> la TVA.`},
+  {h:'L\'ordre du pied de facture', t:`<ol><li>Marchandises HTVA (après remise)</li><li>+ frais de livraison + frais accessoires = <b>total HTVA</b></li><li>− escompte = <b>base imposable</b></li><li>+ TVA (base × 21 %)</li><li>+ emballages consignés = <b>total à payer</b></li></ol>`}
+ ],
+ memo:`<ol><li>Marchandises HTVA + frais de livraison + <b>frais accessoires</b> = total HTVA (frais dans la base : CTVA, art. 26).</li><li>− <b>escompte</b> (taux et base : fiche client) = <b>base imposable</b> (CTVA, art. 28).</li><li>TVA = base imposable × taux.</li><li>+ <b>emballages consignés</b>, hors TVA (CTVA, art. 28) = total à payer.</li></ol>`,
+ grid:[['Total HTVA','Les frais de livraison et les frais accessoires sont ajoutés aux marchandises.','Marchandises + frais de livraison + frais accessoires'],['Escompte et base imposable','L\'escompte est calculé sur la bonne base et retiré avant la TVA.','Base de la fiche × taux ; total HTVA − escompte'],['TVA','La TVA est calculée sur la base imposable.','Base imposable × 21 %'],['Total à payer','Les emballages consignés sont ajoutés après la TVA.','Base + TVA + consignes']],
+ src:['tva','cgv'],
+ gen(R, lv){
+  const n21=r2(R.i(lv===1?160:110, lv===1?480:620)+R.i(0,99)/100), port=n21<150?9.5:0;
+  const accO=R.pick([{l:'Assurance transport',amt:12},{l:'Emballage spécial (non consigné)',amt:8.5},{l:'Assurance transport',amt:15}]);
+  const hasAcc = lv===2 || R.ch(.6), hasCons = lv===2 || R.ch(.6);
+  const esc0 = lv===1 ? {pct:2, base:'mar'} : {pct:R.pick([2,3]), base:R.pick(['mar','tot'])};
+  const fx={esc:esc0}; if(hasAcc) fx.acc={amt:accO.amt}; if(hasCons) fx.cons={qty:R.i(1,4), pu:5};
+  const X=finCalc(n21,0,port,fx);
+  const f=[F.money('sub','Total HTVA (avant escompte)',X.sub,{rem:'Total HTVA = marchandises + frais de livraison + frais accessoires.'}),
+    F.money('esc','Escompte',X.esc,{rem:`Escompte = base indiquée dans la fiche × taux. Lis bien : sur les marchandises seulement, ou sur le total HTVA.`}),
+    F.money('bimp','Base imposable',X.bimp,{rem:'Base imposable = total HTVA − escompte (Code de la TVA, art. 28).'}),
+    F.money('tva','TVA à 21 %',X.tva21,{rem:'TVA = base imposable × 21 ÷ 100 : l\'escompte est déjà retiré.'})];
+  if(hasCons) f.push(F.money('cons','Emballages consignés',X.cons,{rem:'Consignes = nombre de caisses × 5,00 €, hors TVA.'}));
+  f.push(F.money('ttc','Total à payer',X.ttc,{rem:'Total à payer = base imposable + TVA + emballages consignés (ajoutés après la TVA).'}));
+  const baseTxt = esc0.base==='tot'?'le <b>total HTVA</b> (frais compris)':'les <b>marchandises HTVA</b> après remise (hors frais)';
+  return {q:`Facture pour un client professionnel. Tout est à 21 %.<table class="t atbl"><tr><td>Marchandises HTVA (après remise)</td><td class="r mono">${num2(n21)}</td></tr><tr><td>Frais de livraison (CGV, art. 5)</td><td class="r mono">${port?num2(port):'gratuits'}</td></tr>${hasAcc?`<tr><td>${accO.l}</td><td class="r mono">${num2(accO.amt)}</td></tr>`:''}${hasCons?`<tr><td>Caisses de transport consignées</td><td class="r mono">${fx.cons.qty} × 5,00</td></tr>`:''}</table>
+   <div class="gold">📋 Fiche client (P6) : escompte de <b>${esc0.pct} %</b> pour paiement rapide, calculé sur ${baseTxt}.</div>Complète le pied de facture dans l'ordre.`, f,
+   ex:`Total HTVA : ${num2(n21)}${port?' + 9,50':''}${hasAcc?' + '+num2(accO.amt):''} = <b>${e2(X.sub)}</b><br>Escompte : ${num2(X.escBase)} × ${esc0.pct} ÷ 100 = <b>${e2(X.esc)}</b> ${esc0.base==='tot'?'(sur le total HTVA)':'(sur les marchandises seulement)'}<br>Base imposable : ${num2(X.sub)} − ${num2(X.esc)} = <b>${e2(X.bimp)}</b><br>TVA : ${num2(X.bimp)} × 21 ÷ 100 = <b>${e2(X.tva21)}</b>${hasCons?`<br>Emballages consignés (hors TVA) : ${fx.cons.qty} × 5,00 = <b>${e2(X.cons)}</b>`:''}<br>Total à payer : ${num2(X.bimp)} + ${num2(X.tva21)}${hasCons?' + '+num2(X.cons):''} = <b>${e2(X.ttc)}</b>`};
+ }},
+
+{id:'u2-tab', u:2, t:'Calculer avec le tableur', cm:'7.3.2', cours:'Économie appliquée', sheet:true,
+ obj:'Résoudre les calculs d\'un devis à l\'aide d\'un tableur, avec des formules (programme : « à l\'aide d\'un tableur »).',
+ lesson:[
+  {h:'Pourquoi un tableur ?', t:`En entreprise, les calculs se font avec un <b>tableur</b> (Excel, Google Sheets, LibreOffice) ou un logiciel de gestion comme Odoo.<br>Avantage : si une quantité change, <b>tout se recalcule</b> tout seul.`},
+  {h:'Une formule commence par =', t:`Dans une cellule, tu écris <b>=</b> puis le calcul.<br>On utilise les <b>adresses</b> des cellules, pas les nombres :<div class="lform">=B2*C2</div>B2 = la quantité, C2 = le prix. ✖ = <b>*</b> &nbsp; ➗ = <b>/</b><br>Astuce : pendant que tu écris la formule, clique sur une cellule pour ajouter son adresse.`},
+  {h:'Les fonctions utiles', t:`<ul><li><span class="mono">=SOMME(D2:D4)</span> additionne D2, D3 et D4.</li><li><span class="mono">=D5*21%</span> calcule 21 % de D5.</li><li><span class="mono">=ARRONDI(D5*21%;2)</span> arrondit au cent.</li><li><span class="mono">=SI(D5&lt;150;9,5;0)</span> : si D5 est plus petit que 150, alors 9,50, sinon 0.</li></ul>En français, on sépare les arguments par un <b>point-virgule</b>.`},
+  {h:'Écrire le résultat ne suffit pas', t:`Si tu écris le nombre 65,40 au lieu de <span class="mono">=B2*C2</span>, le résultat est juste… mais la feuille ne recalcule plus rien.<br>Dans Papyrus, une cellule à calculer doit contenir une <b>formule</b>.<br>Quand tu as internet, tu peux télécharger ta feuille en <b>.xlsx</b> et l'ouvrir dans Excel : les formules sont gardées.`}
+ ],
+ memo:`<ul><li>Une formule commence par <b>=</b> et utilise les <b>adresses</b> : <span class="mono">=B2*C2</span>.</li><li><span class="mono">=SOMME(D2:D4)</span> · <span class="mono">=D5*21%</span> · <span class="mono">=ARRONDI(D5*21%;2)</span> · <span class="mono">=SI(D5&lt;150;9,5;0)</span>.</li><li>Séparateur des arguments : <b>;</b> — virgule décimale : <b>9,5</b>.</li><li>Jamais un résultat tapé à la main dans une cellule à calculer.</li></ul>`,
+ grid:[['Montants des lignes','Chaque montant est une formule qui multiplie les bonnes cellules.','=B2*C2 (recopiée sur chaque ligne)'],['Total','Le total utilise la fonction SOMME sur la bonne plage.','=SOMME(D2:Dn)'],['Frais et TVA','Les frais utilisent un test SI ; la TVA est calculée sur le total HTVA.','=SI(…<150;9,5;0) ; =…*21%'],['Formules','Aucune cellule à calculer ne contient un nombre tapé à la main.','Toutes les cellules jaunes commencent par =']],
+ src:['prog','fesec'],
+ gen(R, lv){
+  const n=lv===1?2:3, arts=R.sh(ART21).slice(0,n), rows=arts.map(a=>({a, q:Math.max(1,Math.round((lv===2?R.pick([35,60,90]):R.i(40,110))/a.p))}));
+  const raw={A1:'Désignation',B1:'Quantité',C1:'Prix unitaire HTVA',D1:'Montant HTVA'}, lock={A1:1,B1:1,C1:1,D1:1}, targets={}, bold={A1:1,B1:1,C1:1,D1:1};
+  const exp={}; let r=2;
+  rows.forEach(x=>{ raw['A'+r]=desig(x.a); raw['B'+r]=String(x.q); raw['C'+r]=num2(x.a.p); lock['A'+r]=lock['B'+r]=lock['C'+r]=1; targets['D'+r]={exp:r2(x.q*x.a.p), l:`Montant de la ligne ${r}`, ph:`Exemple : =B${r}*C${r}`, rem:'Montant d\'une ligne : =B2*C2 (quantité × prix), avec les adresses de la même ligne.'}; r++; });
+  const last=r-1, mht=r2(rows.reduce((s,x)=>s+r2(x.q*x.a.p),0)); let L=r;
+  const lab=(t,k)=>{ raw['A'+L]=t; lock['A'+L]=1; bold['A'+L]=1; };
+  lab('Total des marchandises HTVA'); targets['D'+L]={exp:mht, l:'Total des marchandises', ph:`=SOMME(D2:D${last})`, rem:`Total : =SOMME(D2:D${last}).`}; const rT=L; L++;
+  let rH=rT, port=0;
+  if(lv===2){ port=mht<150?9.5:0; lab('Frais de livraison (CGV, art. 5)'); targets['D'+L]={exp:port, l:'Frais de livraison', ph:`=SI(D${rT}<150;9,5;0)`, rem:`Frais : =SI(D${rT}<150;9,5;0) — 9,50 € si moins de 150 € HTVA, sinon 0.`, zero:true}; const rP=L; L++;
+    lab('Total HTVA'); targets['D'+L]={exp:r2(mht+port), l:'Total HTVA', ph:`=D${rT}+D${rP}`, rem:`Total HTVA : =D${rT}+D${rP}.`}; rH=L; L++; }
+  const tot=r2(mht+port), tva=r2(tot*0.21);
+  lab('TVA 21 %'); targets['D'+L]={exp:tva, l:'TVA 21 %', ph:`=D${rH}*21%`, rem:`TVA : =D${rH}*21% (ou =ARRONDI(D${rH}*21%;2)).`}; const rV=L; L++;
+  lab('Total TVAC'); targets['D'+L]={exp:r2(tot+tva), l:'Total TVAC', ph:`=D${rH}+D${rV}`, rem:`Total TVAC : =D${rH}+D${rV}.`}; L++;
+  return {q:`Karim te demande de préparer ce devis <b>dans le tableur</b>. Écris une <b>formule</b> dans chaque cellule jaune (colonne D). Clique sur une cellule, écris dans la barre <b>fx</b>, puis appuie sur Entrée.`,
+   sheet:{rows:L, cols:4, raw, lock, bold, targets, widths:[260,90,140,130], fmt:{C:'eur',D:'eur'}, title:'Devis Papyrus'},
+   ex:`Formules attendues :<br>${Object.entries(targets).map(([k,t])=>`<span class="mono">${k}</span> : ${esc(t.ph.replace(/^Exemple : /,''))} → <b>${e2(t.exp)}</b>`).join('<br>')}`};
+ }},
+
+/* ===================== UNITÉ 3 – L'OFFRE ===================== */
+{id:'u3-dem', u:3, t:'Lire une demande de prix', cm:'5.2.1', cours:'Économie appliquée',
+ obj:'Identifier un document entrant et en tirer les informations utiles (schéma de situation).',
+ lesson:[
+  {h:'Le courrier arrive', t:`Chaque matin, tu lis les e-mails des clients. Première question : <b>quel document est-ce ?</b><ul><li><b>Demande de prix</b> : le client veut connaître nos prix. Il n'achète pas encore.</li><li><b>Bon de commande</b> : il achète.</li><li><b>Réclamation</b> : il signale un problème.</li></ul>`},
+  {h:'Le schéma de situation', t:`Avant d'agir, note 4 choses :<ol><li><b>Qui ?</b> le client → trouve son code dans la farde (P6).</li><li><b>Quoi ?</b> les articles → trouve leur code dans le catalogue (P3).</li><li><b>Combien ?</b> les quantités et les unités.</li><li><b>Quand ?</b> la date souhaitée, les questions du client.</li></ol>`},
+  {h:'Les pièges', t:`<ul><li>Le client ne donne pas le code : à toi de le trouver dans le catalogue.</li><li>Une quantité écrite en lettres (« une douzaine » = 12).</li><li>L'unité : une <b>boîte</b> de 100 agrafes n'est pas une agrafe !</li><li>Un article qui n'est pas au catalogue.</li></ul>`},
+  {h:'Ton outil : la farde', t:`Ouvre ta farde (📁) : <b>P6</b> pour les clients, <b>P3</b> pour le catalogue.<br>Un bon technicien de bureau ne devine pas : il <b>vérifie</b>.`}
+ ],
+ memo:`<ul><li>Identifier le document : <b>demande de prix</b> (pas d'achat), <b>bon de commande</b> (achat), <b>réclamation</b> (problème).</li><li>Schéma de situation : <b>qui</b> (code client, P6), <b>quoi</b> (code article, P3), <b>combien</b> (quantité, unité), <b>quand</b> (date, questions).</li></ul>`,
+ grid:[['Nature du document','Le document est correctement identifié.','Demande de prix, commande ou réclamation'],['Client','Le client est retrouvé dans la farde (P6).','Code client C…'],['Articles et quantités','Les articles sont retrouvés dans le catalogue (P3) avec la bonne quantité.','Code article et quantité']],
+ src:['farde','prog'],
+ gen(R, lv){
+  const cid=R.pick(PROS_MAIL), c=CLIENTS[cid], pool=(c.ecole?POOL_ECOLE:POOL_ENTR).map(x=>CAT[x]).filter(Boolean);
+  const n=lv===1?2:3, arts=R.sh(pool).slice(0,n).map(a=>({a,q:qtyOf(R,a)}));
+  const type = lv===1 ? 'dem' : R.pick(['dem','dem','dem','cmd','rec']);
+  const who = (c.contact||'').split(',')[0] || 'Le secrétariat';
+  const L = arts.map(x=>`– ${x.q} ${unitTxt(x.a,x.q)} de ${desig(x.a).replace(/^(\S)/,m=>m.toLowerCase())}`).join('<br>');
+  const ref = 'D-2026-0'+R.i(110,190), dW = weekday(R, YEAR0, YEAR1);
+  const body = type==='dem' ? `Bonjour,<br><br>Pourriez-vous nous faire parvenir une <b>offre de prix</b> pour :<br>${L}<br><br>Nous souhaiterions être livrés pour le ${longD(dW)}.<br>Merci d'avance,`
+   : type==='cmd' ? `Bonjour,<br><br>Suite à votre devis ${ref}, nous vous <b>passons commande</b> de :<br>${L}<br><br>Merci de nous confirmer la date de livraison.<br>Cordialement,`
+   : `Bonjour,<br><br>Nous avons été livrés ce matin. Malheureusement, un carton contenant ${arts[0].q} ${unitTxt(arts[0].a,arts[0].q)} de ${desig(arts[0].a).replace(/^(\S)/,m=>m.toLowerCase())} est <b>arrivé abîmé</b>.<br>Comment allons-nous procéder ?<br>Cordialement,`;
+  const subj = type==='dem'?'Demande d\'offre de prix':type==='cmd'?'Commande – votre devis '+ref:'Livraison du jour – problème';
+  const mail=`<div class="mail"><div class="bar"><span class="dot" style="background:#ee6a5f"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#62c554"></span> Boîte de réception – info@papyrus.be</div><div class="bd"><div class="subj">${esc(subj)}</div><div class="meta"><span>De</span><span>${esc(c.mail)}</span><span>À</span><span>info@papyrus.be</span></div>${body}<div class="sig"><b>${esc(who)}</b><br>${esc(c.nom)}<br>${esc(c.adr)} – ${esc(c.loc)}</div></div></div>`;
+  const clientOpts=Object.entries(CLIENTS).filter(([k])=>!['C13','C14'].includes(k)).map(([k,x])=>[k,`${k} – ${x.nom}`]);
+  const f=[F.sel('type','Quel est ce document ?',type,[['dem','Une demande de prix'],['cmd','Un bon de commande'],['rec','Une réclamation'],['ar','Un accusé de réception']],{rem:'Demande de prix : le client demande nos prix (il n\'achète pas encore). Commande : il achète. Réclamation : il signale un problème.'}),
+    F.sel('cli','Code du client (farde, P6)',cid,clientOpts,{rem:'Cherche le nom de l\'entreprise ou l\'adresse e-mail dans la partie 6 de la farde.'}),
+    F.txt('code1',`Code de l'article « ${desig(arts[0].a).slice(0,40)}${desig(arts[0].a).length>40?'…':''} » (P3)`,arts[0].a.c,{rem:'Cherche la désignation dans le catalogue (farde, P3) : le code est dans la première colonne.'})];
+  if(type!=='rec') f.push(F.int('q1','Quantité demandée pour cet article',arts[0].q,{rem:'Relis le message : la quantité est devant l\'article.'}));
+  if(type!=='rec' && lv===2) f.push(F.int('nb','Nombre d\'articles différents',n,{rem:'Compte les lignes de la liste du client.'}));
+  return {q:`Un e-mail vient d'arriver. Fais le schéma de situation. <button type="button" class="btn b-s" style="padding:3px 9px;font-size:12px" onclick="openFarde()">📁 Ouvrir la farde</button>${mail}`, f,
+   ex:`Document : <b>${{dem:'demande de prix',cmd:'bon de commande',rec:'réclamation'}[type]}</b> · Client : <b>${cid}</b> – ${esc(c.nom)} · Article : <b>${arts[0].a.c}</b> – ${esc(desig(arts[0].a))}${type!=='rec'?` · Quantité : <b>${arts[0].q}</b>`:''}${type!=='rec'&&lv===2?` · ${n} articles différents`:''}`};
+ }},
+
+{id:'u3-dates', u:3, t:'Les dates du devis : validité et livraison', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Calculer la date de fin de validité d\'une offre (jours calendrier) et une date de livraison (jours ouvrables).',
+ lesson:[
+  {h:'Deux façons de compter', t:`<ul><li><b>Jours calendrier</b> : on compte <b>tous</b> les jours, samedi et dimanche compris.</li><li><b>Jours ouvrables</b> : chez Papyrus, on compte seulement du <b>lundi au vendredi</b>.</li></ul>Dans nos exercices, les jours fériés ne sont pas retirés.`},
+  {h:'La validité de l\'offre', t:`CGV, <b>article 2</b> : nos devis sont valables <b>30 jours calendrier</b>.<div class="lform">fin de validité = date du devis + 30 jours</div>Exemple : devis du 10 mars → valable jusqu'au <b>9 avril</b>.<br>Astuce : utilise le calendrier et compte 30 jours à partir du lendemain.`},
+  {h:'Le délai de livraison', t:`CGV, <b>article 5</b> : les articles en stock sont livrés en <b>2 jours ouvrables</b>.<div class="lform">livraison au plus tôt = date de la commande + 2 jours ouvrables</div>Commande le <b>lundi</b> → livraison le <b>mercredi</b>.<br>Commande le <b>jeudi</b> → vendredi (1), lundi (2) → livraison le <b>lundi</b>.`},
+  {h:'La date souhaitée', t:`Le client demande une date ?<ul><li>Elle est <b>au moins</b> 2 jours ouvrables après la commande → tu la confirmes.</li><li>Elle est trop tôt → tu proposes la <b>première date possible</b>.</li></ul>`}
+ ],
+ memo:`<ul><li><b>Validité</b> (CGV, art. 2) : date du devis + <b>30 jours calendrier</b>.</li><li><b>Livraison</b> (CGV, art. 5) : date de commande + <b>2 jours ouvrables</b> (lundi → vendredi chez Papyrus).</li><li>Date souhaitée trop tôt → première date possible.</li></ul>`,
+ grid:[['Fin de validité','Les 30 jours calendrier sont comptés à partir de la date du devis.','Date du devis + 30 jours'],['Date de livraison','Les 2 jours ouvrables sont comptés sans samedi ni dimanche.','Commande + 2 jours ouvrables'],['Date souhaitée','La date du client est comparée au délai minimum.','Confirmée si ≥ délai, sinon première date possible']],
+ src:['cgv'],
+ gen(R, lv){
+  const dDev=weekday(R,YEAR0,YEAR1), val=addDays(dDev,30), dCmd=weekday(R,YEAR0,YEAR1), liv=addBiz(dCmd,2);
+  const f=[F.date('val','Fin de validité du devis',val,{rem:'Fin de validité = date du devis + 30 jours calendrier (CGV, art. 2).'}),
+    F.date('liv','Date de livraison au plus tôt',liv,{rem:'Livraison = commande + 2 jours ouvrables (CGV, art. 5). Saute le samedi et le dimanche !'})];
+  let q=`<ul><li>Karim envoie un devis le <b>${longD(dDev)}</b>.</li><li>Un autre client passe commande le <b>${longD(dCmd)}</b> (articles en stock).</li></ul>`, ex=`Validité : ${fmtD(dDev)} + 30 jours = <b>${longD(val)}</b><br>Livraison : ${longD(dCmd)} + 2 jours ouvrables = <b>${longD(liv)}</b>`;
+  if(lv===2){ const w=addBiz(dCmd,R.pick([1,2,3,4])), ok=w>=liv; q+=`<p>Ce client souhaite être livré le <b>${longD(w)}</b>.</p>`;
+    f.push(F.sel('ok','La date souhaitée peut-elle être confirmée ?',ok?'oui':'non',[['oui','Oui'],['non','Non, trop tôt']],{rem:'Compare la date souhaitée avec la date de livraison au plus tôt.'}));
+    f.push(F.date('conf','Date de livraison que tu confirmes',ok?w:liv,{rem:'Si la date souhaitée est possible, tu la confirmes ; sinon, tu proposes la première date possible.'}));
+    ex+=`<br>Date souhaitée : ${longD(w)} → ${ok?'possible : on confirme <b>'+fmtD(w)+'</b>':'trop tôt : on propose <b>'+fmtD(liv)+'</b>'}`; }
+  return {q:q+'Utilise le calendrier. Pense à la différence entre jours calendrier et jours ouvrables.', f, ex};
+ }},
+
+{id:'u3-offre', u:3, t:'Le droit de l\'offre', cm:'3.4.1', cours:'Droit',
+ obj:'Expliquer quand une offre engage Papyrus et quand la vente est conclue, en citant les CGV.',
+ lesson:[
+  {h:'Demande de prix ≠ engagement', t:`Quand un client demande un prix, il <b>n'achète rien</b>. Il s'informe.<br>Il peut demander des prix à plusieurs fournisseurs et choisir.`},
+  {h:'L\'offre engage Papyrus', t:`Le <b>devis</b> est une <b>offre</b> : une proposition <b>ferme et précise</b> (les articles et le prix).<br>Papyrus est <b>lié</b> par son offre pendant le délai prévu : <b>30 jours</b> (CGV, art. 2).<br>Pendant ce délai, Papyrus ne peut pas changer ses prix. (Code civil, Livre 5, art. 5.22 à 5.27)`},
+  {h:'L\'acceptation = la vente', t:`Le client <b>accepte</b> l'offre pendant sa validité → la vente est <b>conclue</b> (CGV, art. 3).<br>La vente est parfaite dès l'accord sur <b>la chose et le prix</b>, même si rien n'est encore livré ni payé (ancien Code civil, art. 1583).`},
+  {h:'Trop tard ou modifié', t:`<ul><li>Acceptation <b>après</b> les 30 jours → l'offre n'est plus valable. Papyrus peut adapter ses prix.</li><li>Le client accepte mais <b>change</b> quelque chose (quantité, remise…) → c'est une <b>nouvelle proposition</b>. La vente est conclue seulement si Papyrus la <b>confirme</b>.</li></ul>`},
+  {h:'Garder une preuve', t:`Un accord oral (par téléphone) peut suffire pour conclure une vente.<br>Mais en cas de problème, il faut le <b>prouver</b>. Chez Papyrus : le <b>devis signé</b> ou le <b>bon de commande</b> (CGV, art. 3). Demande toujours une confirmation écrite.`}
+ ],
+ memo:`<ul><li><b>Demande de prix</b> : n'engage pas le client.</li><li><b>Offre (devis)</b> : engage Papyrus pendant <b>30 jours</b> (CGV, art. 2) ; prix inchangés pendant ce délai.</li><li><b>Acceptation dans le délai</b> = vente conclue (CGV, art. 3) — accord sur la chose et le prix.</li><li>Acceptation tardive ou modifiée = <b>nouvelle proposition</b> → Papyrus doit confirmer.</li><li>Preuve : devis signé ou bon de commande.</li></ul>`,
+ grid:[['Effet de l\'offre','L\'élève explique que le devis engage Papyrus pendant sa validité.','30 jours, prix inchangés (CGV, art. 2)'],['Conclusion de la vente','L\'élève situe le moment où la vente est conclue.','Acceptation dans le délai (CGV, art. 3)'],['Cas particuliers','L\'élève reconnaît une acceptation tardive ou modifiée.','Nouvelle proposition à confirmer'],['Justification','L\'élève cite le bon article des CGV.','Art. 2, 3 ou 4']],
+ src:['cgv','liv5','vente'],
+ gen(R, lv){
+  const cases = lv===1 ? ['acc','dem','prix4'] : ['acc','dem','hausse','contre','tel','prix4'];
+  const k=R.pick(cases), cid=R.pick(PROS_MAIL), c=CLIENTS[cid], dDev=weekday(R,YEAR0,YEAR1), ref='D-2026-0'+R.i(110,190);
+  if(k==='acc'){ const late=R.ch(.5), dA=addDays(dDev, late?R.i(33,50):R.i(4,27));
+    return {q:`Papyrus envoie le devis <b>${ref}</b> à <b>${esc(c.nom)}</b> le <b>${longD(dDev)}</b>. Le client l'accepte par e-mail le <b>${longD(dA)}</b>.`,
+     f:[F.sel('rep','La vente est-elle conclue aux prix du devis ?',late?'non':'oui',[['oui','Oui : le client accepte pendant la validité de l\'offre'],['non','Non : l\'offre n\'est plus valable, Papyrus peut adapter ses prix'],['sig','Non : une vente doit toujours être signée devant un notaire']],{rem:'Compte : l\'offre est valable 30 jours calendrier à partir de la date du devis.'}), ARTF('art', late?['2']:['2','3'])],
+     ex:`Fin de validité : ${fmtD(dDev)} + 30 jours = ${fmtD(addDays(dDev,30))}. Acceptation le ${fmtD(dA)} → ${late?'<b>trop tard</b> : l\'offre n\'engage plus Papyrus (CGV, art. 2).':'<b>dans le délai</b> : la vente est conclue (CGV, art. 2 et 3).'}`}; }
+  if(k==='dem') return {q:`<b>${esc(c.nom)}</b> demande nos prix pour ${R.i(10,40)} rames de papier. Le lendemain, il écrit : « Finalement, nous achetons ailleurs. »`,
+     f:[F.sel('rep','Le client avait-il l\'obligation d\'acheter chez Papyrus ?','non',[['non','Non : une demande de prix n\'engage pas le client'],['oui','Oui : il a demandé un prix, il doit acheter'],['moitie','Oui, mais seulement la moitié de la quantité']],{rem:'Une demande de prix sert à s\'informer : seul l\'accord sur une offre conclut la vente.'}), ARTF('art',['3'])],
+     ex:`Une demande de prix n'engage pas le client. La vente n'est conclue que lorsque le client <b>accepte notre offre</b> (CGV, art. 3).`};
+  if(k==='hausse'){ const j=R.i(5,25); return {q:`Le devis <b>${ref}</b> a été envoyé à <b>${esc(c.nom)}</b> il y a <b>${j} jours</b>. Le fournisseur de papier augmente ses prix. Karim veut augmenter le prix du devis tout de suite.`,
+     f:[F.sel('rep','Papyrus peut-il changer ce prix maintenant ?','non',[['non','Non : Papyrus est lié par son offre jusqu\'à la fin de la validité'],['oui','Oui : un devis n\'engage jamais l\'entreprise'],['mail','Oui, s\'il prévient le client par e-mail']],{rem:'Pendant les 30 jours de validité, l\'offre engage Papyrus : les prix ne changent pas.'}), ARTF('art',['2'])],
+     ex:`Le devis n'a que ${j} jours : il est encore valable (30 jours, CGV, art. 2). Papyrus doit respecter son prix. Après la validité, les prix peuvent être adaptés.`}; }
+  if(k==='contre'){ const ch=R.pick(['commande 30 rames au lieu des 20 prévues','demande une remise de 5 % qui n\'était pas dans le devis','demande une livraison le lendemain au lieu de 2 jours ouvrables']);
+    return {q:`<b>${esc(c.nom)}</b> répond au devis <b>${ref}</b> (encore valable) : « D'accord, mais il ${ch}. »`,
+     f:[F.sel('rep','Que se passe-t-il en droit ?','contre',[['contre','C\'est une nouvelle proposition : la vente n\'est conclue que si Papyrus la confirme'],['ok','La vente est conclue automatiquement avec la modification'],['nul','Tout est annulé : il faut obligatoirement refaire un devis']],{rem:'Une acceptation qui change l\'offre n\'est pas une acceptation : c\'est une nouvelle proposition (contre-proposition).'}), ARTF('art',['3'])],
+     ex:`Le client accepte <b>en modifiant</b> l'offre : c'est une nouvelle proposition. La vente est conclue quand Papyrus la <b>confirme</b> (CGV, art. 3 : « lorsque nous confirmons sa commande »). Tu en parles à Karim.`}; }
+  if(k==='tel') return {q:`<b>${esc(c.nom)}</b> téléphone : « C'est d'accord pour votre devis <b>${ref}</b>, livrez-nous ! »`,
+     f:[F.sel('rep','Que fais-tu ?','conf',[['conf','La vente peut être conclue, mais je demande une confirmation écrite (devis signé ou bon de commande) comme preuve'],['nul','Rien : une vente par téléphone n\'existe pas en droit'],['fact','J\'envoie directement la facture, cela suffit comme preuve']],{rem:'L\'accord oral peut suffire, mais il faut une preuve écrite : devis signé ou bon de commande.'}), ARTF('art',['3'])],
+     ex:`L'accord sur la chose et le prix suffit pour conclure la vente, même par téléphone. Mais pour <b>prouver</b> l'accord, Papyrus demande le devis signé ou un bon de commande (CGV, art. 3).`};
+  const part=R.ch(.5);
+  return {q: part?`<b>Mme Laurence Petit</b> (particulier) voit dans le magasin un agenda à 12,99 €.`:`Karim prépare un devis pour <b>${esc(c.nom)}</b> (${c.ecole?'établissement scolaire':'entreprise'}).`,
+   f:[F.sel('rep',part?'Ce prix affiché comprend-il la TVA ?':'Les prix du devis s\'entendent…',part?'ttc':'htva',[['ttc',part?'Oui : en magasin, les prix sont TVA comprise':'TVA comprise'],['htva',part?'Non : il faudra ajouter la TVA à la caisse':'hors TVA : la TVA est ajoutée sur la facture']],{rem:'CGV, art. 4 : magasin et boutique en ligne = TVA comprise ; offres aux professionnels et aux écoles = hors TVA.'}), ARTF('art',['4'])],
+   ex:`CGV, article 4 : les prix en magasin et en ligne sont <b>TVA comprise</b> ; les offres aux professionnels et aux écoles sont <b>hors TVA</b>, la TVA est ajoutée sur la facture.`};
+ }},
+
+{id:'u3-ctrl', u:3, t:'Vérifier un devis avant l\'envoi', cm:'3.4.1', cours:'Économie appliquée et Droit',
+ obj:'Contrôler un devis (prix, calculs, frais, TVA, validité, conditions) et signaler l\'erreur.',
+ lesson:[
+  {h:'Pourquoi vérifier ?', t:`Un devis envoyé <b>engage</b> Papyrus pendant 30 jours. Une erreur de prix, et Papyrus perd de l'argent… ou le client.<br>Le monde professionnel ne permet pas l'envoi d'un document <b>imparfait</b>.`},
+  {h:'La checklist B1 (farde, P8)', t:`<ol><li>Le <b>client</b> et sa <b>remise</b> (P6).</li><li>Les <b>prix</b> : ceux du catalogue (P3).</li><li>Les <b>calculs</b> : refais chaque ligne.</li><li>Les <b>frais de livraison</b> (CGV, art. 5).</li><li>La <b>TVA</b> : le bon taux.</li><li>La <b>validité</b> : 30 jours (CGV, art. 2).</li><li>Les <b>conditions de paiement</b> de la fiche client.</li></ol>`},
+  {h:'Signaler l\'erreur', t:`Tu trouves une erreur ? Tu ne l'envoies pas !<br>Tu la <b>signales</b> à Karim El Amrani, avec la <b>bonne valeur</b>.<br>Exemple : « Ligne 2 : le prix du catalogue est 7,95 € et non 7,50 €. »`}
+ ],
+ memo:`<ul><li>Checklist B1 : client et remise (P6) · prix du catalogue (P3) · calculs · frais de livraison (art. 5) · taux de TVA · validité 30 jours (art. 2) · conditions de paiement (P6).</li><li>Une erreur → on <b>signale</b> au responsable avec la bonne valeur.</li></ul>`,
+ grid:[['Repérage de l\'erreur','L\'erreur est localisée parmi les rubriques du devis.','Type d\'erreur'],['Correction','La bonne valeur est retrouvée dans la farde ou recalculée.','Valeur correcte'],['Méthode','Le contrôle suit la checklist B1.','Contrôle complet du devis']],
+ src:['farde','cgv'],
+ gen(R, lv){
+  const types = lv===1 ? ['prix','calc','port','valid'] : ['prix','calc','port','valid','tva','cond'];
+  const err=R.pick(types), cid=R.pick(PROS_MAIL), c=CLIENTS[cid], dDev=weekday(R,YEAR0,YEAR1);
+  const n=R.i(2,3), arts=R.sh(ART21).slice(0,n);
+  const target = err==='port' ? R.i(60,130) : R.pick([R.i(60,130),R.i(170,320)]);
+  const rows=arts.map(a=>({a,q:Math.max(1,Math.round(target/n/a.p)),pu:a.p}));
+  const bad=R.i(0,n-1);
+  if(err==='prix') rows[bad].pu=r2(rows[bad].a.p+(rows[bad].a.p<2?R.pick([0.2,0.3,0.5]):R.pick([-0.5,-0.3,0.4,0.6,1])));
+  rows.forEach(r=>r.m=r2(r.q*r.pu));
+  if(err==='calc') rows[bad].m=r2(rows[bad].m+(rows[bad].m<15?R.pick([1,0.9,10]):R.pick([-10,-1,1,10,0.9])));
+  const mht=r2(rows.reduce((s,r)=>s+r.m,0)), portOk=mht<150?9.5:0, port=err==='port'?0:portOk, tot=r2(mht+port);
+  const tva = err==='tva' ? r2(tot*0.06) : r2(tot*0.21), ttc=r2(tot+tva);
+  const val = err==='valid' ? addDays(dDev,R.pick([15,20,28])) : addDays(dDev,30);
+  const cond = err==='cond' ? R.pick(CONDS.filter(x=>x!==c.cond && !/ligne/.test(x))) : c.cond;
+  const tbl=`<div class="paper" style="margin-top:8px"><div class="lh pap"><b>Papyrus SRL</b><small>Devis n° D-2026-0${R.i(110,190)} du ${fmtD(dDev)} – client ${cid} : ${esc(c.nom)}</small></div>
+   <table><tr><th>Code</th><th>Désignation</th><th>Qté</th><th>PU HTVA</th><th>Montant HTVA</th></tr>${rows.map(r=>`<tr><td>${r.a.c}</td><td>${esc(desig(r.a))}</td><td class="r">${r.q}</td><td class="r mono">${num2(r.pu)}</td><td class="r mono">${num2(r.m)}</td></tr>`).join('')}
+   <tr><td colspan="4">Total des marchandises HTVA</td><td class="r mono">${num2(mht)}</td></tr><tr><td colspan="4">Frais de livraison (CGV, art. 5)</td><td class="r mono">${num2(port)}</td></tr><tr><td colspan="4"><b>Total HTVA</b></td><td class="r mono">${num2(tot)}</td></tr><tr><td colspan="4">TVA 21 %</td><td class="r mono">${num2(tva)}</td></tr><tr><td colspan="4"><b>Total TVAC</b></td><td class="r mono"><b>${num2(ttc)}</b></td></tr></table>
+   <div style="font-size:12.5px">Offre valable jusqu'au <b>${fmtD(val)}</b> (CGV, art. 2) · Conditions de paiement : <b>${esc(cond)}</b></div></div>`;
+  const OPTS=[['prix','Un prix unitaire ne correspond pas au catalogue'],['calc','Le montant d\'une ligne est mal calculé'],['port','Les frais de livraison sont faux'],['valid','La date de validité est fausse'],['tva','La TVA est mal calculée'],['cond','Les conditions de paiement ne sont pas celles de la fiche client']];
+  const good = {prix:{v:rows[bad].a.p,t:'m'}, calc:{v:r2(rows[bad].q*rows[bad].pu),t:'m'}, port:{v:9.5,t:'m'}, valid:{v:addDays(dDev,30),t:'d'}, tva:{v:r2(tot*0.21),t:'m'}, cond:{v:c.cond,t:'c'}}[err];
+  const fn = v => { if(good.t==='m'){ const x=parseMoney(v); return !isNaN(x)&&Math.abs(x-good.v)<0.005; } if(good.t==='d'){ const d=parseD(v); return !!d && fmtD(d)===fmtD(good.v); } return norm(v).length>3 && (norm(good.v).includes(norm(v))||norm(v).includes(norm(good.v))); };
+  const goodTxt = good.t==='m'?e2(good.v):good.t==='d'?fmtD(good.v):good.v;
+  return {q:`Karim te demande de relire ce devis avant de le signer. <b>Il contient une erreur.</b> <button type="button" class="btn b-s" style="padding:3px 9px;font-size:12px" onclick="openFarde()">📁 Ouvrir la farde</button>${tbl}`,
+   f:[F.sel('err','Quelle est l\'erreur ?',err,OPTS,{rem:'Suis la checklist B1 dans l\'ordre : prix du catalogue, calculs des lignes, frais (art. 5), TVA, validité (art. 2), conditions de la fiche client.'}),
+      {k:'cor',l:'La bonne valeur (montant, date ou condition)',type:'fn',kind:'txt',fn,show:goodTxt,ph:good.t==='m'?'montant en €':good.t==='d'?'jj/mm/aaaa':'condition de paiement',rem:'Retrouve la bonne valeur dans la farde (P3, P6, P7) ou refais le calcul.'}],
+   ex:`Erreur : <b>${OPTS.find(o=>o[0]===err)[1]}</b>.<br>${{prix:()=>`Ligne ${rows[bad].a.c} : prix du catalogue = <b>${e2(rows[bad].a.p)}</b> (et non ${num2(rows[bad].pu)}).`,calc:()=>`Ligne ${rows[bad].a.c} : ${rows[bad].q} × ${num2(rows[bad].pu)} = <b>${e2(good.v)}</b>.`,port:()=>`Marchandises : ${num2(mht)} € &lt; 150 € → frais de <b>9,50 €</b> (CGV, art. 5).`,valid:()=>`${fmtD(dDev)} + 30 jours = <b>${fmtD(good.v)}</b> (CGV, art. 2).`,tva:()=>`TVA à 21 % : ${num2(tot)} × 21 ÷ 100 = <b>${e2(good.v)}</b> (le devis a appliqué 6 %).`,cond:()=>`Fiche ${cid} (P6) : <b>${esc(c.cond)}</b>.`}[err]()}`};
+ }},
+
+/* ===================== UNITÉ 4 – LA COMMANDE ===================== */
+{id:'u4-ctrl', u:4, t:'Contrôler la commande avec le devis', cm:'3.4.1', cours:'Économie appliquée et Droit',
+ obj:'Comparer une commande au devis, ligne par ligne, et décider de la suite.',
+ lesson:[
+  {h:'La commande arrive', t:`Le client a accepté notre devis : il envoie un <b>bon de commande</b>.<br>Avant de confirmer, tu <b>compares</b> la commande au devis, <b>ligne par ligne</b> (checklist A3, farde P8).`},
+  {h:'Que comparer ?', t:`Pour chaque ligne :<ul><li>le <b>code</b> et la désignation de l'article ;</li><li>la <b>quantité</b> ;</li><li>le <b>prix</b> unitaire (devis accepté = prix du devis).</li></ul>Et un article qui <b>n'était pas</b> dans le devis ?`},
+  {h:'Tout est conforme', t:`La commande reprend exactement le devis encore valable → la vente est conclue.<br>Tu envoies l'<b>accusé de réception</b> le jour même (checklist A3, étape 4).`},
+  {h:'Il y a un écart', t:`Quantité changée, prix différent, article en plus… → c'est une <b>nouvelle proposition</b> du client.<br>Tu ne confirmes pas tout seul : tu <b>signales l'écart à Karim</b> et tu contactes le client avant de confirmer.`}
+ ],
+ memo:`<ul><li>Comparer <b>chaque ligne</b> : code, quantité, prix (prix du devis).</li><li>Conforme → accusé de réception le jour même.</li><li>Écart (quantité, prix, article ajouté) = nouvelle proposition → <b>signaler à Karim</b> et contacter le client avant de confirmer.</li></ul>`,
+ grid:[['Comparaison ligne par ligne','Chaque ligne de la commande est comparée au devis.','Conforme / quantité / prix / article absent'],['Décision','La suite donnée est adaptée aux écarts trouvés.','Confirmer ou signaler à Karim']],
+ src:['farde','cgv'],
+ gen(R, lv){
+  const cid=R.pick(PROS_MAIL), c=CLIENTS[cid], arts=R.sh(ART21).slice(0,4);
+  const dev=arts.slice(0,3).map(a=>({a,q:qtyOf(R,a),pu:a.p}));
+  const cmd=dev.map(x=>({a:x.a,q:x.q,pu:x.pu,st:'ok'}));
+  const nE = lv===1 ? R.pick([0,1,1]) : R.pick([1,2,2]);
+  let horsUsed=false;
+  R.sh([0,1,2]).slice(0,nE).forEach(i=>{ let t=R.pick(lv===1?['qte','prix']:['qte','prix','hors']); if(t==='hors'){ if(horsUsed) t='qte'; horsUsed=true; }
+    if(t==='qte'){ cmd[i].q=cmd[i].q+R.pick([-2,2,5,10]); if(cmd[i].q<1) cmd[i].q+=6; cmd[i].st='qte'; }
+    else if(t==='prix'){ cmd[i].pu=r2(cmd[i].pu>2?cmd[i].pu-R.pick([0.2,0.5,1]):cmd[i].pu*0.9); cmd[i].st='prix'; }
+    else { cmd[i]={a:arts[3],q:qtyOf(R,arts[3]),pu:arts[3].p,st:'hors'}; } });
+  const any=cmd.some(x=>x.st!=='ok'), ref='D-2026-0'+R.i(110,190);
+  const T=(L,head)=>`<div class="paper" style="margin-top:6px"><b>${head}</b><table><tr><th>Code</th><th>Désignation</th><th>Qté</th><th>PU HTVA</th></tr>${L.map(x=>`<tr><td>${x.a.c}</td><td>${esc(desig(x.a))}</td><td class="r">${x.q}</td><td class="r mono">${num2(x.pu)}</td></tr>`).join('')}</table></div>`;
+  const STO=[['ok','Conforme au devis'],['qte','Quantité différente'],['prix','Prix différent'],['hors','Article absent du devis']];
+  const f=cmd.map((x,i)=>F.sel('l'+i,`Ligne ${i+1} de la commande (${x.a.c})`,x.st,STO,{rem:'Compare la même ligne dans le devis : le code, puis la quantité, puis le prix. Un code qui n\'est pas dans le devis = article absent du devis.'}));
+  f.push(F.sel('dec','Que fais-tu ?',any?'karim':'ar',[['ar','Tout est conforme : j\'envoie l\'accusé de réception aujourd\'hui'],['karim','Je signale les écarts à Karim et je contacte le client avant de confirmer'],['corr','Je corrige moi-même la commande et je livre']],{rem:'Une commande différente du devis est une nouvelle proposition : on ne confirme pas sans accord.'}));
+  return {q:`<b>${esc(c.nom)}</b> envoie sa commande, en réponse au devis <b>${ref}</b> (encore valable).<div class="g2">${T(dev,'🧾 Notre devis '+ref)}${T(cmd,'📨 La commande du client')}</div>`, f,
+   ex:cmd.map((x,i)=>`Ligne ${i+1} (${x.a.c}) : <b>${STO.find(o=>o[0]===x.st)[1]}</b>${x.st==='qte'?` (${dev[i].q} → ${x.q})`:x.st==='prix'?` (${num2(dev[i].pu)} → ${num2(x.pu)})`:''}`).join('<br>')+`<br>Décision : <b>${any?'signaler les écarts à Karim et contacter le client':'accusé de réception le jour même'}</b>.`};
+ }},
+
+{id:'u4-contrat', u:4, t:'Le contrat de vente', cm:'3.4.1', cours:'Droit',
+ obj:'Identifier les parties, le moment de la conclusion et les obligations du vendeur et de l\'acheteur.',
+ lesson:[
+  {h:'Un contrat, c\'est quoi ?', t:`Un <b>contrat</b> est un accord entre deux personnes (ou entreprises) qui crée des <b>obligations</b>.<br>La <b>vente</b> est le contrat le plus courant chez Papyrus.`},
+  {h:'Les parties', t:`<ul><li>Le <b>vendeur</b> : Papyrus SRL.</li><li>L'<b>acheteur</b> : le client (école, entreprise, particulier).</li></ul>Elles doivent être d'accord sur 2 éléments essentiels : <b>la chose</b> (les articles) et <b>le prix</b>.`},
+  {h:'Quand la vente est-elle conclue ?', t:`Dès l'accord sur la chose et le prix (ancien Code civil, art. 1583) — <b>avant</b> la livraison et le paiement.<br>Chez Papyrus : quand le client accepte notre offre ou quand nous confirmons sa commande (CGV, art. 3).`},
+  {h:'Les obligations', t:`<b>Vendeur</b> : livrer la marchandise <b>conforme</b> à la commande et la <b>garantir</b>.<br><b>Acheteur</b> : <b>payer</b> le prix et <b>prendre livraison</b>.<br>(ancien Code civil, art. 1582 : « l'un s'oblige à livrer une chose, et l'autre à la payer »)`},
+  {h:'La réserve de propriété', t:`En principe, l'acheteur devient propriétaire dès l'accord.<br>Mais les CGV de Papyrus (art. 7) prévoient une <b>réserve de propriété</b> : la marchandise reste à Papyrus <b>jusqu'au paiement complet</b>. Avant, le client ne peut ni la revendre ni la transformer.`}
+ ],
+ memo:`<ul><li>Vente = vendeur (Papyrus) + acheteur (client), accord sur <b>la chose et le prix</b>.</li><li>Conclue dès cet accord (anc. C. civ., art. 1583 ; CGV, art. 3), même avant livraison et paiement.</li><li>Vendeur : <b>livrer</b> conforme et <b>garantir</b>. Acheteur : <b>payer</b> et <b>prendre livraison</b>.</li><li><b>Réserve de propriété</b> (CGV, art. 7) : propriétaire après paiement complet.</li></ul>`,
+ grid:[['Parties et éléments essentiels','L\'élève identifie vendeur, acheteur, chose et prix.','Papyrus = vendeur ; client = acheteur ; chose + prix'],['Conclusion','L\'élève situe le moment de la conclusion.','Accord sur la chose et le prix'],['Obligations','L\'élève attribue les obligations à la bonne partie.','Livrer et garantir / payer et prendre livraison'],['Réserve de propriété','L\'élève applique l\'article 7 des CGV.','Propriété transférée au paiement complet']],
+ src:['vente','liv5','cgv'],
+ gen(R, lv){
+  const cid=R.pick(PROS_MAIL), c=CLIENTS[cid], k=R.pick(lv===1?['quand','vend','achet','parties']:['quand','vend','achet','parties','prop','ess']);
+  const n=c.nom;
+  const B={
+   quand:{q:`Papyrus et <b>${esc(n)}</b> sont d'accord sur 25 rames de papier à 5,45 € HTVA la rame. Rien n'est encore livré ni payé.`, l:'La vente est-elle déjà conclue ?', e:'oui', o:[['oui','Oui : il y a accord sur la chose et sur le prix'],['liv','Non : seulement à la livraison'],['pay','Non : seulement au paiement']], ex:'La vente est parfaite dès l\'accord sur la chose et le prix, même si rien n\'est livré ni payé (ancien Code civil, art. 1583 ; CGV, art. 3).', art:['3']},
+   vend:{q:`Dans la vente entre Papyrus et <b>${esc(n)}</b>…`, l:'Quelles sont les obligations de Papyrus (le vendeur) ?', e:'livrer', o:[['livrer','Livrer la marchandise conforme et la garantir'],['payer','Payer le prix et prendre livraison'],['rien','Aucune : le client a déjà le devis']], ex:'Le vendeur doit livrer une marchandise conforme à la commande et la garantir.'},
+   achet:{q:`Dans la vente entre Papyrus et <b>${esc(n)}</b>…`, l:'Quelles sont les obligations du client (l\'acheteur) ?', e:'payer', o:[['payer','Payer le prix et prendre livraison'],['livrer','Livrer la marchandise et la garantir'],['signer','Seulement signer le bon de livraison']], ex:'L\'acheteur doit payer le prix (à l\'échéance, CGV, art. 6) et prendre livraison de la marchandise.'},
+   parties:{q:`<b>${esc(n)}</b> achète des classeurs chez Papyrus SRL.`, l:'Qui est le vendeur ?', e:'pap', o:[['pap','Papyrus SRL'],['cli',n],['fou','Le fournisseur des classeurs']], ex:'Papyrus SRL vend : c\'est le vendeur. '+n+' achète : c\'est l\'acheteur.'},
+   prop:{q:`Papyrus a livré <b>${esc(n)}</b> le ${longD(weekday(R,YEAR0,YEAR1))}. La facture n'est pas encore payée.`, l:'À qui appartient la marchandise livrée ?', e:'pap', o:[['pap','Encore à Papyrus, jusqu\'au paiement complet'],['cli','Au client, depuis la livraison'],['moit','À moitié à chacun']], ex:'CGV, article 7 – réserve de propriété : la marchandise reste à Papyrus jusqu\'au paiement complet du prix.', art:['7']},
+   ess:{q:`Un client et Papyrus discutent d'une vente.`, l:'Sur quoi doivent-ils être d\'accord, au minimum, pour que la vente existe ?', e:'cp', o:[['cp','La chose vendue et le prix'],['dl','La date de livraison et le mode de paiement'],['fac','Le numéro de facture']], ex:'Les deux éléments essentiels de la vente sont la chose et le prix (ancien Code civil, art. 1583).'}
+  }[k];
+  const f=[F.sel('rep',B.l,B.e,R.sh(B.o),{rem:B.ex})]; if(B.art) f.push(ARTF('art',B.art));
+  return {q:B.q, f, ex:B.ex};
+ }},
+
+{id:'u4-ar', u:4, t:'L\'accusé de réception de commande', cm:'3.4.1', cours:'Économie appliquée',
+ obj:'Préparer l\'accusé de réception : destinataires, date de livraison confirmée, délai d\'envoi.',
+ lesson:[
+  {h:'À quoi sert l\'accusé de réception ?', t:`L'<b>accusé de réception</b> (AR) dit au client : « Nous avons bien reçu votre commande et nous la confirmons. »<br>Il reprend les articles, les quantités, les prix et la <b>date de livraison</b>.`},
+  {h:'Quand l\'envoyer ?', t:`Checklist A3, étape 4 : le <b>jour même</b> (J), <b>avant 17 h</b>.<br>Une copie va dans la farde « Commandes clients en cours ».`},
+  {h:'Les destinataires', t:`<ul><li><b>À</b> : l'adresse e-mail du client (fiche P6).</li><li><b>Cc</b> : Karim El Amrani (k.elamrani@papyrus.be) — règle Papyrus pour les devis et les AR.</li><li><b>Cci</b> : vide.</li><li>Pièce jointe : <b>aucune</b> (tout est dans le texte).</li></ul>`},
+  {h:'La date confirmée', t:`Articles en stock : commande + <b>2 jours ouvrables</b> (CGV, art. 5).<br>Date souhaitée possible → tu la confirmes. Trop tôt → tu proposes la première date possible.`}
+ ],
+ memo:`<ul><li>AR le <b>jour même</b>, avant 17 h (checklist A3, étape 4).</li><li>À : client (P6) · Cc : <b>k.elamrani@papyrus.be</b> · Cci : vide · pas de pièce jointe.</li><li>Contenu : articles, quantités, prix, <b>date de livraison confirmée</b> (commande + 2 jours ouvrables minimum).</li></ul>`,
+ grid:[['Destinataires','À, Cc et Cci respectent la règle Papyrus.','Client en À ; Karim en Cc ; Cci vide'],['Date de livraison','La date confirmée respecte le délai de l\'art. 5.','Date souhaitée ou commande + 2 jours ouvrables'],['Délai d\'envoi','L\'AR part le jour même.','Jour J, avant 17 h']],
+ src:['farde','cgv'],
+ gen(R, lv){
+  const cid=R.pick(PROS_MAIL), c=CLIENTS[cid], dC=weekday(R,YEAR0,YEAR1), w=addBiz(dC,R.pick(lv===1?[2,3,4]:[1,2,3,4])), liv=addBiz(dC,2), conf=w>=liv?w:liv, num='BC-'+R.i(2026100,2026999);
+  return {q:`Le <b>${longD(dC)}</b> à 10 h, <b>${esc(c.nom)}</b> envoie sa commande n° <b>${num}</b> (articles en stock, conforme au devis). Il souhaite être livré le <b>${longD(w)}</b>.<br>Prépare l'accusé de réception.`,
+   f:[F.has('to','À (adresse du client)',c.mail,{ph:'adresse e-mail', rem:'L\'adresse du client est dans sa fiche (farde, P6).'}),
+      F.has('cc','Cc',MAIL_CC,{ph:'adresse e-mail', rem:'Règle Papyrus : Karim El Amrani (k.elamrani@papyrus.be) en copie des devis et des accusés de réception.'}),
+      F.sel('pj','Pièce jointe','aucune',[['aucune','Aucune'],['devis','Le devis en PDF'],['bl','Le bon de livraison']],{rem:'L\'accusé de réception confirme la commande dans le texte : pas de pièce jointe.'}),
+      F.date('conf','Date de livraison confirmée',conf,{rem:'Commande + 2 jours ouvrables au minimum ; si la date souhaitée est plus tard, tu la confirmes.'}),
+      F.sel('quand','Quand envoies-tu l\'accusé de réception ?','j',[['j','Aujourd\'hui, avant 17 h'],['j1','Demain'],['liv','Le jour de la livraison']],{rem:'Checklist A3, étape 4 : le jour même, avant 17 h.'})],
+   ex:`À : <b>${esc(c.mail)}</b> · Cc : <b>${MAIL_CC}</b> · pas de pièce jointe · date confirmée : ${w>=liv?'la date souhaitée':'la première date possible'} = <b>${longD(conf)}</b> (au plus tôt ${fmtD(liv)}) · envoi <b>le jour même avant 17 h</b>.`};
+ }},
+
+/* ===================== UNITÉ 5 – LA LIVRAISON ===================== */
+{id:'u5-bl', u:5, t:'Le bon de livraison et la livraison partielle', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Établir les quantités du bon de livraison quand le stock est insuffisant.',
+ lesson:[
+  {h:'Le bon de livraison', t:`Le <b>bon de livraison</b> (BL) accompagne la marchandise.<br>Il donne les articles et les <b>quantités livrées</b>. Il n'a <b>pas de prix</b> : les prix sont sur la facture.<br>Le client le <b>signe</b> à la réception.`},
+  {h:'Le stock ne suffit pas', t:`Avant de préparer, Enzo regarde le <b>stock</b>.<br>Stock suffisant → on livre tout.<br>Stock insuffisant → <b>livraison partielle</b> : on livre ce qu'on a.`},
+  {h:'Le reliquat', t:`<div class="lform">quantité livrée = stock disponible (au maximum la quantité commandée)<br>reliquat = quantité commandée − quantité livrée</div>Le <b>reliquat</b> sera livré plus tard, après le réassort chez le fournisseur (farde, P4).`},
+  {h:'Et la facture ?', t:`On ne facture que ce qui est <b>livré</b>.<br>Le reliquat sera facturé quand il sera livré.`}
+ ],
+ memo:`<ul><li>BL : articles et <b>quantités livrées</b>, <b>sans prix</b>, signé par le client.</li><li>Quantité livrée = stock disponible (max. la quantité commandée).</li><li><b>Reliquat</b> = commandé − livré → livré plus tard.</li><li>On facture seulement le livré.</li></ul>`,
+ grid:[['Quantités livrées','Chaque quantité livrée tient compte du stock.','Minimum entre commandé et stock'],['Reliquat','Le reste à livrer est calculé.','Commandé − livré'],['Contenu du BL','Le BL ne comporte pas de prix.','Articles et quantités, sans prix']],
+ src:['farde'],
+ gen(R, lv){
+  const n=R.i(2,3), arts=R.sh(ART21).slice(0,n), short=R.i(0,n-1);
+  const rows=arts.map((a,i)=>{ const q=qtyOf(R,a); const st = (i===short || (lv===2 && R.ch(.4))) ? R.i(0,Math.max(0,q-1)) : q+R.i(0,30); return {a,q,st,liv:Math.min(q,st),rel:q-Math.min(q,st)}; });
+  const f=[]; rows.forEach((r,i)=>{ f.push(F.int('l'+i,`${r.a.c} – quantité livrée`,r.liv,{zeroOk:true, rem:'On livre ce qui est en stock, sans dépasser la quantité commandée.'}), F.int('r'+i,`${r.a.c} – reliquat`,r.rel,{zeroOk:true, rem:'Reliquat = quantité commandée − quantité livrée.'})); });
+  if(lv===1) f.push(F.sel('prix','Le bon de livraison indique-t-il les prix ?','non',[['oui','Oui'],['non','Non']],{rem:'Le BL ne comporte pas de prix : ils sont sur la facture.'}));
+  const t=tblLines(rows,[{h:'Code',v:r=>r.a.c},{h:'Désignation',v:r=>esc(desig(r.a))},{h:'Commandé',r:1,v:r=>r.q},{h:'En stock',r:1,v:r=>r.st}]);
+  return {q:`Enzo prépare la commande. Voici le stock du magasin.${t}Complète le bon de livraison.`, f,
+   ex:rows.map(r=>`${r.a.c} : livré <b>${r.liv}</b>${r.rel?` · reliquat ${r.q} − ${r.liv} = <b>${r.rel}</b>`:' · pas de reliquat'}`).join('<br>')+(lv===1?'<br>Le BL n\'a <b>pas de prix</b>.':'')};
+ }},
+
+{id:'u5-reserve', u:5, t:'Réserves et réclamations à la livraison', cm:'3.4.1', cours:'Droit',
+ obj:'Appliquer l\'article 5 des CGV : réserve sur le bon de livraison, réclamation écrite dans les 5 jours ouvrables.',
+ lesson:[
+  {h:'Vérifier à la réception', t:`À la livraison, le client <b>vérifie</b> l'état et la conformité de la marchandise (CGV, art. 5).<br>Carton abîmé, article manquant ou erroné ? Il le note <b>tout de suite</b>.`},
+  {h:'La réserve', t:`La <b>réserve</b> est une remarque écrite <b>sur le bon de livraison</b>, avant de signer.<br>Exemple : « 1 carton de papier écrasé ».<br>Avec une réserve, le problème est prouvé : on ne facture pas ce qui est refusé.`},
+  {h:'La réclamation écrite', t:`Le client découvre le problème plus tard ? Il doit envoyer une <b>réclamation écrite</b> dans les <b>5 jours ouvrables</b> (CGV, art. 5).<div class="lform">date limite = livraison + 5 jours ouvrables</div>Un simple coup de téléphone ne suffit pas : demande-lui de l'écrire.`},
+  {h:'Hors délai ?', t:`Une réclamation d'un client professionnel qui arrive <b>après</b> le délai : Papyrus n'est pas obligé de l'accepter. Tu préviens Marc Dupont ; un geste commercial reste possible.<br>⚠ Pour un <b>particulier</b>, la garantie légale de 2 ans (CGV, art. 8) protège toujours le consommateur.`}
+ ],
+ memo:`<ul><li>À la réception : le client vérifie et note toute <b>réserve sur le BL</b> (CGV, art. 5).</li><li>Problème découvert après : <b>réclamation écrite</b> dans les <b>5 jours ouvrables</b>.</li><li>BL signé sans réserve + appel → demander l'écrit, facturer selon le BL, note de crédit si la réclamation est fondée.</li><li>Particulier : garantie légale de 2 ans (CGV, art. 8).</li></ul>`,
+ grid:[['Date limite','La date limite de réclamation est calculée en jours ouvrables.','Livraison + 5 jours ouvrables'],['Recevabilité','L\'élève décide si la réclamation est dans le délai et dans la bonne forme.','Écrite, dans le délai'],['Suite à donner','L\'élève choisit la réaction professionnelle.','Selon le cas : facturer le livré accepté, demander l\'écrit, prévenir Marc'],['Justification','L\'élève cite l\'article 5 des CGV.','CGV, art. 5']],
+ src:['cgv'],
+ gen(R, lv){
+  const cid=R.pick(PROS_MAIL), c=CLIENTS[cid], dL=weekday(R,YEAR0,YEAR1), lim=addBiz(dL,5);
+  const k = lv===1 ? R.pick(['res','tel']) : R.pick(['res','tel','late','ok']);
+  const pb=R.pick(['un carton de papier écrasé','2 boîtes de stylos manquantes','des classeurs bleus au lieu de noirs']);
+  const base=F.date('lim','Date limite pour une réclamation écrite',lim,{rem:'Date de livraison + 5 jours ouvrables (CGV, art. 5). Saute les samedis et dimanches.'});
+  if(k==='res') return {q:`Livraison chez <b>${esc(c.nom)}</b> le <b>${longD(dL)}</b>. Avant de signer, le client écrit sur le bon de livraison : « ${pb} ».`,
+    f:[base,F.sel('rep','Que vaut cette remarque ?','ok',[['ok','C\'est une réserve valable : notée sur le BL, au moment de la réception'],['non','Elle ne compte pas : il fallait téléphoner'],['tard','Elle arrive trop tard']],{rem:'La réserve se note sur le bon de livraison, à la réception : c\'est exactement ce que demande l\'article 5.'}),ARTF('art',['5'])],
+    ex:`Réserve notée sur le BL à la réception : elle est <b>valable</b> (CGV, art. 5). On facture seulement ce qui est livré et accepté. Date limite d'une réclamation écrite : ${longD(lim)}.`};
+  if(k==='tel'){ const dT=addBiz(dL,R.i(1,3)); return {q:`Livraison chez <b>${esc(c.nom)}</b> le <b>${longD(dL)}</b>, BL signé <b>sans réserve</b>. Le <b>${longD(dT)}</b>, le client téléphone : « ${pb} ».`,
+    f:[base,F.sel('rep','Que fais-tu ?','ecrit',[['ecrit','Je lui demande une réclamation écrite dans le délai, je préviens Marc et je facture selon le BL'],['retire','Je retire tout de suite les articles de la facture'],['refus','Je refuse : il fallait le noter sur le BL']],{rem:'Un appel ne suffit pas : la réclamation doit être écrite, dans les 5 jours ouvrables. On facture selon le BL ; une note de crédit corrigera si c\'est fondé.'}),ARTF('art',['5'])],
+    ex:`Le client est encore dans le délai (jusqu'au ${longD(lim)}), mais il doit <b>écrire</b> (CGV, art. 5). Tu préviens Marc et tu factures selon le BL ; une note de crédit corrigera si la réclamation est fondée.`}; }
+  if(k==='late'){ const dE=addBiz(dL,R.i(7,12)); return {q:`Livraison chez <b>${esc(c.nom)}</b> (client professionnel) le <b>${longD(dL)}</b>, BL signé sans réserve. Le <b>${longD(dE)}</b>, Papyrus reçoit un e-mail : « ${pb} ».`,
+    f:[base,F.sel('dans','La réclamation est-elle dans le délai ?','non',[['oui','Oui'],['non','Non']],{rem:'Compare la date de l\'e-mail avec la date limite (livraison + 5 jours ouvrables).'}),
+       F.sel('rep','Que fais-tu ?','marc',[['marc','Je préviens Marc : Papyrus n\'est pas obligé d\'accepter, un geste commercial reste possible'],['acc','J\'accepte tout de suite et j\'envoie une note de crédit'],['ign','Je supprime l\'e-mail']],{rem:'Hors délai, Papyrus peut refuser ; c\'est une décision de Marc, pas la tienne. On ne supprime jamais une réclamation.'}),ARTF('art',['5'])],
+    ex:`Date limite : ${longD(lim)}. E-mail du ${fmtD(dE)} → <b>hors délai</b>. Tu préviens Marc : Papyrus n'est pas obligé d'accepter (CGV, art. 5), mais un geste commercial reste possible.`}; }
+  const dE=addBiz(dL,R.i(1,4));
+  return {q:`Livraison chez <b>${esc(c.nom)}</b> le <b>${longD(dL)}</b>, BL signé sans réserve. Le <b>${longD(dE)}</b>, le client envoie un <b>e-mail</b> : « ${pb} ».`,
+    f:[base,F.sel('dans','La réclamation est-elle dans le délai ?','oui',[['oui','Oui'],['non','Non']],{rem:'Compare la date de l\'e-mail avec la date limite.'}),ARTF('art',['5'])],
+    ex:`Date limite : ${longD(lim)}. E-mail du ${fmtD(dE)} → réclamation <b>écrite et dans le délai</b> (CGV, art. 5) : Marc vérifie, puis une note de crédit ou un nouvel envoi corrigera.`};
+ }},
+
+{id:'u5-factq', u:5, t:'Que facturer après la livraison ?', cm:'7.3.2', cours:'Économie appliquée',
+ obj:'Déterminer les quantités à facturer à partir du bon de livraison signé et des réserves.',
+ lesson:[
+  {h:'Pas de BL signé, pas de facture', t:`Checklist B3, étape 1 : avant de facturer, tu dois avoir le <b>bon de livraison signé</b> par le client.`},
+  {h:'On facture ce qui est accepté', t:`<div class="lform">quantité à facturer = quantité livrée − quantité refusée (réserve)</div>Exemple : 20 rames livrées, réserve « 2 rames mouillées » → on facture <b>18</b> rames.`},
+  {h:'Les autres cas', t:`<ul><li><b>Article manquant</b> : pas livré → pas facturé.</li><li><b>Livraison partielle</b> : on facture le livré ; le reliquat plus tard.</li><li><b>Livré en trop</b>, le client garde le surplus → on facture ce qu'il garde ; il le refuse → on facture la quantité commandée.</li></ul>`},
+  {h:'Le montant de la ligne', t:`Ensuite, c'est le calcul habituel :<div class="lform">montant HTVA = quantité facturée × prix unitaire</div>Avec le prix du <b>devis accepté</b>.`}
+ ],
+ memo:`<ul><li>BL signé obligatoire (checklist B3).</li><li>À facturer = livré − refusé (réserve sur le BL).</li><li>Manquant : non facturé · partiel : le livré · surplus gardé : facturé.</li><li>Montant = quantité facturée × prix du devis.</li></ul>`,
+ grid:[['Quantité à facturer','La quantité tient compte du BL et des réserves.','Livré − refusé'],['Montant de la ligne','Le montant utilise la quantité facturée.','Quantité facturée × prix unitaire']],
+ src:['farde','cgv'],
+ gen(R, lv){
+  const a=R.pick(ART21), q=Math.max(6,qtyOf(R,a)), k=R.pick(lv===1?['res','part']:['res','part','manq','surg','surr']);
+  let liv=q, ref=0, txt='', fq;
+  if(k==='res'){ ref=R.i(1,Math.min(4,q-1)); fq=q-ref; txt=`Livré : <b>${q}</b>. Réserve sur le BL : « ${ref} ${unitTxt(a,ref)} abîmé${ref>1?'s':''}, refusé${ref>1?'s':''} ».`; }
+  else if(k==='part'){ liv=R.i(1,q-1); fq=liv; txt=`Stock insuffisant : livré <b>${liv}</b> sur ${q} commandés (reliquat plus tard). BL signé sans réserve.`; }
+  else if(k==='manq'){ ref=R.i(1,3); liv=q-ref; fq=liv; txt=`Le BL indique ${q}, mais le client a noté en réserve : « ${ref} manquant${ref>1?'s':''} ». Il a donc reçu <b>${liv}</b>.`; }
+  else if(k==='surg'){ liv=q+R.i(1,4); fq=liv; txt=`Erreur du magasin : <b>${liv}</b> livrés pour ${q} commandés. Le client téléphone : il <b>garde</b> tout.`; }
+  else { liv=q+R.i(1,4); fq=q; txt=`Erreur du magasin : <b>${liv}</b> livrés pour ${q} commandés. Le client <b>refuse</b> le surplus, Enzo le reprend.`; }
+  const mt=r2(fq*a.p);
+  return {q:`Commande : <b>${q} ${unitTxt(a,q)}</b> de « ${esc(desig(a))} » à <b>${e2(a.p)}</b> HTVA (prix du devis).<br>${txt}<br>Prépare la ligne de la facture.`,
+   f:[F.int('qf','Quantité à facturer',fq,{rem:'On facture ce que le client a reçu et accepté : livré − refusé.'}),F.money('mt','Montant HTVA de la ligne',mt,{rem:'Montant = quantité facturée × prix unitaire du devis.'})],
+   ex:`Quantité à facturer : <b>${fq}</b> · Montant : ${fq} × ${num2(a.p)} = <b>${e2(mt)}</b>`};
+ }}
+];
+const SK = Object.fromEntries(SKILLS.map(s=>[s.id,s]));
+
+/* =====================================================================
+   A3. LA BOUCLE PAR COMPÉTENCE : Apprendre → S'exercer → Appliquer → Se tester → Remédier
+   Échelle : TB (5) · B (4) · S (3) · I (2) · TI (0-1). Seuil de réussite : S.
+   3 remédiations sans succès → la compétence est signalée au professeur.
+   ===================================================================== */
+const COMP_KEY='papyrus_comp';
+const EX_NEED=3, GUIDE_NEED=3, REMED_MAX=3;
+const LVL = n => n>=5?'TB':n===4?'B':n===3?'S':n===2?'I':'TI';
+const LVL_TXT = {TB:'Très bien',B:'Bien',S:'Satisfaisant',I:'Insuffisant',TI:'Très insuffisant'};
+const LVL_COM = {TB:'Maîtrise complète : calculs et justifications exacts.',B:'Bonne maîtrise : une erreur isolée.',S:'Maîtrise suffisante : quelques erreurs, la démarche est correcte.',I:'Maîtrise insuffisante : plusieurs erreurs de méthode. Remédiation conseillée.',TI:'Compétence non maîtrisée : reprendre la leçon et les exercices guidés.'};
+const lvlBadge = n => n==null ? '<span class="alv none">—</span>' : `<span class="alv l${LVL(n)}" title="${LVL_TXT[LVL(n)]}">${LVL(n)}</span>`;
+function compGet(){ try{ const v=JSON.parse(localStorage.getItem(COMP_KEY)||'null'); if(v&&v.sk) return v; }catch(e){} return {v:1, sk:{}, units:{}, defi:false}; }
+function compSet(v){ try{ localStorage.setItem(COMP_KEY, JSON.stringify(v)); }catch(e){} }
+function skGet(id){ return Object.assign({lesson:0, ex:0, exOk:0, tests:[], best:null, last:null, fails:0, inRemed:false, guided:0, flag:false, lastErr:[]}, compGet().sk[id]||{}); }
+function skPut(id, st){ const c=compGet(); c.sk[id]=st; compSet(c); }
+function skStatus(st){
+  if(st.flag) return {k:'flag', t:'Signalée au professeur', ic:'🚩'};
+  if(st.best!=null && st.best>=3 && !st.inRemed) return {k:'ok', t:'Acquise – '+LVL_TXT[LVL(st.best)], ic:'✅'};
+  if(st.inRemed) return {k:'rem', t:'Remédiation en cours', ic:'🔁'};
+  if(st.exOk>=EX_NEED) return {k:'test', t:'Prête pour le test', ic:'📝'};
+  if(st.lesson||st.ex) return {k:'cur', t:'En cours', ic:'✏️'};
+  return {k:'new', t:'À découvrir', ic:'○'};
+}
+const unitSkills = n => SKILLS.filter(s=>s.u===n);
+const unitDone = n => { const L=unitSkills(n); return L.length && L.every(s=>{ const st=skGet(s.id); return st.best!=null&&st.best>=3&&!st.inRemed; }); };
+function defiOpen(){ const c=compGet(); if(c.defi) return true; if(UNITS.some(u=>unitSkills(u.n).length&&unitDone(u.n))) return true; const p=store.get(); return !!(p&&p.num>0); }
+function nextSkill(){ return SKILLS.find(s=>{ const st=skGet(s.id); return !(st.best!=null&&st.best>=3&&!st.inRemed); }); }
+function compCount(){ return SKILLS.filter(s=>{ const st=skGet(s.id); return st.best!=null&&st.best>=3&&!st.inRemed; }).length; }
+function compSummaryOf(data){ let c=null; try{ c=JSON.parse(data[COMP_KEY]||'null'); }catch(e){} if(!c||!c.sk) return '0 compétence acquise'; const n=SKILLS.filter(s=>{ const x=c.sk[s.id]; return x&&x.best!=null&&x.best>=3&&!x.inRemed; }).length; return `${n} compétence${n>1?'s':''} acquise${n>1?'s':''} sur ${SKILLS.length}`; }
+
+/* ---------- La visage de Marc ---------- */
+let MARC_N=0;
+function marcFace(){ const m=ORG.find(x=>x.id==='marc'); return m ? avatar3D(Object.assign({id:'mcA'+(MARC_N++), nom:m.nom, bg:'#dcfce7'}, m.p)) : '🧑‍💼'; }
+
+/* =====================================================================
+   LA CARTE DE COMPÉTENCES (accueil)
+   ===================================================================== */
+function compMapCard(){
+  const nx=nextSkill(), n=compCount(), tg=tutoGet();
+  return `<div class="card amap" style="margin-top:14px">
+   <div class="amh"><div><h3>🗺️ Ma carte de compétences <span class="amsub">Cycle 1 – Gestion de la clientèle</span></h3>
+    <p class="lead">Pour chaque compétence, avance à ton rythme : <b>📖 Apprendre → ✏️ S'exercer → 💼 Appliquer → 📝 Se tester</b> → 🔁 Remédier si besoin. Niveaux : TB · B · S · I · TI (réussite à partir de S).</p></div>
+    <div class="amstat"><b>${n}</b>/${SKILLS.length}<small>compétences acquises</small></div></div>
+   ${nx?`<div class="amnext">▶ <b>Ta prochaine étape :</b> ${esc(nx.t)} <span class="amu">(unité ${nx.u})</span> <button class="btn b-g" onclick="openSkill('${nx.id}')">Continuer →</button></div>`:`<div class="amnext good">🏆 <b>Toutes les compétences des unités 2 à 5 sont acquises !</b> Le mode défi t'attend.</div>`}
+   <div class="aunits">${UNITS.map(u=>unitCard(u, tg)).join('')}</div>
+   <div class="hint2" style="margin-top:8px">🧮 Le <b>tableur</b> (en haut) fonctionne sans internet. 💾 Pense à sauvegarder ta progression sur ta clé USB.</div></div>`;
+}
+function unitCard(u, tg){
+  if(u.live==='tuto') return `<div class="aunit u0"><div class="auh"><span class="aun">${u.n}</span><b>${u.ic} ${u.t}</b></div><p>${u.txt}</p>
+    <div class="auf">${tg.done?'<span class="aok">✅ Formation terminée</span>':''}<button class="btn b-s" onclick="startTuto()">${tg.done?'🔁 Refaire':'▶ Commencer'}</button></div></div>`;
+  if(u.soon) return `<div class="aunit soon"><div class="auh"><span class="aun">${u.n}</span><b>${u.ic} ${u.t}</b>${u.opt?'<span class="aopt">facultatif en 5e</span>':''}</div><p>${u.txt}</p><div class="auf"><span class="asoon">🔒 Bientôt (version ${u.soon})</span></div></div>`;
+  const L=unitSkills(u.n), done=L.filter(s=>{ const st=skGet(s.id); return st.best!=null&&st.best>=3&&!st.inRemed; }).length, ap=(compGet().units[u.n]||{});
+  return `<div class="aunit${done===L.length?' udone':''}"><div class="auh"><span class="aun">${u.n}</span><b>${u.ic} ${u.t}</b><span class="acm" title="Compétences du programme">CM ${u.cm}</span></div>
+   <div class="ask">${L.map(s=>{ const st=skGet(s.id), S=skStatus(st); return `<button class="askrow s-${S.k}" onclick="openSkill('${s.id}')" title="${S.t}"><span class="asi">${S.ic}</span><span class="ast">${esc(s.t)}</span>${lvlBadge(st.best)}</button>`; }).join('')}</div>
+   <div class="auf"><span class="aprog">${done}/${L.length}</span><button class="btn b-s" onclick="startUnitApply(${u.n})" title="Un dossier complet de vente pour mettre en pratique cette unité">💼 Appliquer${ap.n?` <small>(${ap.n} fait${ap.n>1?'s':''})</small>`:''}</button></div></div>`;
+}
+function defiCard(){
+  if(defiOpen()) return campCard().replace('🚀 Mon parcours de stagiaire <span style="font-weight:600;font-size:12.5px;color:var(--mut)">— recommandé</span>','🏆 Mode défi – le parcours de stagiaire en 10 paliers');
+  return `<div class="dcard camp alock" style="margin-top:14px"><h3>🏆 Mode défi – le parcours de stagiaire en 10 paliers <span class="asoon">🔒</span></h3>
+   <p style="font-size:13px">Des dossiers complets qui s'enchaînent, de plus en plus difficiles. Il s'ouvre quand tu as <b>acquis toutes les compétences d'une unité</b> (niveau S ou mieux). Ton professeur peut aussi l'ouvrir.</p></div>`;
+}
+
+/* =====================================================================
+   LA PAGE D'UNE COMPÉTENCE
+   ===================================================================== */
+let AX=null;    // {sid, phase, li (écran de leçon), item, tries, solved, revealed, mode, test}
+const PHASES=[['learn','📖','Apprendre'],['ex','✏️','S\'exercer'],['apply','💼','Appliquer'],['test','📝','Se tester'],['remed','🔁','Remédier']];
+function openSkill(id, phase){
+  if(typeof coachStop==='function') coachStop(); calcClose();
+  const st=skGet(id);
+  const ph = phase || (st.inRemed?'remed':!st.lesson?'learn':st.exOk>=EX_NEED&&st.best==null?'test':'ex');
+  AX={sid:id, phase:ph, li:0, mode: ph==='remed'?'guided':'ex'};
+  if(ph==='ex') newExercise();
+  renderSkill(); window.scrollTo({top:0});
+}
+function canTest(st){ return st.inRemed ? st.guided>=GUIDE_NEED : (st.exOk>=EX_NEED || st.best!=null); }
+function phaseState(k, st){
+  if(k==='learn') return st.lesson?'done':'';
+  if(k==='ex') return st.exOk>=EX_NEED?'done':'';
+  if(k==='apply'){ const ap=compGet().units[SK[AX.sid].u]||{}; return ap.n?'done':''; }
+  if(k==='test') return st.best!=null&&st.best>=3?'done':canTest(st)?'':'lock';
+  if(k==='remed') return st.inRemed?'':st.fails?'done':'lock';
+}
+function goPhase(k){
+  const st=skGet(AX.sid), s=phaseState(k,st); if(s==='lock'){ phaseLockMsg(k,st); return; }
+  if(k==='test'){ startTest(); return; }
+  AX.phase=k; if(k==='ex'){ AX.mode='ex'; newExercise(); } if(k==='remed') AX.mode='guided'; if(k==='learn') AX.li=0;
+  renderSkill();
+}
+function phaseLockMsg(k,st){
+  const b=$('abody'); if(!b) return;
+  const t = k==='test' ? (st.inRemed?`Termine d'abord tes <b>exercices guidés</b> (${st.guided}/${GUIDE_NEED}) dans la remédiation.`:`Réussis encore <b>${EX_NEED-st.exOk} exercice${EX_NEED-st.exOk>1?'s':''}</b> pour débloquer le test.`) : 'La remédiation s\'ouvre seulement si un test est en dessous de S.';
+  b.insertAdjacentHTML('afterbegin',`<div class="fb info" id="alockmsg">🔒 ${t}</div>`); setTimeout(()=>{ const m=$('alockmsg'); if(m) m.remove(); },3500);
+}
+function renderSkill(){
+  const sk=SK[AX.sid], st=skGet(sk.id), S=skStatus(st), u=UNITS.find(x=>x.n===sk.u);
+  $('app').innerHTML=`<div class="card askill">
+   <div class="ahead"><button class="btn b-s" onclick="goHome()">← Ma carte</button>
+    <div class="ahtit"><small>Unité ${u.n} · ${u.ic} ${u.t}</small><h2>${esc(sk.t)}</h2>
+     <div class="achips"><span class="tag">Compétence ${sk.cm} (CM)</span><span class="tag">${esc(sk.cours)}</span><span class="tag s-${S.k}">${S.ic} ${S.t}</span>${st.best!=null?`<span class="tag">Meilleur test : ${LVL(st.best)}</span>`:''}</div></div></div>
+   <p class="aobj">🎯 ${esc(sk.obj)}</p>
+   ${st.flag?`<div class="fb bad">🚩 <b>Ton professeur est prévenu</b> : cette compétence te pose encore problème après ${REMED_MAX} remédiations. Demande-lui de l'aide. Tu peux continuer à t'entraîner.</div>`:''}
+   <div class="aphases">${PHASES.map(([k,ic,t])=>{ const ps=phaseState(k,st); return `<button class="aph ${AX.phase===k?'cur':''} ${ps}" onclick="goPhase('${k}')"><span>${ic}</span>${t}${k==='ex'?` <small>${Math.min(st.exOk,EX_NEED)}/${EX_NEED}</small>`:''}${k==='remed'&&st.inRemed?` <small>${st.guided}/${GUIDE_NEED}</small>`:''}</button>`; }).join('<i>→</i>')}</div>
+   <div id="abody"></div></div>`;
+  ({learn:viewLesson, ex:viewExercise, apply:viewApply, remed:viewRemed, test:viewTest, res:viewResults})[AX.phase]();
+}
+
+/* ---------- 📖 Apprendre ---------- */
+function viewLesson(){
+  const sk=SK[AX.sid], L=sk.lesson, i=AX.li, last=i===L.length-1;
+  $('abody').innerHTML=`<div class="alesson"><div class="amarc">${marcFace()}<b>Marc</b><small>ton tuteur</small></div>
+   <div class="abub"><div class="abt">${i+1}/${L.length} · <b>${L[i].h}</b></div><div class="abx">${L[i].t}</div>
+    <div class="adots">${L.map((_,j)=>`<span class="${j===i?'on':j<i?'past':''}" onclick="AX.li=${j};viewLesson()"></span>`).join('')}</div>
+    <div class="actions"><button class="btn b-s" ${i?'':'disabled'} onclick="AX.li--;viewLesson()">← Précédent</button>${last?`<button class="btn b-g" onclick="lessonDone()">J'ai compris : je m'exerce →</button>`:`<button class="btn b-g" onclick="AX.li++;viewLesson()">Suivant →</button>`}</div></div></div>
+   <details class="amemo"${last?' open':''}><summary>📌 À retenir (fiche mémo)</summary>${sk.memo}</details>
+   <div class="actions"><button class="btn b-s" onclick="openFiche('${sk.id}',false)">🖨 Imprimer ma fiche de cours</button></div>`;
+}
+function lessonDone(){ const st=skGet(AX.sid); st.lesson=1; skPut(AX.sid,st); if(st.inRemed){ AX.phase='remed'; AX.mode='guided'; } else { AX.phase='ex'; AX.mode='ex'; newExercise(); } renderSkill(); }
+
+/* ---------- Les champs ---------- */
+function aField(f, guided){
+  const dk=`data-k="${f.k}"`; let ctl;
+  if(f.kind==='formula') ctl=`<input class="fld mono" ${dk} placeholder="${esc(f.ph||'ta formule, ex. 12 × 5,45')}" autocomplete="off">`;
+  else if(f.kind==='money') ctl=`<span class="amoney"><input class="fld money mono" ${dk} ${f.f?`data-f="${f.f}"`:''} inputmode="decimal" placeholder="0,00" autocomplete="off"><button type="button" class="acalc" title="Calculatrice" onclick="event.stopPropagation();calcOpen(this.previousElementSibling)">🧮</button><span class="aeu">€</span></span>`;
+  else if(f.kind==='int') ctl=`<input class="fld mono" ${dk} inputmode="numeric" style="max-width:130px" autocomplete="off">`;
+  else if(f.kind==='date') ctl=`<input type="date" class="fld mono" ${dk}>`;
+  else if(f.kind==='sel') ctl=`<select class="fld" ${dk}><option value="">— choisir —</option>${f.opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`;
+  else ctl=`<input class="fld" ${dk} placeholder="${esc(f.ph||'')}" autocomplete="off">`;
+  return `<div class="frow"><label>${f.l}${guided&&f.rem?`<small class="ahint">💡 ${f.rem}</small>`:''}</label><div>${ctl}<div class="afb" data-fb="${f.k}"></div></div></div>`;
+}
+const aEl = k => document.querySelector(`#form [data-k="${k}"]`);
+function aCheck(f, v){ if(f.type==='fn') return !!f.fn(v); return check(f, v); }
+function aShow(f){ if(f.show!=null) return String(f.show); if(f.kind==='sel'){ const e=f.type==='oneof'?f.exps[0]:f.exp; return (f.opts.find(o=>o[0]===e)||[e,e])[1]; } return show(f); }
+function itemHtml(it, guided){
+  return `<div class="aq">${it.q}</div><div id="form" class="work afields">${it.sheet?'<div id="asheet"></div>':`<div class="sec">${it.f.map(f=>aField(f,guided)).join('')}</div>`}</div>`;
+}
+function mountSheet(it){ if(!it.sheet) return; sheetMount($('asheet'),'ex', JSON.parse(JSON.stringify(it.sheet))); }
+/* correction d'un item : renvoie [{k,l,ok,rem,your,exp}] */
+function gradeItem(it, mark){
+  if(it.sheet){
+    const st=SH.ex; if(st&&st.editing) shCommit('ex',0,0,true);
+    return Object.entries(it.sheet.targets).map(([ref,t])=>{
+      const raw=String(st.raw[ref]??'').trim(), v=shVal(st,ref), isF=raw.startsWith('=')&&/[A-Za-z]\d/.test(raw);
+      const okV = typeof v==='number' ? Math.abs(v-t.exp)<0.006 : (t.exp===0 && raw!=='' && isF && (v===0||v===false));
+      const ok = okV && isF;
+      if(mark){ st.marks[ref]= ok?'ok':'ko'; }
+      return {k:ref, l:t.l+` (${ref})`, ok, rem: okV&&!isF ? 'Le résultat est juste, mais tu as tapé un nombre : écris une formule qui commence par = et utilise les adresses des cellules.' : t.rem, your: raw||'—', exp: t.ph.replace(/^Exemple : /,'')+' → '+num2(t.exp)};
+    });
+  }
+  return it.f.map(f=>{ const el=aEl(f.k), v=el?el.value:''; const ok=aCheck(f,v);
+    if(mark&&el){ el.classList.remove('ok','ko','rev'); el.classList.add(ok?'ok':'ko'); }
+    let your=v; if(f.kind==='sel'&&v){ const o=f.opts.find(o=>o[0]===v); your=o?o[1]:v; } if(f.kind==='date'&&v){ const d=parseD(v); your=d?fmtD(d):v; }
+    return {k:f.k, l:f.l, ok, rem:f.rem||'', your: your||'—', exp: aShow(f)}; });
+}
+function revealItem(it){
+  if(it.sheet){ const st=SH.ex; Object.entries(it.sheet.targets).forEach(([ref,t])=>{ if(st.marks[ref]!=='ok'){ st.raw[ref]=t.ph.replace(/^Exemple : /,''); st.marks[ref]='rev'; } }); shPaint('ex'); return; }
+  it.f.forEach(f=>{ const el=aEl(f.k); if(!el||aCheck(f,el.value)) return; el.classList.remove('ko','ok'); el.classList.add('rev');
+    if(f.kind==='sel') el.value=f.type==='oneof'?f.exps[0]:f.exp; else if(f.kind==='date') el.value=isoD(f.exp); else if(f.type==='fn') el.value=f.show; else el.value=aShow(f); });
+}
+
+/* ---------- ✏️ S'exercer (et exercices guidés de la remédiation) ---------- */
+function newExercise(){
+  const st=skGet(AX.sid), guided=AX.mode==='guided';
+  const lv = guided ? 1 : st.exOk===0 ? 1 : st.exOk===1 ? (Math.random()<.5?1:2) : 2;
+  AX.item=SK[AX.sid].gen(mkR(null), lv); AX.lv=lv; AX.tries=0; AX.solved=false; AX.revealed=false;
+}
+function viewExercise(){
+  const st=skGet(AX.sid), guided=AX.mode==='guided', it=AX.item;
+  if(!it) newExercise();
+  $('abody').innerHTML=`<div class="aexh">${guided?`🔁 <b>Exercice guidé</b> ${Math.min(st.guided+1,GUIDE_NEED)}/${GUIDE_NEED} – les aides de Marc sont affichées.`:`✏️ <b>Exercice</b> · niveau ${AX.lv===1?'1 (découverte)':'2 (entraînement)'} · réussis : <b>${Math.min(st.exOk,EX_NEED)}/${EX_NEED}</b> pour débloquer le test`}${!st.lesson&&!guided?' · <a href="#" onclick="goPhase(\'learn\');return false">📖 lire d\'abord la leçon</a>':''}</div>
+   ${itemHtml(AX.item, guided)}
+   <div class="actions" id="aact"></div><div id="afbk"></div>`;
+  mountSheet(AX.item); exButtons();
+}
+function exButtons(){
+  const st=skGet(AX.sid), guided=AX.mode==='guided', fin=AX.solved||AX.revealed;
+  $('aact').innerHTML = fin
+   ? (guided && st.guided>=GUIDE_NEED ? `<button class="btn b-g" onclick="startTest()">📝 Repasser le test</button><button class="btn b-s" onclick="AX.mode='guided';newExercise();viewExercise()">Encore un exercice guidé</button>`
+     : !guided && st.exOk>=EX_NEED && st.best==null ? `<button class="btn b-g" onclick="startTest()">📝 Je suis prêt(e) : je passe le test</button><button class="btn b-s" onclick="newExercise();viewExercise()">Encore un exercice</button>`
+     : `<button class="btn b-g" onclick="newExercise();viewExercise()">Exercice suivant →</button>`)
+   : `<button class="btn b-g" onclick="exVerify()">✔ Vérifier</button>${AX.tries?'<button class="btn b-s" onclick="exReveal()">👁 Voir la correction</button>':''}<button class="btn b-s" onclick="goPhase('learn')">📖 Revoir la leçon</button>`;
+}
+function exVerify(){
+  const it=AX.item, r=gradeItem(it,true); AX.tries++;
+  if(it.sheet) shPaint('ex');
+  document.querySelectorAll('#form .afb').forEach(e=>e.innerHTML='');
+  const bad=r.filter(x=>!x.ok), st=skGet(AX.sid);
+  if(!bad.length){
+    AX.solved=true;
+    if(AX.mode==='guided') st.guided++; else { st.exOk++; st.ex++; }
+    skPut(AX.sid,st);
+    $('afbk').innerHTML=`<div class="fb good">✅ <b>${AX.tries===1?'Parfait, du premier coup !':'C\'est juste !'}</b><div class="aex">${it.ex}</div></div>`;
+    renderPhaseBar();
+  } else {
+    if(!it.sheet) bad.forEach(x=>{ const fb=document.querySelector(`#form [data-fb="${x.k}"]`); if(fb) fb.innerHTML=`💡 ${x.rem}`; });
+    $('afbk').innerHTML=`<div class="fb bad">❌ <b>${bad.length} réponse${bad.length>1?'s':''} à revoir</b> (en rouge).${it.sheet?`<ul>${bad.map(x=>`<li><b>${x.k}</b> : ${esc(x.rem)}</li>`).join('')}</ul>`:' Lis l\'aide sous chaque case, corrige et vérifie à nouveau.'}</div>`;
+  }
+  exButtons();
+}
+function exReveal(){
+  const it=AX.item; revealItem(it); AX.revealed=true;
+  const st=skGet(AX.sid); if(AX.mode!=='guided'){ st.ex++; skPut(AX.sid,st); }
+  $('afbk').innerHTML=`<div class="fb info">👁 <b>Correction</b> (en bleu). Lis-la bien : l'exercice suivant sera différent.<div class="aex">${it.ex}</div></div>`;
+  exButtons();
+}
+function renderPhaseBar(){ const st=skGet(AX.sid); document.querySelectorAll('.aph').forEach((b,i)=>{ const k=PHASES[i][0], ps=phaseState(k,st); b.classList.remove('done','lock'); if(ps) b.classList.add(ps); const sm=b.querySelector('small'); if(sm&&k==='ex') sm.textContent=`${Math.min(st.exOk,EX_NEED)}/${EX_NEED}`; if(sm&&k==='remed') sm.textContent=`${st.guided}/${GUIDE_NEED}`; }); }
+
+/* ---------- 💼 Appliquer : un dossier complet de l'unité ---------- */
+function viewApply(){
+  const sk=SK[AX.sid], u=UNITS.find(x=>x.n===sk.u), ap=compGet().units[u.n]||{};
+  $('abody').innerHTML=`<div class="aapply"><div class="amarc">${marcFace()}<b>Marc</b></div><div class="abub"><div class="abx">
+   <b>Appliquer, c'est faire le vrai travail.</b> Tu reçois un dossier complet de vente, de la demande de prix à la facture, chez Papyrus.<br>
+   Ce dossier est choisi pour l'unité <b>${u.n} – ${u.t}</b> : tu y retrouveras ce que tu viens d'apprendre.<br>
+   ${ap.n?`Déjà fait : <b>${ap.n} dossier${ap.n>1?'s':''}</b>, meilleure moyenne <b>${num2(ap.best).replace(',00','')}/5</b>.`:'Pas encore de dossier pour cette unité.'}</div>
+   <div class="actions"><button class="btn b-g" onclick="startUnitApply(${u.n})">💼 Ouvrir un dossier complet</button>${canTest(skGet(sk.id))?`<button class="btn b-s" onclick="startTest()">📝 Passer d'abord le test</button>`:''}</div></div></div>`;
+}
+function startUnitApply(n){
+  const u=UNITS.find(x=>x.n===n), P=u.apply||3;
+  const s=generate(cfgOf(P,true)); s.niveau=`Application – unité ${n} : ${u.t}`; s.libre=true; s.unitApply=n;
+  deskEnter(s, ()=>newDossier(s));
+}
+/* le bilan d'un dossier d'application est noté dans la carte */
+const _showBilanA = showBilan;
+showBilan = function(){
+  try{ if(DOS && DOS.s && DOS.s.unitApply && !DOS.applied){
+    const notes=DOS.steps.map(t=>t.first).filter(v=>v!=null);
+    if(notes.length===DOS.steps.length){ DOS.applied=true; const m=notes.reduce((a,b)=>a+b,0)/notes.length; const c=compGet(); const u=c.units[DOS.s.unitApply]||{n:0,best:0}; u.n++; u.best=Math.max(u.best||0, Math.round(m*10)/10); u.last=new Date().toISOString(); c.units[DOS.s.unitApply]=u; compSet(c); } } }catch(e){}
+  _showBilanA();
+};
+
+/* ---------- 📝 Se tester ---------- */
+function startTest(){
+  const sk=SK[AX.sid], st=skGet(sk.id); if(!canTest(st)){ phaseLockMsg('test',st); return; }
+  const pattern = sk.sheet ? [1,2] : [1,2,2,2];
+  const R=mkR(null);
+  AX.phase='test'; AX.test={items:pattern.map(lv=>sk.gen(R,lv)), i:0, res:[]};
+  renderSkill(); window.scrollTo({top:0});
+}
+function viewTest(){
+  const T=AX.test, it=T.items[T.i], n=T.items.length;
+  $('abody').innerHTML=`<div class="aexh atest">📝 <b>Test</b> · question <b>${T.i+1}/${n}</b> · pas d'aide, pas de correction pendant le test. Prends ton temps et relis-toi.</div>
+   <div class="atbar">${T.items.map((_,j)=>`<span class="${j<T.i?'past':j===T.i?'on':''}"></span>`).join('')}</div>
+   ${itemHtml(it,false)}
+   <div class="actions"><button class="btn b-g" onclick="testNext()">${T.i<n-1?'Valider et continuer →':'Valider et terminer le test'}</button><button class="btn b-w" onclick="if(confirm('Abandonner le test ? Il ne sera pas compté.')) openSkill(AX.sid,'ex')">Abandonner</button></div>`;
+  mountSheet(it);
+}
+function testNext(){
+  const T=AX.test, it=T.items[T.i];
+  T.res.push(gradeItem(it,false));
+  if(T.i<T.items.length-1){ T.i++; viewTest(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const all=T.res.flat(), ok=all.filter(x=>x.ok).length, ratio=all.length?ok/all.length:0, n=noteOf(ratio);
+  const st=skGet(AX.sid);
+  st.tests.push({d:new Date().toISOString(), n, r:Math.round(ratio*100)/100});
+  st.last=n; st.best=st.best==null?n:Math.max(st.best,n);
+  st.lastErr=[...new Map(all.filter(x=>!x.ok).map(x=>[x.l.replace(/\s*\(.*$/,''), x.rem])).entries()].slice(0,8);
+  if(n>=3){ st.inRemed=false; st.guided=0; if(st.flag){ st.flag=false; st.flagCleared=new Date().toISOString(); } }
+  else { st.fails=(st.fails||0)+1; st.inRemed=true; st.guided=0; if(st.fails>REMED_MAX){ st.flag=true; st.flagDate=new Date().toISOString(); } }
+  skPut(AX.sid,st);
+  AX.result={n, ok, tot:all.length, res:T.res, items:T.items};
+  AX.phase='res'; renderSkill(); window.scrollTo({top:0});
+}
+function viewResults(){
+  const sk=SK[AX.sid], R=AX.result, L=LVL(R.n), st=skGet(sk.id), nx=SKILLS[SKILLS.indexOf(sk)+1];
+  $('abody').innerHTML=`<div class="ares l${L}"><div class="arl">${L}</div><div><h3>${LVL_TXT[L]} – ${R.ok}/${R.tot} réponses justes</h3><p>${LVL_COM[L]}</p></div></div>
+   ${R.n>=3?`<div class="fb good">✅ <b>Compétence acquise !</b> ${R.n<5?'Tu peux repasser le test plus tard pour améliorer ton niveau.':''}</div>`
+     :`<div class="fb bad">🔁 <b>Pas encore acquise.</b> ${st.flag?'Ton professeur est prévenu : demande-lui de l\'aide.':`Marc te prépare une <b>remédiation</b> (${Math.min(st.fails,REMED_MAX)}/${REMED_MAX}) : ce qui t'a posé problème, la fiche mémo et ${GUIDE_NEED} exercices guidés. Ensuite, tu repasses le test.`}</div>`}
+   <div class="actions">${R.n>=3?`${nx?`<button class="btn b-g" onclick="openSkill('${nx.id}')">Compétence suivante : ${esc(nx.t)} →</button>`:''}<button class="btn b-s" onclick="goHome()">🗺️ Ma carte</button>`:`<button class="btn b-g" onclick="goPhase('remed')">🔁 Commencer la remédiation</button>`}<button class="btn b-s" onclick="window.print()">🖨 Imprimer mon résultat</button></div>
+   <h4 style="margin:14px 0 6px">Le détail de ton test</h4>
+   ${R.items.map((it,j)=>`<details class="adet"${R.res[j].some(x=>!x.ok)?' open':''}><summary>Question ${j+1} – ${R.res[j].filter(x=>x.ok).length}/${R.res[j].length} ${R.res[j].every(x=>x.ok)?'✅':'❌'}</summary>
+     <table class="t"><tr><th>Case</th><th>Ta réponse</th><th>Réponse attendue</th><th></th></tr>${R.res[j].map(x=>`<tr><td>${x.l}</td><td>${esc(x.your)}</td><td>${esc(x.exp)}</td><td>${x.ok?'✅':'❌'}</td></tr>`).join('')}</table>
+     <div class="fb info"><div class="aex">${it.ex}</div></div></details>`).join('')}
+   <h4 style="margin:14px 0 6px">Grille d'évaluation</h4>${gridTable(sk, L, 'res')}`;
+}
+function gridTable(sk, L, mode){   // mode : 'res' (résultat du test) · 'prof' · 'eleve'
+  const prof=mode==='prof', res=mode==='res';
+  return `<table class="t agrid"><tr><th>Indicateurs évalués</th><th>Descripteurs observables – critère de maîtrise</th>${prof?'<th>Réponses attendues</th>':''}<th>Niveau de maîtrise</th><th>Commentaire explicatif</th></tr>
+   ${sk.grid.map((g,i)=>`<tr><td><b>${g[0]}</b></td><td>${g[1]}</td>${prof?`<td>${g[2]}</td>`:''}<td class="algc">${res&&i===0?`<b>${L}</b> (test global)`:'TB · B · S · I · TI'}</td><td>${res&&i===0?LVL_COM[L]:''}</td></tr>`).join('')}</table>`;
+}
+
+/* ---------- 🔁 Remédier ---------- */
+function viewRemed(){
+  const sk=SK[AX.sid], st=skGet(sk.id);
+  if(!st.inRemed){ $('abody').innerHTML=`<div class="fb good">✅ Pas de remédiation en cours pour cette compétence.${st.fails?` Tu as déjà fait ${Math.min(st.fails,REMED_MAX)} remédiation${st.fails>1?'s':''} : bravo pour tes efforts !`:''}</div>`; return; }
+  $('abody').innerHTML=`<div class="aremed"><div class="amarc">${marcFace()}<b>Marc</b></div><div class="abub"><div class="abt"><b>Remédiation ${Math.min(st.fails,REMED_MAX)}/${REMED_MAX}</b>${st.fails>REMED_MAX?' – ton professeur est prévenu':''}</div><div class="abx">
+    Pas de panique : on reprend <b>seulement ce qui t'a posé problème</b>.
+    ${st.lastErr.length?`<ul class="aerr">${st.lastErr.map(([l,r])=>`<li><b>${l}</b>${r?` – ${esc(r)}`:''}</li>`).join('')}</ul>`:''}</div></div></div>
+   <div class="amemo open"><b>📌 La fiche mémo</b>${sk.memo}</div>
+   <div class="aremsteps"><div class="ars ${st.lesson?'':''}"><b>1.</b> Relis la leçon (2 minutes) <button class="btn b-s" onclick="goPhase('learn')">📖 Revoir la leçon</button></div>
+    <div class="ars"><b>2.</b> Fais ${GUIDE_NEED} exercices guidés : les aides de Marc sont affichées sous chaque case. <b>${Math.min(st.guided,GUIDE_NEED)}/${GUIDE_NEED}</b> <button class="btn b-g" onclick="AX.mode='guided';AX.phase='ex';newExercise();renderSkill()">✏️ ${st.guided?'Continuer':'Commencer'} les exercices guidés</button></div>
+    <div class="ars ${st.guided>=GUIDE_NEED?'':'off'}"><b>3.</b> Repasse le test <button class="btn ${st.guided>=GUIDE_NEED?'b-g':'b-s'}" ${st.guided>=GUIDE_NEED?'':'disabled'} onclick="startTest()">📝 Repasser le test</button></div></div>`;
+}
+
+/* =====================================================================
+   FICHES DE COURS IMPRIMABLES (version élève / version professeur)
+   ===================================================================== */
+function srcList(sk){ return (sk.src||[]).map(k=>SRC[k]).filter(Boolean).map(([t,u])=>`<li>${esc(t)}${u?` – <span class="mono">${u}</span>`:''}</li>`).join(''); }
+function ficheItemHtml(it, prof, j){
+  const fl = it.sheet ? Object.entries(it.sheet.targets).map(([ref,t])=>({l:`${t.l} (${ref})`, exp:t.ph.replace(/^Exemple : /,'')+' → '+num2(t.exp)})) : it.f.map(f=>({l:f.l, exp:aShow(f), opts:f.kind==='sel'?f.opts:null}));
+  const sheetTbl = it.sheet ? (()=>{ const s=it.sheet; let h='<table class="fi-fsh"><tr><th></th>'+Array.from({length:s.cols},(_,c)=>`<th>${shCol(c)}</th>`).join('')+'</tr>'; for(let r=0;r<s.rows;r++){ h+=`<tr><th>${r+1}</th>`; for(let c=0;c<s.cols;c++){ const ref=shRef(c,r); h+=`<td class="${s.targets[ref]?'tg':''}">${s.targets[ref]?(prof?esc(s.targets[ref].ph.replace(/^Exemple : /,'')):''):esc(s.raw[ref]||'')}</td>`; } h+='</tr>'; } return h+'</table>'; })() : '';
+  return `<div class="fi-fex"><h4>Exercice ${j+1}</h4><div class="fi-fq">${it.q.replace(/<button[^>]*>.*?<\/button>/g,'')}</div>${sheetTbl}
+   <table class="fi-fans">${fl.map(x=>`<tr><td>${x.l}${x.opts&&!prof?`<div class="fi-fopts">${x.opts.map(o=>'☐ '+esc(o[1])).join('<br>')}</div>`:''}</td><td class="${prof?'fi-fexp':'fi-fblank'}">${prof?esc(x.exp):''}</td></tr>`).join('')}</table>
+   ${prof?`<div class="fi-fcor"><b>Corrigé :</b> ${it.ex}</div>`:''}</div>`;
+}
+function ficheHtml(id, prof){
+  const sk=SK[id], u=UNITS.find(x=>x.n===sk.u), R=mkR('fiche-'+id);
+  const items=[1,2,2].map(lv=>sk.gen(R,lv));
+  const logo=(document.querySelector('.brand img')||{}).src||'';
+  return `<div class="fiche">
+   <div class="fi-fhead">${logo?`<img src="${logo}" alt="">`:''}<div><small>Papyrus SRL – classe virtuelle · Unité ${u.n} : ${u.t} · ${prof?'<b>VERSION PROFESSEUR (corrigé)</b>':'Version élève'}</small><h1>${esc(sk.t)}</h1>
+    <div>Cours : ${esc(sk.cours)} – 5e TQ Technicien(ne) de bureau · Compétence du profil de formation : <b>${sk.cm}</b> (CM)</div></div></div>
+   ${prof?'':'<div class="fi-fname">Nom : ……………………………………… Classe : ……… Date : ………………</div>'}
+   <p class="fi-fobj">🎯 <b>Objectif :</b> ${esc(sk.obj)}</p>
+   <h2>1. La leçon</h2>${sk.lesson.map(l=>`<div class="fi-fl"><h3>${l.h}</h3><div>${l.t}</div></div>`).join('')}
+   <h2>2. À retenir</h2><div class="fi-fmemo">${sk.memo}</div>
+   <h2>3. Exercices</h2>${items.map((it,j)=>ficheItemHtml(it,prof,j)).join('')}
+   <h2>4. Grille d'évaluation${prof?'':' (auto-évaluation)'}</h2>${gridTable(sk,null,prof?'prof':'eleve')}
+   <p class="fi-fsmall">Échelle : TB (5) · B (4) · S (3) · I (2) · TI (0-1). Seuil de réussite : S.</p>
+   <h2>Sources</h2><ul class="fi-fsrc">${srcList(sk)}</ul>
+   <p class="fi-fsmall">Fiche générée par l'application Papyrus (version ${typeof APP_VER!=='undefined'?APP_VER:''}) – les exercices sont des cas fictifs construits avec les données de la farde Papyrus 2026-2027.</p></div>`;
+}
+function openFiche(id, prof){
+  modalClose();
+  const html=ficheHtml(id,prof);
+  openViewer(`🖨 Fiche ${prof?'professeur':'élève'} – ${SK[id].t}`, `<div class="actions noprint" style="margin-bottom:10px"><button class="btn b-g" onclick="printHtml(window._FICHE)">🖨 Imprimer / enregistrer en PDF</button></div><div class="fi-fpreview">${html}</div>`);
+  window._FICHE=html;
+}
+function openFicheUnit(n, prof){ modalClose(); const html=unitSkills(n).map(s=>ficheHtml(s.id,prof)).join('<div class="pbreak"></div>'); window._FICHE=html; openViewer(`🖨 Fiches ${prof?'professeur':'élève'} – unité ${n}`, `<div class="actions noprint" style="margin-bottom:10px"><button class="btn b-g" onclick="printHtml(window._FICHE)">🖨 Imprimer / enregistrer en PDF</button></div><div class="fi-fpreview">${html}</div>`); }
+function printHtml(html){
+  let z=$('printzone'); if(!z){ z=document.createElement('div'); z.id='printzone'; document.body.appendChild(z); }
+  z.innerHTML=html; document.body.classList.add('printing');
+  const done=()=>{ document.body.classList.remove('printing'); window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done); setTimeout(()=>window.print(),50); setTimeout(done,60000);
+}
+function ficheLibrary(){
+  modalClose();
+  openViewer('📚 Fiches de cours (leçons de Marc)', `<p style="font-size:13.5px">Chaque compétence a sa fiche : la leçon, la fiche mémo, 3 exercices et la grille d'évaluation. La <b>version professeur</b> contient le corrigé et les réponses attendues. Vous pouvez les imprimer ou les enregistrer en PDF (« Enregistrer au format PDF » dans la fenêtre d'impression).</p>
+   ${UNITS.filter(u=>unitSkills(u.n).length).map(u=>`<h3 style="margin-top:12px">Unité ${u.n} – ${u.t} <button class="btn b-s" style="padding:3px 8px" onclick="openFicheUnit(${u.n},false)">Toute l'unité (élève)</button> <button class="btn b-s" style="padding:3px 8px" onclick="openFicheUnit(${u.n},true)">Toute l'unité (professeur)</button></h3>
+    <table class="t">${unitSkills(u.n).map(s=>`<tr><td><b>${esc(s.t)}</b><br><small>${s.cm} · ${esc(s.cours)}</small></td><td style="white-space:nowrap"><button class="btn b-s" onclick="openFiche('${s.id}',false)">Élève</button> <button class="btn b-b" onclick="openFiche('${s.id}',true)">Professeur</button></td></tr>`).join('')}</table>`).join('')}`);
+}
+
+/* =====================================================================
+   ESPACE PROFESSEUR : la carte de l'élève et les signalements
+   ===================================================================== */
+function compTeacherHtml(){
+  const c=compGet(), flags=SKILLS.filter(s=>skGet(s.id).flag);
+  return `<div style="margin:10px 0"><b>🗺️ Carte de compétences</b> – ${compCount()}/${SKILLS.length} acquises${flags.length?` · <span style="color:var(--ko)">🚩 ${flags.length} signalement${flags.length>1?'s':''}</span>`:''}
+   <div style="max-height:220px;overflow:auto;margin-top:6px"><table class="t" style="font-size:12px"><tr><th>Compétence</th><th>Exercices</th><th>Tests</th><th>Meilleur</th><th>Remédiations</th></tr>
+   ${SKILLS.map(s=>{ const st=skGet(s.id); return `<tr${st.flag?' style="background:#fef2f2"':''}><td>${st.flag?'🚩 ':''}${s.u}. ${esc(s.t)}</td><td>${st.exOk}/${st.ex}</td><td>${st.tests.length}</td><td>${st.best!=null?LVL(st.best):'—'}</td><td>${Math.min(st.fails||0,REMED_MAX)}${st.fails>REMED_MAX?'+':''}</td></tr>`; }).join('')}</table></div>
+   <div class="actions" style="flex-wrap:wrap;margin-top:6px"><button class="btn b-b" onclick="ficheLibrary()">📚 Fiches de cours (élève / professeur)</button>
+    <button class="btn b-s" onclick="(()=>{const c=compGet(); c.defi=!c.defi; compSet(c); teacherPanel(c.defi?'Mode défi ouvert pour cet élève.':'Mode défi : ouverture automatique (unité acquise).');})()">${c.defi?'🏆 Mode défi ouvert (refermer)':'🏆 Ouvrir le mode défi'}</button>
+    ${flags.length?`<button class="btn b-s" onclick="(()=>{const c=compGet(); SKILLS.forEach(s=>{ if(c.sk[s.id]&&c.sk[s.id].flag){ c.sk[s.id].flag=false; c.sk[s.id].fails=0; c.sk[s.id].flagCleared=new Date().toISOString(); } }); compSet(c); teacherPanel('Signalements levés : l\\'élève repart avec 3 remédiations.');})()">Lever les signalements</button>`:''}</div></div>`;
 }
 
 $('regdate').textContent=REG.maj;
@@ -3826,14 +5095,14 @@ if(!introGet().done || /[?#&]intro\b/i.test(location.search+location.hash)) intr
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER = '39';
+const APP_VER = '41';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
     const add=(tag,attrs)=>{ const e=document.createElement(tag); Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v)); document.head.appendChild(e); };
     add('link',{rel:'manifest',href:'manifest.webmanifest'});
-    add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});
-    add('link',{rel:'icon',type:'image/png',href:'icons/favicon-32.png'});
+    add('link',{rel:'apple-touch-icon',href:'apple-touch-icon.png'});
+    add('link',{rel:'icon',type:'image/png',href:'favicon-32.png'});
   }
   /* Indicateur « hors connexion » */
   function netState(){
