@@ -472,7 +472,7 @@ table.f.cmp3 input.fld{min-width:80px}
 table.f tr.ft.esc td{background:#fdf4ff}
 #pmodal{position:fixed;inset:0;z-index:960;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px}
 #pmodal.open{display:flex}
-#pmodal .pmbox{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
+#pmodal .pmbox{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:calc(92vh / var(--z,1));overflow:auto}
 #pmodal h3{margin-bottom:8px}
 .pml{display:block;font-size:13px;font-weight:700;color:#334155;margin:8px 0}
 .pml .fld{display:block;width:100%;margin-top:4px;font-weight:400}
@@ -785,6 +785,28 @@ body.coachside{padding-bottom:170px}
 .teamsol{font-size:13.5px;line-height:1.6;margin:6px 0 10px 18px}
 body.uq2mode .hdrArm{display:none}
 .uqcl{border-left:4px solid #a16207;background:#fffbeb}
+.cf-font{font-family:Verdana,"Trebuchet MS",Arial,sans-serif!important;letter-spacing:.03em;word-spacing:.12em}.cf-font input,.cf-font select,.cf-font textarea,.cf-font button{font-family:Verdana,Arial,sans-serif!important}
+.cf-space p,.cf-space li,.cf-space td,.cf-space label,.cf-space .mission,.cf-space .cbody,.cf-space .hint2,.cf-space .itxt{line-height:1.75!important}
+.cf-creme{--bg:#f7f1e1;background:#f7f1e1!important}.cf-creme .card,.cf-creme .sec,.cf-creme .mtile,.cf-creme .chap,.cf-creme #coachBox,.cf-creme .wel{background:#fffbef!important}
+.cf-big .btn,.cf-big button.pjbtn{min-height:46px;padding:10px 16px!important;font-size:15px!important}.cf-big .fld{min-height:42px;font-size:16px!important}.cf-big input[type=checkbox]{width:22px;height:22px}
+.cf-focus *,.cf-focus *::before,.cf-focus *::after{animation:none!important;transition:none!important}.cf-focus footer,.cf-focus .sbox{display:none!important}
+.cf-focus #form .sec:not(:focus-within){opacity:.55}.cf-focus #form .sec:focus-within{box-shadow:0 0 0 3px #f59e0b}.cf-focus .fld:focus{outline:3px solid #f59e0b!important}
+#cfruler{position:fixed;left:0;right:0;height:28px;background:rgba(250,204,21,.28);border-top:2px solid rgba(202,138,4,.55);border-bottom:2px solid rgba(202,138,4,.55);pointer-events:none;z-index:300;mix-blend-mode:multiply}
+.cfsize{display:flex;gap:6px;align-items:center;margin:6px 0 10px}.cfsize button{border:2px solid var(--line2);background:#fff;border-radius:8px;width:44px;height:40px;font-weight:800;cursor:pointer}.cfsize button.on{border-color:var(--g);background:var(--gbg)}
+.cfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.cfgrid{grid-template-columns:1fr}}
+.cfsw{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}.cfsw input{margin-top:3px;width:18px;height:18px}.cfsw b{display:block;font-size:13.5px}.cfsw small{color:var(--mut);font-size:12px}
+.gl{border-bottom:2px dotted #0e7490;cursor:help;position:relative;outline:none}
+.gl:hover::after,.gl:focus::after{content:attr(data-def);position:absolute;left:0;top:calc(100% + 6px);z-index:120;width:max-content;max-width:280px;white-space:normal;background:#0f172a;color:#fff;font-size:13px;font-weight:400;line-height:1.4;padding:7px 10px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);letter-spacing:0;text-transform:none}
+.amt td,.amt th{font-size:13.5px}
+.calt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13.5px}.calt label{display:flex;gap:6px;align-items:center}
+.calm{display:inline-table;margin:6px 10px 6px 0;border-collapse:collapse}.calm caption{font-weight:700;text-transform:capitalize;padding:4px}.calm th,.calm td{width:34px;height:30px;text-align:center;border:1px solid #e2e8f0;font-size:13px;position:relative}.calm td.we{background:#e5e7eb;color:#94a3b8}
+.calm td.d0{background:#2563eb;color:#fff;font-weight:800}.calm td.pp{background:#dcfce7}.calm td.d1{background:#16a34a;color:#fff;font-weight:800}.calm td small{position:absolute;right:2px;bottom:0;font-size:9px;color:#166534}.calm td.d1 small{color:#fff}
+.phpop{position:fixed;z-index:200;width:min(560px,92vw);max-height:60vh;overflow:auto;background:#fff;border:2px solid var(--g);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:8px}
+.phh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);margin-bottom:4px}.phh button{border:none;background:none;cursor:pointer;font-weight:700}
+.phg{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--g);margin:8px 0 3px}.phi{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:6px 9px;margin:3px 0;cursor:pointer;font-size:13.5px}.phi:hover{border-color:var(--g);background:var(--gbg)}
+.ttsb{margin-left:8px;border:1px solid #bae6fd;background:#f0f9ff;border-radius:8px;padding:1px 7px;cursor:pointer;font-size:14px;vertical-align:middle}
+.amenb{display:inline-block;background:#ecfeff;border:1px solid #67e8f9;color:#155e75;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
+.mfoot{padding:4px 10px 8px;display:flex;gap:6px}.mfoot:empty{display:none}
 </style>
 </head>
 <body>
@@ -794,6 +816,7 @@ body.uq2mode .hdrArm{display:none}
     <div class="brand"><img src="data:image/webp;base64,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" alt="Papyrus"><div><b>Papyrus SRL – Salle d'entraînement</b><small>De la demande de prix à la facture de vente</small></div></div>
     <div class="hbtns">
       <button class="btn b-g" onclick="goHome()">🏠 Menu</button>
+      <button class="btn b-s" onclick="confortOpen()" title="Taille du texte, police, couleurs, règle de lecture, aides">Aa Mon confort</button>
       <button class="btn b-s" onclick="openFarde()">📁 Ma farde Papyrus</button>
       <button class="btn b-s hdrArm" onclick="openArmoire()">🗄️ Armoire de classement</button>
       <button class="btn b-s" onclick="openSave()" title="Sauvegarder ou reprendre ma progression (clé USB, carte SD)">💾 Ma sauvegarde</button>
@@ -1580,7 +1603,7 @@ function check(c, v){
     case 'empty': return String(v||'').trim()==='';
     case 'pjset': return String(v||'').split(',').filter(Boolean).sort().join(',')===c.exp.slice().sort().join(',');
     case 'oneof': return c.exps.includes(v);
-    case 'crit': return c.re.every(r=>r.test(String(v||'')));
+    case 'crit': { const t=String(v||''), t2=orthoOn()?t+'\n'+orthoSoft(t):t; return c.re.every(r=>r.test(t2)); }
   }
   return false;
 }
@@ -2051,7 +2074,7 @@ function mailForm(kind, ph){
    <div class="mrow"><label>Cci</label><div>${inp('mail_cci','','copie cachée… (adresse e-mail)')}</div></div>
    <div class="mrow"><label>Objet</label><div>${inp('mail_obj','','objet du message')}</div></div>
    <div class="mrow"><label>📎</label><div class="mdrop"><span class="pjchips"></span><button type="button" class="pjbtn" onclick="openFiles(this)">📎 Joindre un fichier</button><span class="pjhint">ou glisse un fichier ici depuis l'explorateur</span><input type="hidden" data-k="mail_pj" value="${esc(val('mail_pj'))}"></div></div>
-   <div class="mbody">${area('mail', ph)}</div></div>`;
+   <div class="mbody">${area('mail', ph)}</div><div class="mfoot">${phrasesBtn()}</div></div>`;
 }
 const MAIL_FICHE_ROWS = [
  ['De','L\'adresse de l\'entreprise : <b>info@papyrus.be</b> (déjà remplie par la messagerie).'],
@@ -2271,7 +2294,7 @@ function legalQuestions(s, x){
    SAUVEGARDE SUR CLÉ USB / CARTE SD — fonctionnement hors connexion
    La progression vit dans le navigateur ; l'élève l'emporte dans un petit fichier .json.
    ===================================================================== */
-const SAVE_KEYS = ['papyrus_parcours','papyrus_armoire','papyrus_intro_v2','papyrus_tuto','papyrus_comp','papyrus_tableur','papyrus_uq2','papyrus_uq2_cfg','papyrus_cible'];
+const SAVE_KEYS = ['papyrus_parcours','papyrus_armoire','papyrus_intro_v2','papyrus_tuto','papyrus_comp','papyrus_tableur','papyrus_uq2','papyrus_uq2_cfg','papyrus_cible','papyrus_confort','papyrus_amen'];
 const SAVE_VER = 1;
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); return true; }catch(e){ return false; } }
@@ -2676,7 +2699,7 @@ function renderDossier(){
   <div class="dossier">
    <div class="stepper">${stepsHtml}
     ${DOS.camp?campBox():''}
-    <div class="sbox"><b>${esc(s.titre)}</b><br><span style="color:var(--mut)">${esc(s.niveau)}</span><br><button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="showBilan()">📊 Bilan du dossier</button> <button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="openArmoire()">🗄️ Armoire</button></div>
+    <div class="sbox"><b>${esc(s.titre)}</b><br><span style="color:var(--mut)">${esc(s.niveau)}</span><br><button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="showBilan()">📊 Bilan du dossier</button> <button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="aideMemoire()">📐 Aide-mémoire</button> <button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="calOuvr()">📅 Jours</button> <button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="openArmoire()">🗄️ Armoire</button></div>
    </div>
    <div>
     ${DOS.camp&&i===0&&DOS.camp.isNew?`<div class="newp">🆕 <b>Nouveau niveau ${DOS.camp.palier} – ${PALIERS[DOS.camp.palier].t}</b><br>${PALIERS[DOS.camp.palier].nouv}</div>`:''}
@@ -4380,6 +4403,184 @@ function tutoSolo(){
   const g=tutoGet(); g.solo=true; tutoSet(g); coachStop(); helpFab(true);
   papToast('🙋 Marc te laisse travailler seul(e). Si tu bloques : bouton « J\'ai besoin d\'aide », en bas à droite.');
 }
+/* =====================================================================
+   v43.22 – ACCESSIBILITÉ : « Mon confort » (pour tous) + aménagements raisonnables (réglés par le professeur)
+   Décret FWB du 7 décembre 2017 (élèves à besoins spécifiques). Aucun diagnostic n'est enregistré : seulement des réglages.
+   ===================================================================== */
+const CF_KEY='papyrus_confort', AM_KEY='papyrus_amen';
+const cfGet=()=>{ try{ return Object.assign({size:1,font:false,space:false,creme:false,ruler:false,big:false,focus:false,hidechrono:false,gloss:true}, JSON.parse(localStorage.getItem(CF_KEY)||'null')||{}); }catch(e){ return {size:1,gloss:true}; } };
+const cfSet=v=>{ try{ localStorage.setItem(CF_KEY, JSON.stringify(v)); }catch(e){} };
+const amGet=()=>{ try{ return Object.assign({tt:false,aides:false,tts:false,ortho:false}, JSON.parse(localStorage.getItem(AM_KEY)||'null')||{}); }catch(e){ return {}; } };
+const amSet=v=>{ try{ localStorage.setItem(AM_KEY, JSON.stringify(v)); }catch(e){} };
+const AM_LAB={tt:'temps majoré d\'un tiers', aides:'aides autorisées pendant l\'épreuve blanche', tts:'lecture des consignes à voix haute', ortho:'tolérance orthographique'};
+const amList = a => Object.keys(AM_LAB).filter(k=>a&&a[k]);
+/* Les aides de contenu (glossaire, aide-mémoire, phrases types, calendrier) : libres partout, sauf pendant l'épreuve blanche (aménagement) */
+const aidesOK = () => !document.body.classList.contains('uq2mode') || amGet().aides;
+function confortApply(){
+  const c=cfGet(), b=document.body;
+  document.documentElement.style.zoom = c.size!==1 ? c.size : ''; document.documentElement.style.setProperty('--z', c.size||1);
+  [['font','cf-font'],['space','cf-space'],['creme','cf-creme'],['big','cf-big'],['focus','cf-focus']].forEach(([k,cl])=>b.classList.toggle(cl,!!c[k]));
+  let r=$('cfruler'); if(c.ruler && !r){ r=document.createElement('div'); r.id='cfruler'; document.body.appendChild(r); } if(!c.ruler && r) r.remove();
+  glossRun();
+}
+document.addEventListener('pointermove',e=>{ const r=$('cfruler'); if(r) r.style.top=(e.clientY/(parseFloat(document.documentElement.style.zoom)||1)-14)+'px'; },{passive:true});
+document.addEventListener('focusin',e=>{ const r=$('cfruler'); if(r&&e.target&&e.target.getBoundingClientRect){ const z=parseFloat(document.documentElement.style.zoom)||1; r.style.top=(e.target.getBoundingClientRect().top/z+e.target.offsetHeight/2-14)+'px'; } });
+function confortOpen(){
+  const c=cfGet(), a=amGet();
+  const sw=(k,t,d)=>`<label class="cfsw"><input type="checkbox" ${c[k]?'checked':''} onchange="cfToggle('${k}',this.checked)"><span><b>${t}</b><small>${d}</small></span></label>`;
+  modalOpen(`<h3>Aa Mon confort</h3><p class="hint2" style="margin-top:0">Règle l'application comme tu travailles le mieux. Tes réglages sont gardés (et dans ta sauvegarde).</p>
+   <div class="cfsize"><b>Taille du texte</b> ${[1,1.1,1.2,1.35].map(z=>`<button type="button" class="${c.size===z?'on':''}" style="font-size:${13*z}px" onclick="cfToggle('size',${z})">A</button>`).join('')}</div>
+   <div class="cfgrid">
+    ${sw('font','Police plus lisible','Lettres plus simples et un peu plus espacées')}
+    ${sw('space','Plus d\'espace entre les lignes','Le texte respire, les lignes ne se mélangent pas')}
+    ${sw('creme','Fond crème','Moins d\'éblouissement que le blanc')}
+    ${sw('ruler','Règle de lecture','Une bande colorée suit la ligne que tu lis')}
+    ${sw('big','Grands boutons et grandes cases','Plus facile à viser avec la souris ou le doigt')}
+    ${sw('focus','Mode concentration','Pas d\'animation ; seule la partie où tu travailles reste bien visible')}
+    ${sw('hidechrono','Masquer le chronomètre qui défile','Épreuve blanche : tu es prévenu(e) 10 minutes avant l\'heure limite')}
+    ${sw('gloss','Mots expliqués au survol','HTVA, échéance, Cc… : passe la souris (ou touche le mot) pour l\'explication')}
+   </div>
+   <div class="actions" style="flex-wrap:wrap"><button class="btn b-s" onclick="aideMemoire()">📐 Aide-mémoire des calculs</button><button class="btn b-s" onclick="calOuvr()">📅 Calendrier des jours ouvrables</button></div>
+   ${amList(a).length?`<div class="fb info" style="margin-top:8px">♿ <b>Aménagements prévus par ton professeur</b> : ${amList(a).map(k=>AM_LAB[k]).join(' ; ')}.</div>`:''}
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="cfReset()">Tout remettre par défaut</button><button class="btn b-g" onclick="modalClose()">OK</button></div>`);
+}
+function cfToggle(k,v){ const c=cfGet(); c[k]=v; cfSet(c); confortApply(); if(k==='size') confortOpen(); }
+function cfReset(){ cfSet({}); confortApply(); confortOpen(); }
+/* ---------- glossaire au survol ---------- */
+const GLOSS = {
+ 'HTVA':'Hors TVA : le prix sans la taxe. C\'est le prix pro du catalogue.',
+ 'TVAC':'TVA comprise : prix HTVA + TVA. C\'est ce que le client paie au total.',
+ 'TTC':'Toutes taxes comprises : même sens que TVAC.',
+ 'TVA':'Taxe sur la valeur ajoutée : la taxe que l\'État prélève sur la vente (21 % ou 6 %).',
+ 'CGV':'Conditions générales de vente : les règles de Papyrus (farde, partie 7).',
+ 'PU':'Prix unitaire : le prix d\'une seule unité (une rame, une boîte…).',
+ 'Cci':'Copie cachée : les autres destinataires ne voient pas cette adresse.',
+ 'Cc':'Copie : une personne informée, qui n\'a pas à répondre.',
+ 'échéance':'La date limite pour payer la facture.',
+ 'bon de commande':'Le document par lequel le client commande : il accepte d\'acheter.',
+ 'bon de livraison':'Le document signé par le client à la livraison : il prouve ce qu\'il a reçu.',
+ 'accusé de réception':'Le message qui confirme au client que sa commande est reçue et acceptée.',
+ 'remise':'Une réduction de prix accordée au client (en %).',
+ 'escompte':'Une réduction accordée si le client paie plus vite que prévu.',
+ 'jours ouvrables':'Du lundi au vendredi (on ne compte ni le samedi ni le dimanche).',
+ 'cachet':'Le tampon « Reçu le » + la date : il prouve quand le document est arrivé.',
+ 'franco':'Livraison sans frais pour le client.',
+ 'réassort':'La nouvelle commande chez le fournisseur pour remplir le stock.'
+};
+let GL_T=null, GL_BUSY=false;
+const GL_RE = new RegExp('(?<![\\p{L}\\d])('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).map(k=>k.replace(/ /g,'\\s')).join('|')+')(?![\\p{L}\\d])','gu');
+function glossRun(){ clearTimeout(GL_T); GL_T=setTimeout(glossApply,150); }
+function glossApply(){
+  const app=$('app'); if(!app) return;
+  if(!cfGet().gloss || !aidesOK()){ return; }
+  GL_BUSY=true;
+  try{
+    app.querySelectorAll('.mission, #form label, #form h4, #form .hint2, #form td:not(.mono), .lead, #form .lqq, .cbody').forEach(blk=>{
+      if(blk.closest('.paper, #docs, .tdoc, .uqd, .gl, select, button, textarea, .mailc') || blk.dataset.gl) return;
+      blk.dataset.gl='1'; const used=new Set([...app.querySelectorAll('.gl')].map(g=>g.dataset.k));   // une seule explication par mot et par écran
+      const W=document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, {acceptNode:n=>n.parentElement.closest('.gl, select, option, button, textarea, input, script, style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+      const nodes=[]; while(W.nextNode()) nodes.push(W.currentNode);
+      nodes.forEach(n=>{
+        GL_RE.lastIndex=0; const t=n.nodeValue; let m, last=0, frag=null;
+        while((m=GL_RE.exec(t))){ const key=Object.keys(GLOSS).find(k=>k.toLowerCase()===m[1].toLowerCase().replace(/\s+/g,' '));
+          const caseOK = /^[A-Z]/.test(key) ? m[1]===key : true; if(!key || !caseOK || used.has(key)) continue; used.add(key);
+          frag=frag||document.createDocumentFragment(); frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+          const sp=document.createElement('span'); sp.className='gl'; sp.dataset.k=key; sp.tabIndex=0; sp.dataset.def=GLOSS[key]; sp.textContent=m[1]; frag.appendChild(sp); last=m.index+m[1].length; }
+        if(frag){ frag.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(frag,n); }
+      });
+    });
+  } finally { GL_BUSY=false; }
+}
+new MutationObserver(()=>{ if(!GL_BUSY) glossRun(); if(!GL_BUSY) ttsRun(); }).observe(document.documentElement,{childList:true,subtree:true});
+/* ---------- aide-mémoire des calculs ---------- */
+function aideMemoire(){
+  if(!aidesOK()) return papToast('Pendant l\'épreuve blanche, l\'aide-mémoire n\'est permis que si ton professeur l\'a prévu.');
+  modalClose&&modalClose();
+  dwOpen('📐 Aide-mémoire des calculs', `<table class="t amt"><tr><th>Je cherche…</th><th>Je calcule</th><th>Exemple (dans un tableur)</th></tr>
+   <tr><td>le montant d'une ligne</td><td>quantité × prix unitaire</td><td class="mono">=12*2,50 → 30,00</td></tr>
+   <tr><td>la réduction (remise) en €</td><td>montant × taux de remise</td><td class="mono">=30*5% → 1,50</td></tr>
+   <tr><td>le montant après remise</td><td>montant – réduction</td><td class="mono">=30-1,5 → 28,50</td></tr>
+   <tr><td>le total HTVA</td><td>somme des lignes + frais de livraison</td><td class="mono">=28,5+40+9,5</td></tr>
+   <tr><td>la TVA</td><td>base HTVA × taux (21 % ou 6 %)</td><td class="mono">=78*21% → 16,38</td></tr>
+   <tr><td>le total TVAC</td><td>total HTVA + TVA</td><td class="mono">=78+16,38 → 94,38</td></tr>
+   <tr><td>la TVA comprise dans un prix TVAC</td><td>prix TVAC × 21/121 (ou 6/106)</td><td class="mono">=121*21/121 → 21,00</td></tr>
+   <tr><td>la quantité à facturer</td><td>quantité livrée – quantité refusée</td><td class="mono">=10-2 → 8</td></tr></table>
+   <p style="font-size:13px">🔢 <b>Arrondi</b> : 2 chiffres après la virgule. Regarde le 3<sup>e</sup> : de 0 à 4, on garde ; de 5 à 9, on ajoute 1 au 2<sup>e</sup>. Ex. : 16,384 → 16,38 ; 16,385 → 16,39.</p>
+   <p style="font-size:13px">✍️ Écris toujours la formule <b>avant</b> de calculer. Dans un tableur : <b>=</b> au début, <b>*</b> pour multiplier, <b>/</b> pour diviser.</p>`, {w:720, h:520});
+}
+/* ---------- calendrier des jours ouvrables ---------- */
+function calOuvr(){
+  if(!aidesOK()) return papToast('Pendant l\'épreuve blanche, le calendrier n\'est permis que si ton professeur l\'a prévu.');
+  modalClose&&modalClose();
+  const w=dwOpen('📅 Compter des jours', `<div class="calt"><label>À partir du <input type="date" class="fld calD" value="${new Date().toISOString().slice(0,10)}"></label>
+    <label>j'ajoute <input type="number" class="fld calN" value="2" min="0" max="120" style="width:70px"></label>
+    <label><select class="fld calM"><option value="o">jours ouvrables (lundi → vendredi)</option><option value="c">jours calendrier (tous les jours)</option></select></label></div>
+    <div class="calR"></div><div class="calG"></div>`, {w:620, h:560});
+  const go=()=>calPaint(w); w.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',go)); go();
+}
+function calPaint(w){
+  const d0=new Date(w.querySelector('.calD').value+'T12:00:00'), n=Math.max(0,+w.querySelector('.calN').value||0), ouv=w.querySelector('.calM').value==='o';
+  if(isNaN(d0)) return;
+  const path=[]; let d=new Date(d0); for(let i=0;i<n;){ d.setDate(d.getDate()+1); const we=d.getDay()===0||d.getDay()===6; if(!ouv||!we){ i++; path.push(d.toDateString()); } }
+  const J=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+  w.querySelector('.calR').innerHTML=`<div class="fb good" style="margin:8px 0">➡️ ${n} jour${n>1?'s':''} ${ouv?'ouvrable'+(n>1?'s':''):'calendrier'} après le ${d0.toLocaleDateString('fr-BE')} : <b>${J[(d.getDay()+6)%7]} ${d.toLocaleDateString('fr-BE')}</b></div>`;
+  let h=''; const m0=new Date(d0.getFullYear(), d0.getMonth(), 1), m1=new Date(d.getFullYear(), d.getMonth(), 1);
+  for(let m=new Date(m0); m<=m1; m.setMonth(m.getMonth()+1)){
+    const first=(new Date(m.getFullYear(),m.getMonth(),1).getDay()+6)%7, nd=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    h+=`<table class="calm"><caption>${m.toLocaleDateString('fr-BE',{month:'long',year:'numeric'})}</caption><tr>${['L','M','M','J','V','S','D'].map(x=>`<th>${x}</th>`).join('')}</tr><tr>${'<td></td>'.repeat(first)}`;
+    for(let j=1;j<=nd;j++){ const x=new Date(m.getFullYear(),m.getMonth(),j,12), dw=(x.getDay()+6)%7, k=x.toDateString();
+      const cls=[dw>4?'we':'', k===d0.toDateString()?'d0':'', path.includes(k)?'pp':'', k===d.toDateString()?'d1':''].join(' ');
+      h+=`<td class="${cls}">${j}${path.includes(k)?`<small>${path.indexOf(k)+1}</small>`:''}</td>`; if(dw===6&&j<nd) h+='</tr><tr>'; }
+    h+='</tr></table>'; }
+  w.querySelector('.calG').innerHTML=h+'<p class="hint2">Jour de départ en bleu, jours comptés numérotés, résultat en vert. Week-ends grisés. (Les jours fériés ne sont pas retirés.)</p>';
+}
+/* ---------- phrases types pour les e-mails ---------- */
+const PHRASES=[['Formule d\'appel',['Madame, Monsieur,','Bonjour,','Monsieur Dupont,']],
+ ['Début du message',['Nous vous remercions pour votre demande de prix du [date].','Nous accusons bonne réception de votre bon de commande n° [numéro] du [date] et vous en remercions.']],
+ ['Pièce jointe',['Vous trouverez en pièce jointe notre offre n° [numéro], valable jusqu\'au [date].']],
+ ['Confirmer',['Le montant total de votre commande s\'élève à [montant] € TVAC.','La livraison est confirmée pour le [date].','Le retrait au magasin est confirmé pour le [date].']],
+ ['Message interne (écarts)',['Je vous signale les écarts suivants sur le bon de commande n° [numéro] :','– article [code] : quantité commandée [x] au lieu de [y] (devis) ;','– article [code] : prix de [x] € au lieu de [y] € ;','Comment dois-je traiter cette commande ?']],
+ ['Formule de politesse',['Nous restons à votre disposition pour tout renseignement complémentaire.','Bien cordialement,']],
+ ['Signature',['[Prénom Nom] – Service commercial – Papyrus SRL','[Prénom Nom] – Stagiaire, service Administration & comptabilité – Papyrus SRL']]];
+const phrasesBtn = () => aidesOK() ? `<button type="button" class="pjbtn phb" onclick="phrasesOpen(this)" title="Insérer une phrase type à l'endroit du curseur">💬 Phrases types</button>` : '';
+let PH_TA=null;
+function phrasesOpen(b){
+  PH_TA=b.closest('.mailc').querySelector('textarea'); document.querySelectorAll('.phpop').forEach(e=>e.remove());
+  const r=b.getBoundingClientRect(), z=parseFloat(document.documentElement.style.zoom)||1;
+  document.body.insertAdjacentHTML('beforeend',`<div class="phpop" style="left:${Math.max(8,r.left/z-200)}px;top:${(r.bottom/z)+4}px"><div class="phh">💬 Clique sur une phrase pour l'insérer – remplace ensuite les [crochets] <button type="button" onclick="this.closest('.phpop').remove()">✕</button></div>${PHRASES.map(([g,L])=>`<div class="phg">${esc(g)}</div>${L.map(t=>`<button type="button" class="phi" onclick="phrasesIns(this)">${esc(t)}</button>`).join('')}`).join('')}</div>`);
+}
+function phrasesIns(b){
+  const ta=PH_TA; if(!ta) return; const t=b.textContent, a=ta.selectionStart??ta.value.length, e=ta.selectionEnd??a;
+  const before=ta.value.slice(0,a), sep=before&&!/\n$/.test(before)?'\n':'';
+  ta.value=before+sep+t+'\n'+ta.value.slice(e); const pos=(before+sep+t+'\n').length; ta.focus(); ta.setSelectionRange(pos,pos);
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+}
+document.addEventListener('pointerdown',e=>{ if(!e.target.closest || e.target.closest('.phpop, .phb')) return; document.querySelectorAll('.phpop').forEach(x=>x.remove()); });
+/* ---------- lecture des consignes à voix haute (aménagement) ---------- */
+let TTS_T=null;
+function ttsRun(){ clearTimeout(TTS_T); TTS_T=setTimeout(ttsAttach,200); }
+function ttsAttach(){
+  if(!amGet().tts || !('speechSynthesis' in window)) return;
+  GL_BUSY=true;
+  try{ document.querySelectorAll('#app .mission, #app #form .sec > h4, #app .lead').forEach(el=>{ if(el.querySelector('.ttsb')) return;
+    const b=document.createElement('button'); b.type='button'; b.className='ttsb'; b.title='Lire à voix haute'; b.textContent='🔊'; b.onclick=ev=>{ ev.stopPropagation(); ttsSay(el); }; el.appendChild(b); }); }
+  finally{ GL_BUSY=false; }
+}
+function ttsSay(el){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  let t=el.innerText.replace(/🔊/g,''); const sec=el.closest('.sec'); if(sec && el.tagName==='H4'){ const h=sec.querySelector('.hint2'); if(h) t+='. '+h.innerText; }
+  t=t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\bHTVA\b/g,'hors TVA').replace(/\bTVAC\b/g,'TVA comprise').replace(/\bCGV\b/g,'conditions générales de vente').replace(/\bP(\d)\b/g,'partie $1');
+  const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>(/fr-FR/i.test(b.lang)?2:0)+(b.localService?1:0)-((/fr-FR/i.test(a.lang)?2:0)+(a.localService?1:0)))[0];
+  const u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; if(v) u.voice=v; u.rate=.92; speechSynthesis.speak(u);
+}
+/* ---------- tolérance orthographique (aménagement) : on corrige les mots proches des mots attendus avant de chercher ---------- */
+const ORTHO_WORDS='monsieur madame bonjour cordialement salutations sentiments distinguées remercions remercie demande commande livraison livrée livrer devis facture offre confirmation confirmons confirmée pièce jointe veuillez agréer réception accusons quantité quantités article articles prix total montant écart écarts erreur manquant ajouté supprimé remplacé date délai paiement reçu valable validité gratuit gratuite frais port disposition renseignement'.split(' ');
+let ORTHO_CTX=null;
+function lev(a,b){ const m=a.length,n=b.length; if(Math.abs(m-n)>2) return 9; const d=Array.from({length:m+1},(_,i)=>[i]); for(let j=1;j<=n;j++) d[0][j]=j; for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[m][n]; }
+const deacc = w => w.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function orthoSoft(t){ return String(t).replace(/[\p{L}]{4,}/gu, w=>{ const dw=deacc(w); let best=null, bd=9; ORTHO_WORDS.forEach(k=>{ const d=lev(dw,deacc(k)); if(d<bd){ bd=d; best=k; } }); return best && bd<=(dw.length>=7?2:1) ? best : w; }); }
+const orthoOn = () => ORTHO_CTX!=null ? ORTHO_CTX : !!amGet().ortho;
+const uqvS = (A,k) => { const v=uqv(A,k); return orthoOn() && v ? v+'\n'+orthoSoft(v) : v; };
 function papToast(t){ const d=document.createElement('div'); d.className='ptoast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),3800); setTimeout(()=>d.remove(),4400); }
 function helpFab(on){
   let f=$('helpFab'); if(!on){ if(f) f.remove(); return; }
@@ -4504,7 +4705,7 @@ function classSummary(pack){
     const moy=c.res&&c.res.length?c.res.slice(-5).reduce((a,r)=>a+(+r.moy||0),0)/Math.min(5,c.res.length):null;
     return {prenom:pack.prenom||it.prenom||'—', date:new Date(pack.date), deb:it.debutant, tuto:g.done?'terminée':g.at?'étape '+(g.at+1):'—', tmode:g.mode, solo:!!g.solo,
       hints, help:g.help||0, hb:g.hb||{}, nm, nc:COMPS.length, fl, comps, niv:c.palier||1, nd:c.res?c.res.length:0, moy, res:c.res||[],
-      cible:cg.last||{}, nex:ex.length, le, ab:(u.ab||[]).length, abL:u.ab||[], uh:u.hist, stars:uq2Stars(u).n};
+      amen:amList(amGet()), cible:cg.last||{}, nex:ex.length, le, ab:(u.ab||[]).length, abL:u.ab||[], uh:u.hist, stars:uq2Stars(u).n};
   });
 }
 function classAlerts(r){
@@ -4517,6 +4718,20 @@ function classAlerts(r){
   if(r.help>=3) A.push(`${r.help} appels à l'aide`);
   if(r.deb && r.tuto!=='terminée') A.push('formation avec Marc pas terminée');
   return A;
+}
+function amenPanel(){
+  const a=amGet(), it=introGet();
+  const ck=(k,t,d)=>`<label class="cfsw"><input type="checkbox" ${a[k]?'checked':''} onchange="(()=>{const a=amGet(); a['${k}']=this.checked; amSet(a);})()"><span><b>${t}</b><small>${d}</small></span></label>`;
+  modalOpen(`<h3>♿ Aménagements raisonnables – ${esc(it.prenom||'élève')}</h3>
+   <p style="font-size:13px">À régler <b>selon le protocole d'aménagements raisonnables / le PIA</b> de l'élève (décret FWB du 7 décembre 2017). L'élève voit ses aménagements mais ne peut pas les modifier. Aucun diagnostic n'est enregistré.</p>
+   <div class="cfgrid">
+    ${ck('tt','Temps majoré d\'un tiers','Épreuve blanche : remises à 93, 147 et 200 minutes au lieu de 70, 110 et 150')}
+    ${ck('aides','Aides autorisées pendant l\'épreuve blanche','Mots expliqués, aide-mémoire des calculs, phrases types, calendrier des jours')}
+    ${ck('tts','Lecture des consignes à voix haute','Un bouton 🔊 à côté des missions et des consignes (voix de l\'appareil)')}
+    ${ck('ortho','Tolérance orthographique','Les mots mal orthographiés mais reconnaissables sont acceptés dans la correction')}
+   </div>
+   <p class="hint2">Les aménagements s'appliquent aux épreuves commencées après le réglage. Ils sont indiqués sur le résultat de l'épreuve et dans le tableau de classe.</p>
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="teacherPanel()">← Espace professeur</button><button class="btn b-g" onclick="modalClose();ttsRun();goHome()">OK</button></div>`);
 }
 function teacherClass(){
   leaveScreens(); crumb([['Espace professeur'],['Tableau de classe']],true);
@@ -4551,7 +4766,7 @@ function classRender(){
   T.innerHTML=`<div class="actions" style="margin:10px 0"><button class="btn b-s" onclick="classCSV()">📊 Exporter pour Excel</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button><button class="btn b-w" onclick="CLASSE=[];classRender()">Vider le tableau</button><span class="hint2">${CLASSE.length} élève(s)</span></div>
    <div class="tscroll"><table class="t ctab"><tr><th>Élève</th><th>Fichier du</th><th>Formation<br>avec Marc</th><th>Parcours<br>d'apprentissage</th><th>Entraînement<br>ciblé</th><th>Dossiers<br>complets</th><th>Épreuves blanches UQ2<br><small>dernière : ${UQ2_COMP.map(c=>c[0]).join(' · ')}</small></th><th>Indices /<br>aide</th><th>À surveiller</th></tr>
    ${CLASSE.map((r,i)=>{ const A=classAlerts(r); return `<tr class="${A.length?'calert':''}" onclick="classDetail(${i})" title="Clique pour le détail">
-     <td><b>${esc(r.prenom)}</b>${r.deb?' <small>(débutant)</small>':''}</td><td>${fmtD(r.date)}</td>
+     <td><b>${esc(r.prenom)}</b>${r.deb?' <small>(débutant)</small>':''}${r.amen.length?`<br><span class="amenb" title="${esc(r.amen.map(k=>AM_LAB[k]).join(' ; '))}">♿ ${r.amen.length} aménagement${r.amen.length>1?'s':''}</span>`:''}</td><td>${fmtD(r.date)}</td>
      <td>${r.tuto}${r.tmode?`<br><small>${r.tmode==='lance'?'🚀':'🤝'}${r.solo?' 🙋 seul(e)':''}</small>`:''}</td>
      <td><i class="mbar"><i style="width:${Math.round(100*r.nm/r.nc)}%"></i></i> ${r.nm}/${r.nc}</td>
      <td>${STEPS.map((S,j)=>r.cible[j]!=null?`<span class="note n${r.cible[j]}" title="${esc(S.t)}">${j+1}:${NOTE_LAB[r.cible[j]]}</span>`:'').join(' ')||'—'}</td>
@@ -4572,8 +4787,8 @@ function classDetail(i){
 }
 function classCSV(){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const H=['Élève','Fichier du','Débutant','Formation','Savoir-faire maîtrisés','Niveau dossiers','Nb dossiers','Moyenne 5 derniers','Épreuves blanches','Abandons'].concat(UQ2_COMP.map(c=>'Dernière UQ2 '+c[0])).concat(['Indices','Appels à l\'aide','À surveiller']);
-  const L=CLASSE.map(r=>[r.prenom, fmtD(r.date), r.deb?'oui':'non', r.tuto, r.nm+'/'+r.nc, r.niv, r.nd, r.moy!=null?r.moy.toFixed(1).replace('.',','):'', r.nex, r.ab].concat(UQ2_COMP.map(c=>r.le&&r.le.res&&r.le.res[c[0]]?(r.le.res[c[0]].ok?'O':'N'):'')).concat([r.hints, r.help, classAlerts(r).join(' ; ')]));
+  const H=['Élève','Fichier du','Aménagements','Débutant','Formation','Savoir-faire maîtrisés','Niveau dossiers','Nb dossiers','Moyenne 5 derniers','Épreuves blanches','Abandons'].concat(UQ2_COMP.map(c=>'Dernière UQ2 '+c[0])).concat(['Indices','Appels à l\'aide','À surveiller']);
+  const L=CLASSE.map(r=>[r.prenom, fmtD(r.date), r.amen.map(k=>AM_LAB[k]).join(' ; '), r.deb?'oui':'non', r.tuto, r.nm+'/'+r.nc, r.niv, r.nd, r.moy!=null?r.moy.toFixed(1).replace('.',','):'', r.nex, r.ab].concat(UQ2_COMP.map(c=>r.le&&r.le.res&&r.le.res[c[0]]?(r.le.res[c[0]].ok?'O':'N'):'')).concat([r.hints, r.help, classAlerts(r).join(' ; ')]));
   const txt='﻿'+[H].concat(L).map(l=>l.map(q).join(';')).join('\r\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'})); a.download=`Papyrus_classe_${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1000);
 }
@@ -4601,7 +4816,7 @@ function teacherPanel(msg){
     <tr><td>Code de progression</td><td class="mono">${it.prenom?progCode(it.prenom,P):'— (pas de prénom)'}</td></tr>
     <tr><td>Mode UQ2</td><td>${(()=>{ const u=uq2Get(), T=uq2Stars(u), L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1]; return `${L.length} épreuve(s) blanche(s)${(u.ab||[]).length?` • <b>${u.ab.length} abandonnée(s)</b>`:''}${l?` • dernière : ${UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(', ')}`:''} • ⭐ ${T.n} étoile(s) bonus / ${T.max}`; })()}</td></tr>
     <tr><td>Parcours d'apprentissage</td><td><b>${COMPS.filter(c=>mastered(cst(c.id))).length}</b> / ${COMPS.length} maîtrisée(s)${COMPS.some(c=>cst(c.id).flag)?` • <b style="color:var(--ko)">⚠ ${COMPS.filter(c=>cst(c.id).flag).length} signalement(s)</b>`:''}</td></tr></table>
-   <div class="actions" style="margin:0 0 10px"><button class="btn b-b" onclick="modalClose(); teacherClass()">👥 Tableau de classe (fichiers Teams)</button><button class="btn b-g" onclick="modalClose(); teacherCarte()">🗺️ Parcours de l'élève</button><button class="btn b-g" onclick="modalClose(); teacherLessons()">📚 Leçons imprimables</button><button class="btn b-g" onclick="uq2TeacherCfg()">🎯 Paramètres UQ2</button></div>
+   <div class="actions" style="margin:0 0 10px"><button class="btn b-s" onclick="amenPanel()">♿ Aménagements de l'élève</button><button class="btn b-b" onclick="modalClose(); teacherClass()">👥 Tableau de classe (fichiers Teams)</button><button class="btn b-g" onclick="modalClose(); teacherCarte()">🗺️ Parcours de l'élève</button><button class="btn b-g" onclick="modalClose(); teacherLessons()">📚 Leçons imprimables</button><button class="btn b-g" onclick="uq2TeacherCfg()">🎯 Paramètres UQ2</button></div>
    <label class="pml">Dossiers complets : placer l'élève au niveau
     <select id="tcPal" class="fld">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}" ${i===P?'selected':''}>${i} – ${PALIERS[i].t}</option>`).join('')}</select></label>
    <div class="actions" style="flex-wrap:wrap"><button class="btn b-g" onclick="setPalier(+$('tcPal').value); teacherPanel('Niveau appliqué.')">Appliquer le niveau</button>
@@ -6247,20 +6462,20 @@ function uq2Grade(s, A, envs){
   const ctl = uq2CtlLines(s);
   if(want('i7')){
     let k=0; const det=[];
-    ctl.forEach((L,i)=>{ const st=uqv(A,'e2.st'+i), na=uqv(A,'e2.na'+i); let ok = st===(L.e?'e':'i'); if(ok && L.e) ok = L.re.test(norm(na)); if(ok) k++; det.push([L.lab, ok, st?(st==='e'?'écart – '+na:'conforme'):'—', L.e?'écart – '+L.exp:'conforme']); });
+    ctl.forEach((L,i)=>{ const st=uqv(A,'e2.st'+i), na=uqv(A,'e2.na'+i); let ok = st===(L.e?'e':'i'); if(ok && L.e) ok = L.re.test(norm(uqvS(A,'e2.na'+i))); if(ok) k++; det.push([L.lab, ok, st?(st==='e'?'écart – '+na:'conforme'):'—', L.e?'écart – '+L.exp:'conforme']); });
     const need=uq2Seuil(ctl.length,[5,6]);
     det.push(['(hors grille) Cachet « Reçu le » apposé sur la commande (règle de la trace)', !!A['e2._stamp'], A['e2._stamp']?'oui':'non', 'oui, avant de traiter la commande']);
     out.i7={ok:k>=need, det, score:`${k}/${ctl.length} (exigé : ${need})`};
   }
   if(want('i8')){
-    const msg=norm(uqv(A,'e2.msg'));
+    const msg=norm(uqvS(A,'e2.msg'));
     const found = ctl.filter((L,i)=>L.e && uqv(A,'e2.st'+i)==='e');
     const ecs = s.ecarts.filter(e=> !found.length || found.some(L=>L.ec===e));
     const named = ecs.map(e=>{ const codes=[e.code,e.from].filter(v=>v&&typeof v==='string'); const who = e.t==='date' ? /date|livraison/.test(msg) : e.t==='pu' ? (codes.some(cd=>msg.includes(cd)) || uq2DesTok(e.code).some(t=>msg.includes(t))) : (codes.some(cd=>msg.includes(cd)) || uq2DesTok(e.code).some(t=>msg.includes(t)) || (e.from&&uq2DesTok(e.from).some(t=>msg.includes(t))));
       const what = UQ2_ECRE[e.t].test(msg); return [e, who&&what]; });
     const suite = /(contact|telephon|appel|confirm|verifi|demand|propos|accept|accord|valid|rappel|prevenir|previen|ecrire)/.test(msg);
     const ok = named.every(v=>v[1]) && suite && msg.length>10;
-    const raw=uqv(A,'e2.msg'), to=norm(uqv(A,'e2.to')), ob=uqv(A,'e2.obj'), sg=uqv(A,'e2.sig');
+    const raw=uqvS(A,'e2.msg'), to=norm(uqv(A,'e2.to')), ob=uqv(A,'e2.obj'), sg=uqv(A,'e2.sig');
     const form=[['(hors grille) À : Marc Dupont', /(dupont|marc)/.test(to), uqv(A,'e2.to'), 'm.dupont@papyrus.be'],
       ['(hors grille) Objet court et précis', ob.length>=8, ob, 'ex. : Écarts sur le bon de commande n° …'],
       ['(hors grille) Pièce jointe : le bon de commande du client', uqPj(A,'e2.pj').includes('bc'), uqPjN(s,A,'e2.pj'), 'le bon de commande (dossier « Commandes reçues »)'],
@@ -6387,7 +6602,8 @@ function uq2Home(resume){
    ${cur?`<div class="fb bad" style="margin-top:10px">⏳ Une épreuve est en cours : <b>${esc(cur.code)}</b>. <button class="btn b-g" onclick="uq2Open()">▶ La reprendre</button> <button class="btn b-s" onclick="uq2AbandonAsk()">🔄 L'abandonner et en commencer une nouvelle</button></div>`:''}
    <div class="g2" style="margin-top:12px">
     <div class="dcard guided"><h3>📝 Épreuve blanche complète</h3><p style="font-size:13px">Un nouveau dossier, 3 enveloppes, chronomètre de 150 minutes. Résultat sur la grille officielle de l'UQ2.</p>
-     <div class="actions"><button class="btn b-g big" ${cur?'disabled':''} onclick="uq2Start('exam')">▶ Commencer (150 min)</button></div></div>
+     ${amGet().tt?'<p class="hint2"><span class="amenb">♿ Temps majoré d\'un tiers</span> : remises à 93, 147 et 200 minutes.</p>':''}
+     <div class="actions"><button class="btn b-g big" ${cur?'disabled':''} onclick="uq2Start('exam')">▶ Commencer (${amGet().tt?200:150} min)</button></div></div>
     <div class="dcard"><h3>🎯 Entraînement sur une enveloppe</h3><p style="font-size:13px">Une seule enveloppe, sans chronomètre. Corrigée avec les indicateurs de cette enveloppe.</p>
      <div class="actions">${[1,2,3].map(k=>`<button class="btn b-s" ${cur?'disabled':''} onclick="uq2Start('train',${k})">Enveloppe ${k}</button>`).join('')}</div></div>
    </div>
@@ -6405,7 +6621,7 @@ function uq2Entry(){
   const st=uq2Get(), cur=st.cur&&!st.cur.done?st.cur:null;
   if(!cur) return uq2Home();
   const typ=cur.mode==='exam'?'Épreuve complète':'Entraînement – enveloppe '+cur.env;
-  const left=cur.mode==='exam'?Math.max(0,Math.round((cur.t0+150*60000-uq2Now())/60000)):null;
+  const left=cur.mode==='exam'?Math.max(0,Math.round((uq2Deadline(cur,3)-uq2Now())/60000)):null;
   modalOpen(`<h3>📝 Tu as une épreuve blanche en cours</h3>
    <p style="font-size:13.5px"><b>${typ}</b> – dossier <span class="mono">${esc(cur.code)}</span> (${esc(CLIENTS[cur.f.cid].nom)})<br>Tu en es à l'<b>enveloppe ${cur.step}</b>${left!=null?` • il reste <b>${left} min</b> au chronomètre`:''}.</p>
    <div class="uqch"><button onclick="modalClose();uq2Open()"><b>▶ Reprendre</b><span>Je continue cette épreuve là où je l'ai laissée.</span></button>
@@ -6429,7 +6645,8 @@ function uq2Start(mode, env, code){
   const st=uq2Get();
   let s, f;
   if(code){ s=uq2Gen(code); f=uq2Feat(s); } else { const P=uq2Pick(uq2PickHist(st), uq2Cfg()); code=P.code; s=P.s; f=P.f; }
-  st.cur={code, gen:UQ2_GEN, mode, env:env||null, t0:uq2Now(), step:mode==='train'?env:1, vs:UQ2_ENV_STEPS[mode==='train'?env:1][0], sub:{}, auto:{}, ans:{}, done:false, f};
+  const AM=amGet();
+  st.cur={code, gen:UQ2_GEN, mode, env:env||null, t0:uq2Now(), tt:AM.tt?4/3:null, amen:amList(AM), step:mode==='train'?env:1, vs:UQ2_ENV_STEPS[mode==='train'?env:1][0], sub:{}, auto:{}, ans:{}, done:false, f};
   uq2Set(st); uq2Open();
 }
 function uq2Open(){
@@ -6440,7 +6657,7 @@ function uq2Open(){
   if(uq2Catchup()) return;
   uq2Render();
 }
-const uq2Deadline = (cur,k) => cur.t0 + UQ2_LIM[k-1]*60000;
+const uq2Deadline = (cur,k) => cur.t0 + Math.round(UQ2_LIM[k-1]*(cur.tt||1))*60000;   // tt = 4/3 : temps majoré d'un tiers (aménagement)
 /* Heures limites dépassées (application fermée, onglet en arrière-plan…) : remise automatique, en l'état. */
 function uq2Catchup(){
   const st=uq2Get(), cur=st.cur; if(!cur || cur.mode!=='exam' || cur.done) return false;
@@ -6454,8 +6671,10 @@ function uq2Tick(){
   const st=uq2Get(), cur=st.cur; const el=$('uqclock'); if(!cur || cur.done){ clearInterval(UQ.timer); return; }
   if(cur.mode!=='exam'){ if(el) el.innerHTML='🎯 Entraînement – sans chronomètre'; return; }
   if(uq2Catchup()) return;
-  const left=uq2Deadline(cur,cur.step)-uq2Now(), tot=cur.t0+150*60000-uq2Now();
-  if(el){ el.innerHTML=`⏱ Enveloppe ${cur.step} à remettre au plus tard à <b>${hm(uq2Deadline(cur,cur.step))}</b> — il reste <b>${mmss(left)}</b> <span class="uqtot">(fin de l'épreuve : ${hm(cur.t0+150*60000)})</span>`; el.classList.toggle('warn', left<5*60000); }
+  const left=uq2Deadline(cur,cur.step)-uq2Now(), tot=uq2Deadline(cur,3)-uq2Now();
+  const hide=cfGet().hidechrono && left>10*60000;
+  if(cfGet().hidechrono && left<=10*60000){ UQ.warned=UQ.warned||{}; if(!UQ.warned[cur.code+cur.step]){ UQ.warned[cur.code+cur.step]=1; papToast('⏰ Plus que 10 minutes pour remettre l\'enveloppe '+cur.step+' !'); } }
+  if(el){ el.innerHTML=(hide?`⏱ Enveloppe ${cur.step} à remettre au plus tard à <b>${hm(uq2Deadline(cur,cur.step))}</b> <span class="uqtot">(chronomètre masqué : tu seras prévenu(e) 10 minutes avant)</span>`:`⏱ Enveloppe ${cur.step} à remettre au plus tard à <b>${hm(uq2Deadline(cur,cur.step))}</b> — il reste <b>${mmss(left)}</b> <span class="uqtot">(fin de l'épreuve : ${hm(uq2Deadline(cur,3))})</span>`)+(cur.tt?' <span class="amenb">♿ temps majoré ⅓</span>':''); el.classList.toggle('warn', left<5*60000); }
 }
 
 /* ---------- champs de la copie ---------- */
@@ -6508,7 +6727,7 @@ function uq2MailForm(P, o={}){
   return `<div class="mailc"><div class="mch"><span class="dot" style="background:#ee6a5f"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#62c554"></span> &nbsp;✉️ Nouveau message</div>
    <div class="mrow"><label>De</label><div class="mro">${o.from||'Stagiaire – Administration &amp; comptabilité – Papyrus SRL &lt;stagiaire@papyrus.be&gt;'}</div></div>
    ${o.addr?r('À',USelA(P+'to',o.addr,'— choisis le destinataire —'))+r('Cc',USelA(P+'cc',o.addr,'(personne)'))+r('Cci',USelA(P+'cci',o.addr,'(personne)')):r('À',UI(P+'to','destinataire','','100%'))+r('Cc',UI(P+'cc','copie à…','','100%'))+r('Cci',UI(P+'cci','copie cachée…','','100%'))}${r('Objet',UI(P+'obj','objet du message','','100%'))}${r('📎',uq2PjZone(P+'pj'))}
-   <div class="mbody">${UTx(P+'msg','Rédige ton message ici…',8)}</div>
+   <div class="mbody">${UTx(P+'msg','Rédige ton message ici…',8)}</div>${UQR.ro?'':`<div class="mfoot">${phrasesBtn()}</div>`}
    ${r('Signature',UI(P+'sig','ta signature','','100%'))}</div>`;
 }
 /* v43.8 : listes de choix (une seule réponse correcte) */
@@ -6671,7 +6890,7 @@ function uq2Bonus(s, A, envs){
   const x=solve(s), c=x.c, B=[], mail=s=>norm(s), ttcRe=new RegExp(num2(x.cmd.B.ttc).replace(/\s|\u202f|\u00a0/g,'\\s?').replace(',','[,.]'));
   const appel = t => /(monsieur|madame|bonjour)/i.test(t) && /(cordialement|salutations|sentiments|bien à vous)/i.test(t);
   if(envs.includes(1)){
-    const msg=uqv(A,'e1.b_msg'), dr=parseD(uqv(A,'e1.rel'));
+    const msg=uqvS(A,'e1.b_msg'), dr=parseD(uqv(A,'e1.rel'));
     const d=[['À : l\'adresse du client (fiche P6)', mail(uqv(A,'e1.b_to')).includes(mail(c.mail)), uqv(A,'e1.b_to'), c.mail],
       ['Cc : Karim El Amrani', /elamrani|karim/.test(mail(uqv(A,'e1.b_cc'))), uqv(A,'e1.b_cc'), 'k.elamrani@papyrus.be'],
       ['Cci : vide', !uqv(A,'e1.b_cci'), uqv(A,'e1.b_cci'), '(vide)'],
@@ -6684,7 +6903,7 @@ function uq2Bonus(s, A, envs){
     B.push(uq2ClBonus(A,[2],'Classer le devis (fiche B7)'));
   }
   if(envs.includes(2)){
-    const msg=uqv(A,'e2.a_msg'), dc=x.dConf;
+    const msg=uqvS(A,'e2.a_msg'), dc=x.dConf;
     const dRe=new RegExp('('+dc.getUTCDate()+'\\s*[/.-]\\s*0?'+(dc.getUTCMonth()+1)+'|'+dc.getUTCDate()+'(er)?\\s+'+MOIS[dc.getUTCMonth()]+')','i');
     const d=[['À : l\'adresse du client', mail(uqv(A,'e2.a_to')).includes(mail(c.mail)), uqv(A,'e2.a_to'), c.mail],
       ['Cc : Karim El Amrani', /elamrani|karim/.test(mail(uqv(A,'e2.a_cc'))), uqv(A,'e2.a_cc'), 'k.elamrani@papyrus.be'],
@@ -6740,10 +6959,10 @@ function uq2Render(msg){
       return `<button class="st ${cls}" ${en===e?`onclick="uq2Go(${j})"`:''}><span class="n">${en<e?'✓':en>e?'🔒':j}</span><span>${S.ic} ${S.t}<small>${S.sub}</small></span></button>`; }).join('')).join('');
   $('app').innerHTML=`<div class="uqbar"><div><b>🎯 ${UQ2_ENV_T[e]}</b> <span class="mono" style="color:var(--mut)">${esc(cur.code)}</span></div>
     <div id="uqclock" class="uqclock"></div>
-    <div class="uqbtns"><button class="btn b-s" onclick="openFarde()">📁 Ma farde</button><button class="btn b-s" onclick="uq2Calc(this)">🧮 Calculatrice</button><button class="btn b-g" onclick="uq2AskSubmit()">📨 Remettre l'enveloppe ${e}</button><button class="btn b-s uqab" onclick="uq2AbandonAsk()" title="Abandonner cette épreuve (elle ne sera pas corrigée)">🏳 Abandonner</button></div></div>
+    <div class="uqbtns"><button class="btn b-s" onclick="openFarde()">📁 Ma farde</button><button class="btn b-s" onclick="uq2Calc(this)">🧮 Calculatrice</button>${amGet().aides?'<button class="btn b-s" onclick="aideMemoire()" title="Aménagement">📐 Aide-mémoire</button><button class="btn b-s" onclick="calOuvr()" title="Aménagement">📅 Jours</button>':''}<button class="btn b-g" onclick="uq2AskSubmit()">📨 Remettre l'enveloppe ${e}</button><button class="btn b-s uqab" onclick="uq2AbandonAsk()" title="Abandonner cette épreuve (elle ne sera pas corrigée)">🏳 Abandonner</button></div></div>
    ${msg?`<div class="fb bad" style="margin:8px 0">${msg}</div>`:''}
    <div class="dossier">
-    <div class="stepper">${stepper}<div class="sbox"><b>Épreuve blanche UQ2</b><br><span style="color:var(--mut)">${cur.mode==='exam'?'3 enveloppes – 150 minutes':'Entraînement – enveloppe '+e}</span><br><span class="hint2">Sans aide : seules ta farde et une calculatrice sont autorisées.</span></div></div>
+    <div class="stepper">${stepper}<div class="sbox"><b>Épreuve blanche UQ2</b><br><span style="color:var(--mut)">${cur.mode==='exam'?'3 enveloppes – '+Math.round(150*(cur.tt||1))+' minutes'+(cur.tt?' (temps majoré)':''):'Entraînement – enveloppe '+e}</span><br><span class="hint2">${(cur.amen||[]).includes('aides')?'Ta farde, une calculatrice et tes aides prévues (♿) sont autorisées.':'Sans aide : seules ta farde et une calculatrice sont autorisées.'}</span></div></div>
     <div>
      <div class="mission">🎯 <b>Étape ${k} – ${UQ2_STEPS[k].t}.</b> ${UQ2_MIS[k](s)}</div>
      <div class="cols${wide?' wide':''}">
@@ -6779,7 +6998,7 @@ function uq2Finish(){
   const s=uq2Gen(cur.code, cur.gen||1), envs = cur.mode==='exam'?[1,2,3]:[cur.env];
   const G=uq2Grade(s, cur.ans, envs), res=cur.mode==='exam'?uq2Decide(G):{};
   const BO=uq2Bonus(s, cur.ans, envs);
-  const entry={b:BO.filter(b=>b.ok).length, bt:BO.length, code:cur.code, d:new Date().toISOString(), mode:cur.mode, env:cur.env, f:cur.f||uq2Feat(s), ind:Object.fromEntries(Object.entries(G).map(([k,v])=>[k,v.ok])), res, ans:cur.ans, auto:cur.auto, gen:cur.gen||1};
+  const entry={b:BO.filter(b=>b.ok).length, bt:BO.length, code:cur.code, d:new Date().toISOString(), mode:cur.mode, env:cur.env, f:cur.f||uq2Feat(s), ind:Object.fromEntries(Object.entries(G).map(([k,v])=>[k,v.ok])), res, ans:cur.ans, auto:cur.auto, gen:cur.gen||1, amen:cur.amen||amList(amGet())};
   st.hist.push(entry); st.hist.forEach((h,i)=>{ if(i<st.hist.length-20) delete h.ans; });
   st.cur=null; uq2Set(st);
   uq2Result(st.hist.length-1, true);
@@ -6799,6 +7018,7 @@ function uq2Review(i){ uq2Result(i, false); }
 function uq2Result(i, fresh){
   leaveScreens(); uq2Leave(); crumb([['Épreuve blanche UQ2','uq2Home()'],['Résultat']]); FARDE_PAPER=true; document.body.classList.add('uq2mode');
   const st=uq2Get(), h=st.hist[i]; if(!h) return uq2Home();
+  ORTHO_CTX = (h.amen||[]).includes('ortho');
   const s=uq2Gen(h.code, h.gen||1), envs = h.mode==='exam'?[1,2,3]:[h.env];
   const G = h.ans ? uq2Grade(s, h.ans, envs) : Object.fromEntries(Object.entries(h.ind).map(([k,v])=>[k,{ok:v,det:[],score:''}]));
   const res = h.mode==='exam' ? uq2Decide(G) : {};
@@ -6811,7 +7031,9 @@ function uq2Result(i, fresh){
   const det = UQ2_IND.filter(ind=>G[ind.id]&&G[ind.id].det&&G[ind.id].det.length).map(ind=>`<details class="uqdet"${G[ind.id].ok?'':' open'}><summary>${G[ind.id].ok?'✅':'❌'} <b>Tâche ${ind.t}</b> – ${esc(ind.lab)} <span class="hint2">(${esc(G[ind.id].score)})</span></summary>
     <table class="cl"><tr><th>Élément</th><th></th><th>Ta réponse</th><th>Réponse attendue</th></tr>${G[ind.id].det.map(d=>`<tr><td>${esc(d[0])}</td><td>${d[1]?'✓':'✗'}</td><td>${esc(d[2]||'')}</td><td>${esc(d[3]||'')}</td></tr>`).join('')}</table></details>`).join('');
   const sfBtns = [...new Set(miss.flatMap(ind=>ind.sf))].map(id=>COMP[id]?`<button class="btn b-s" onclick="uq2Leave();openComp('${id}')">${esc(COMP[id].n)} ${esc(COMP[id].t)}</button>`:'').join(' ');
-  const autoTxt = h.auto && Object.keys(h.auto).length ? `<div class="fb bad" style="margin:8px 0">⏰ Enveloppe(s) ${Object.keys(h.auto).join(', ')} remise(s) automatiquement à l'heure limite.</div>` : '';
+  setTimeout(()=>{ ORTHO_CTX=null; },0);
+  const amTxt = (h.amen||[]).length ? `<div class="fb info" style="margin:8px 0">♿ <b>Épreuve passée avec aménagements raisonnables</b> : ${h.amen.map(k=>AM_LAB[k]).join(' ; ')}.</div>` : '';
+  const autoTxt = (amTxt) + (h.auto && Object.keys(h.auto).length ? `<div class="fb bad" style="margin:8px 0">⏰ Enveloppe(s) ${Object.keys(h.auto).join(', ')} remise(s) automatiquement à l'heure limite.</div>` : '');
   const BO = h.ans ? uq2Bonus(s, h.ans, envs) : [];
   const bonusHtml = BO.length ? `<div class="uqbon"><h3>⭐ Bonus Papyrus : ${BO.filter(b=>b.ok).length} / ${BO.length}</h3><p class="hint2">Les bonus sont facultatifs et ne modifient jamais la grille de l'UQ2 : un indicateur non acquis reste non acquis.</p>
     ${BO.map(b=>`<details class="uqdet"><summary>${b.ok?'⭐':b.tried?'☆':'·'} <b>${esc(b.t)}</b> <span class="hint2">${b.ok?'réussi':b.tried?'pas encore complet':'non tenté'}</span></summary><table class="cl"><tr><th>Élément</th><th></th><th>Ta réponse</th><th>Réponse attendue</th></tr>${b.d.map(d=>`<tr><td>${esc(d[0])}</td><td>${d[1]?'✓':'✗'}</td><td>${esc(d[2]||'')}</td><td>${esc(d[3]||'')}</td></tr>`).join('')}</table></details>`).join('')}</div>` : '';
@@ -6869,6 +7091,7 @@ function uq2CfgSave(){
 }
 
 $('regdate').textContent=REG.maj;
+confortApply();
 showWelcome();
 if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
 </script>
@@ -6878,7 +7101,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.21';
+const APP_VER='43.22';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){

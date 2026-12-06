@@ -345,10 +345,36 @@
 - **« 🗄️ Armoire de classement » revient dans le bandeau.** Elle est masquée pendant l'épreuve blanche, où seule la farde papier est autorisée.
 - Vérifié : sur 200 dossiers, la copie modèle réussit les 12 indicateurs et tous les bonus.
 
+### v43.22 – Accessibilité : troubles dys, TDA/H, élèves en intégration (validée le 6 décembre 2026)
+Cadre : décret FWB du 7 décembre 2017 (aménagements raisonnables), protocoles et PIA des élèves. Principe : des aides pour tous, sans étiquette, et aucun diagnostic enregistré.
+
+- **Étape 1 – « Aa Mon confort »** : bouton du bandeau, accessible à tous ; réglages gardés dans `papyrus_confort` et dans la sauvegarde.
+  - Présentation :
+    - taille du texte (1 ; 1,1 ; 1,2 ; 1,35 – zoom) ;
+    - police plus lisible (Verdana, espacement des lettres et des mots) ;
+    - interligne plus grand ;
+    - fond crème ;
+    - règle de lecture (bande qui suit la souris ou la case active) ;
+    - grands boutons et grandes cases ;
+    - mode concentration (aucune animation, seule la section active est bien visible, case active entourée) ;
+    - chronomètre masqué dans l'épreuve blanche, avec alerte 10 minutes avant chaque heure limite.
+  - Mots expliqués au survol (`GLOSS`, 18 termes : HTVA, TVAC, échéance, Cc, jours ouvrables…) : une explication par mot et par écran, jamais dans les documents.
+  - **💬 Phrases types** dans tous les e-mails (dossiers et épreuve), insérées à l'endroit du curseur.
+  - **📐 Aide-mémoire des calculs** et **📅 calendrier des jours ouvrables**, en fenêtres déplaçables.
+  - Pendant l'épreuve blanche, les aides de contenu (mots expliqués, phrases, aide-mémoire, calendrier) ne sont permises qu'avec l'aménagement « aides ». La présentation reste libre.
+- **Étape 2 – Aménagements réglés par le professeur** : Espace professeur › « ♿ Aménagements de l'élève » (`papyrus_amen`).
+  - **Temps majoré d'un tiers** : remises à 93, 147 et 200 minutes (`cur.tt = 4/3`, figé au début de l'épreuve).
+  - **Aides autorisées pendant l'épreuve blanche.**
+  - **Lecture des consignes à voix haute** : bouton 🔊 sur les missions et les consignes (voix de l'appareil), seulement pour l'élève concerné.
+  - **Tolérance orthographique** dans la correction (`orthoSoft` : un mot proche d'un mot attendu est accepté).
+  - L'élève voit ses aménagements mais ne peut pas les changer.
+  - Chaque épreuve garde ses aménagements (`hist.amen`). Le résultat affiche « Épreuve passée avec aménagements raisonnables : … ». Le tableau de classe et l'export Excel les indiquent.
+- **À faire par le professeur** : reporter dans Papyrus les aménagements des PIA, élève par élève, sur son appareil.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.21'` ; `sw.js` : cache `papyrus-v43-21`.
+- `APP_VER = '43.22'` ; `sw.js` : cache `papyrus-v43-22`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
