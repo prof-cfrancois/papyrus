@@ -114,10 +114,24 @@
 - **Espace professeur** : « Paramètres UQ2 » (clients, canaux, nombre d'articles, 6 %).
 - **Sauvegarde .json** : emporte aussi `papyrus_uq2` (historique, épreuve en cours) et `papyrus_uq2_cfg`.
 
+### v43.6 – Nouvelle arborescence (validée le 6 décembre 2026)
+- **Page d'accueil « Papyrus »** à chaque ouverture (`showWelcome`) : logo, prénom, « Une stagiaire / Un stagiaire », question « As-tu déjà suivi des cours commerciaux ? », liens « 📂 J'ai une sauvegarde » et « 🔑 J'ai un code ».
+- Élève déjà connu : « Bonjour X 👋 – Continuer » et « Ce n'est pas moi » (`notMe`) : proposition de sauvegarder sa progression, puis effacement des clés `papyrus_*` après double confirmation.
+- **Menu** (`goHome`) : 4 tuiles dans l'ordre de l'apprentissage, avec la progression de chacune :
+  1. Ma carte de compétences (barre « x / 17 ») ;
+  2. Entraînement ciblé (dernières notes par étape) → écran `cibleScreen` ;
+  3. Mode défi (palier en cours ; 🔒 avec la raison écrite) → écran `defiScreen`, qui contient l'Armoire de classement ;
+  4. Épreuve blanche UQ2 (J – n, dernier résultat ; toujours ouverte).
+- Lien « 🎬 Voir ou revoir l'introduction » : l'introduction ne démarre plus seule (`?intro` dans l'adresse la lance toujours).
+- Débutant : bandeau « Ta première mission : la formation avec Marc » ; entraînement ciblé et Mode défi verrouillés jusqu'à la fin de la formation.
+- Supprimés : « 🎲 Entraînement libre » (plus de bouton ; la fonction reste dans le code) et la liste « Mes dossiers de cette séance ».
+- Bandeau réduit à « 🏠 Menu », « 📁 Ma farde Papyrus », « 💾 Ma sauvegarde ». L'armoire est dans le Mode défi (écran et dossier), le tableur dans la carte.
+- **Fil d'Ariane** (`crumb`) sous le bandeau : Menu › Ma carte › Unité 2 › SF 2.2…, Menu › Épreuve blanche UQ2 › Enveloppe 1…, etc.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.5'` ; `sw.js` : cache `papyrus-v43-5`.
+- `APP_VER = '43.6'` ; `sw.js` : cache `papyrus-v43-6`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
@@ -127,6 +141,7 @@
   - tablettes 1024, 1180 et 1366 px sans débordement ;
   - hors connexion ;
   - sauvegarde et restauration .json ;
+  - v43.6 : page d'accueil, menu, verrous, fil d'Ariane, « Ce n'est pas moi » ;
   - partie 1 : correction à 100 % sur 30 dossiers (paliers 1 à 10) et exercices des 17 SF.
 - Les 55 tests Playwright de la v42 n'étaient pas disponibles dans cette conversation : à relancer de votre côté.
 

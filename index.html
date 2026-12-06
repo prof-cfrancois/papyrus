@@ -721,6 +721,17 @@ body.uq2mode #aide{display:none!important}
 .uqbonus{border:2px dashed #fbbf24;border-radius:12px;padding:8px 12px;margin:10px 0;background:#fffdf5}.uqbonus>summary{cursor:pointer;font-size:13.5px}
 .uqbon{border:2px solid #fcd34d;background:#fffbeb;border-radius:12px;padding:10px 14px;margin:12px 0}.uqbon h3{margin:0 0 4px}
 .cstep{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.cbt{display:flex;gap:6px;align-items:center;border:1px solid var(--line2);background:#fff;border-radius:9px;padding:7px 9px;cursor:pointer;font-size:12.5px;text-align:left}.cbt:hover{border-color:var(--g);background:var(--gbg)}.cbt.on{border-color:var(--g)}.cbt .note{margin-left:auto}
+.crumb{padding:8px 14px 0;font-size:12.5px;color:var(--mut)}.crumb a{color:var(--g);font-weight:700;text-decoration:none}.crumb span{margin:0 4px;color:var(--lt)}.crumb b{color:#334155}
+.wel{max-width:560px;margin:30px auto;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;box-shadow:0 6px 24px rgba(15,23,42,.08)}.wel img{height:120px}.wel h1{font-size:24px;color:var(--g);margin:6px 0}.wel p{color:var(--mut)}
+.welf{display:flex;flex-direction:column;gap:8px;text-align:left;margin:14px 0}.welf label{font-weight:700;font-size:13px;display:flex;flex-direction:column;gap:4px}.wlab{font-weight:700;font-size:13px;margin-top:4px}
+.wgen,.wdeb{display:flex;gap:8px}.wgen button,.wdeb button{flex:1;border:2px solid var(--line2);background:#fff;border-radius:12px;padding:8px;cursor:pointer;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}.wgen button svg{width:64px;height:64px}.wgen button.on,.wdeb button.on{border-color:var(--g);background:var(--gbg)}
+.welsm{font-size:12.5px;margin-top:10px}.welsm a{color:var(--g);font-weight:700}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.mhead a{color:var(--g)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+.mtile{display:flex;flex-direction:column;gap:5px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;min-height:170px;box-shadow:0 1px 3px rgba(15,23,42,.05);transition:transform .1s,border-color .15s}.mtile:hover{border-color:var(--g);transform:translateY(-2px)}
+.mtile .mic{font-size:30px}.mtile .mstep{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--g)}.mtile b{font-size:17px}.mtile small{color:var(--mut);font-size:13px}.mtile .mst{margin-top:auto;font-size:12.5px;color:#334155;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.mtile.mlock{opacity:.6;cursor:not-allowed}.mtile.mlock:hover{transform:none;border-color:var(--line)}
+.mbar{display:inline-block;width:90px;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-right:6px}.mbar i{display:block;height:100%;background:var(--g)}
 </style>
 </head>
 <body>
@@ -729,15 +740,14 @@ body.uq2mode #aide{display:none!important}
   <div class="hd">
     <div class="brand"><img src="data:image/webp;base64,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" alt="Papyrus"><div><b>Papyrus SRL – Salle d'entraînement</b><small>De la demande de prix à la facture de vente</small></div></div>
     <div class="hbtns">
-      <button class="btn b-s" onclick="goHome()">🏠 Accueil</button>
-      <button class="btn b-g" onclick="goCarte()">🗺️ Ma carte</button>
-      <button class="btn b-s" onclick="openArmoire()">🗄️ Armoire de classement</button>
+      <button class="btn b-g" onclick="goHome()">🏠 Menu</button>
       <button class="btn b-s" onclick="openFarde()">📁 Ma farde Papyrus</button>
       <button class="btn b-s" onclick="openSave()" title="Sauvegarder ou reprendre ma progression (clé USB, carte SD)">💾 Ma sauvegarde</button>
     </div>
   </div>
 </header>
 
+<nav class="crumb wrap hidden" id="crumb" aria-label="Où suis-je ?"></nav>
 <main class="wrap" id="app"></main>
 <footer>Papyrus SRL est une entreprise d'entraînement (cours commerciaux – ICES Quaregnon). Données issues de la farde Papyrus 2026-2027. Les jours ouvrables sont comptés du lundi au vendredi (jours fériés non pris en compte). Réglementation belge vérifiée le <span id="regdate"></span> (farde → ⚖️ Réglementation). <a href="#" class="tlink" onclick="openTeacher();return false">🔒 Espace professeur</a></footer>
 
@@ -2517,6 +2527,7 @@ function markScroll(){
 window.addEventListener('resize',()=>{ clearTimeout(window._msT); window._msT=setTimeout(markScroll,150); });
 function renderDossier(){
   const s=DOS.s, i=DOS.cur, st=DOS.steps[i];
+  crumb(DOS.focus&&DOS.focus.free?[['Entraînement ciblé','cibleScreen()'],['Étape '+(DOS.focus.step+1)+' – '+STEPS[DOS.focus.step].t]] : DOS.camp?[['Mode défi','defiScreen()'],['Dossier n° '+DOS.camp.num]] : s.tuto?[['Ma carte de compétences','goCarte()'],['Formation avec Marc']] : DOS.focus?[['Ma carte de compétences','goCarte()'],['Mise en situation']] : [['Dossier']]);
   calcClose(); const def=STEPFN[i](); CHECKS=def.C;
   const stepsHtml = STEPS.map((S,j)=>{ const sj=DOS.steps[j]; const cls=[j===i?'cur':'', (sj.ok||sj.revealed)?'done':'', unlocked(j)?'':'lock'].join(' ');
     const n = sj.first!=null?`<span class="note n${sj.first}" style="margin-left:auto">${NOTE_LAB[sj.first]}</span>`:'';
@@ -2526,7 +2537,7 @@ function renderDossier(){
   <div class="dossier">
    <div class="stepper">${stepsHtml}
     ${DOS.camp?campBox():''}
-    <div class="sbox"><b>${esc(s.titre)}</b><br><span style="color:var(--mut)">${esc(s.niveau)}</span><br><button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="showBilan()">📊 Bilan du dossier</button></div>
+    <div class="sbox"><b>${esc(s.titre)}</b><br><span style="color:var(--mut)">${esc(s.niveau)}</span><br><button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="showBilan()">📊 Bilan du dossier</button> <button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="openArmoire()">🗄️ Armoire</button></div>
    </div>
    <div>
     ${DOS.camp&&i===0&&DOS.camp.isNew?`<div class="newp">🆕 <b>Nouveau palier ${DOS.camp.palier} – ${PALIERS[DOS.camp.palier].t}</b><br>${PALIERS[DOS.camp.palier].nouv}</div>`:''}
@@ -2707,7 +2718,7 @@ function progressBar(){
 function campBox(){
   return `<div class="sbox" style="border-color:var(--gbd);background:var(--gbg)"><b>🚀 Mon parcours</b><br>Dossier n° ${DOS.camp.num} • Palier ${DOS.camp.palier}/10<br><span style="font-size:11.5px;color:var(--mut)">${PALIERS[DOS.camp.palier].t}</span>${progressBar().replace(/<div style="font-size:12px[^]*$/,'')}</div>`;
 }
-function campReport(){
+function campReport(){ crumb([['Mode défi','defiScreen()'],['Mon parcours']]);
   clearInterval(TIMER);
   const r=CAMP.res; const m=r.length?r.reduce((a,b)=>a+b.moy,0)/r.length:0;
   $('app').innerHTML=`<div class="card"><h2>📋 Mon parcours de stagiaire chez Papyrus</h2>${progressBar()}${progCodeBox()}
@@ -2730,29 +2741,96 @@ function showBilan(){
    <p style="margin-top:12px;font-size:15px">Moyenne : <b>${moy!=null?moy.toFixed(1).replace('.',',')+' / 5':'—'}</b> ${moy!=null?`<span class="note n${Math.round(moy)}">${NOTE_LAB[Math.round(moy)]}</span>`:''}</p>
    <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="renderDossier()">← Revenir au dossier</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer mon bilan</button><button class="btn b-g" onclick="goHome()">Nouveau dossier</button></div></div>`;
 }
+/* ---------- v43.6 : fil d'Ariane ---------- */
+function crumb(parts){
+  const el=$('crumb'); if(!el) return;
+  if(parts===null){ el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  const L=[['🏠 Menu','goHome()']].concat(parts||[]);
+  el.innerHTML=L.map((p,i)=>i<L.length-1&&p[1]?`<a href="#" onclick="${p[1]};return false">${esc(p[0])}</a>`:`<b>${esc(p[0])}</b>`).join(' <span>›</span> ');
+}
+/* ---------- v43.6 : page d'accueil « Papyrus » (identification de l'élève) ---------- */
+let WG={g:null, deb:null, touched:false};
+function showWelcome(){
+  if(typeof coachStop==='function') coachStop(); leaveScreens(); crumb(null);
+  const g=introGet(), P=(g.prenom||'').trim(), logo=document.querySelector('.brand img').src;
+  if(P && g.g && typeof g.debutant==='boolean'){
+    $('app').innerHTML=`<div class="wel"><img src="${logo}" alt="Papyrus"><h1>Bonjour ${esc(P)} 👋</h1><p>Papyrus SRL – ton entreprise d'entraînement, de la demande de prix à la facture.</p>
+     <button class="btn b-g big" onclick="goHome()">Continuer →</button>
+     <p class="welsm"><a href="#" onclick="notMe();return false">Ce n'est pas moi</a></p></div>`;
+    return;
+  }
+  WG={g:g.g||null, deb:typeof g.debutant==='boolean'?g.debutant:null, touched:!!g.g};
+  $('app').innerHTML=`<div class="wel"><img src="${logo}" alt="Papyrus"><h1>Bienvenue chez Papyrus SRL</h1><p>Avant d'entrer dans l'entreprise, présente-toi.</p>
+   <div class="welf">
+    <label>Ton prénom<input id="wpre" class="fld" maxlength="20" autocomplete="off" value="${esc(P)}" placeholder="Ton prénom" oninput="welGuess()"></label>
+    <div class="wlab">Ton personnage</div>
+    <div class="igen wgen"><button type="button" data-g="f" onclick="welGender('f',true)">${studentSvg('f',false,'wf')}Une stagiaire</button><button type="button" data-g="m" onclick="welGender('m',true)">${studentSvg('m',false,'wm')}Un stagiaire</button></div>
+    <div class="wlab">As-tu déjà suivi des cours commerciaux ?</div>
+    <div class="ideb wdeb"><button type="button" data-d="1" onclick="welDeb(true)">Non, jamais</button><button type="button" data-d="0" onclick="welDeb(false)">Oui</button></div>
+    <div class="iferr" id="werr"></div>
+    <button class="btn b-g big" onclick="welSubmit()">Entrer chez Papyrus →</button></div>
+   <p class="welsm"><a href="#" onclick="$('wsave').click();return false">📂 J'ai une sauvegarde (clé USB)</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code</a><input type="file" id="wsave" accept=".json,application/json" style="display:none" onchange="loadProgress(this,'wmsg')"></p><div id="wmsg"></div></div>`;
+  welPaint(); setTimeout(()=>{ const i=$('wpre'); if(i) i.focus(); },50);
+}
+function welPaint(){ document.querySelectorAll('.wgen button').forEach(b=>b.classList.toggle('on',b.dataset.g===WG.g)); document.querySelectorAll('.wdeb button').forEach(b=>b.classList.toggle('on',WG.deb!=null && (b.dataset.d==='1')===WG.deb)); }
+function welGender(g,t){ WG.g=g; if(t) WG.touched=true; welPaint(); $('werr').textContent=''; }
+function welDeb(d){ WG.deb=d; welPaint(); $('werr').textContent=''; }
+function welGuess(){ $('werr').textContent=''; if(WG.touched) return; const g=guessGender($('wpre').value); if(g){ WG.g=g; welPaint(); } }
+function welSubmit(){
+  const v=$('wpre').value.trim(), err=t=>{ $('werr').textContent=t; };
+  if(!v) return err('Écris d\'abord ton prénom.');
+  if(v.length>20 || !/^[\p{L}][\p{L}' -]*$/u.test(v)) return err('Écris seulement ton prénom (lettres, 20 caractères au maximum).');
+  if(!WG.g) return err('Choisis ton personnage : une stagiaire ou un stagiaire.');
+  if(WG.deb==null) return err('Dis-nous si tu as déjà suivi des cours commerciaux.');
+  introSet(Object.assign(introGet(),{prenom:v.charAt(0).toUpperCase()+v.slice(1), g:WG.g, debutant:WG.deb, done:true}));
+  goHome();
+}
+/* « Ce n'est pas moi » : ordinateur partagé → sauvegarder la progression de l'autre élève, puis repartir de zéro */
+let NOTME=false;
+function notMe(){
+  const P=prenom()||'l\'autre élève';
+  modalOpen(`<h3>Tu n'es pas ${esc(P)} ?</h3><p style="font-size:13.5px">La progression de <b>${esc(P)}</b> est enregistrée sur cet ordinateur. Avant de changer d'élève, sauvegarde-la sur sa clé USB : sinon, elle sera perdue.</p>
+   <div class="actions" style="flex-wrap:wrap"><button class="btn b-y" onclick="saveProgress()">💾 Sauvegarder la progression de ${esc(P)}</button></div>
+   <div class="actions" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn b-s" onclick="modalClose()">Annuler</button><button class="btn b-w" id="notmeGo" onclick="notMeGo()">Effacer et commencer avec mon prénom</button></div>`);
+  NOTME=false;
+}
+function notMeGo(){
+  if(!NOTME){ NOTME=true; const b=$('notmeGo'); if(b) b.textContent='⚠ Cliquer encore pour confirmer'; return; }
+  try{ Object.keys(localStorage).filter(k=>/^papyrus_/.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  CAMP=null; modalClose(); showWelcome();
+}
+/* ---------- v43.6 : le menu (4 tuiles, dans l'ordre de l'apprentissage) ---------- */
 function goHome(){
   uq2Leave(); if(typeof coachStop==='function') coachStop(); document.body.classList.remove('tutomode');
-  const opts=Object.entries(CLIENTS).filter(([k])=>k!=='C13').map(([k,c])=>`<option value="${k}">${k} – ${esc(c.nom)}</option>`).join('');
-  $('app').innerHTML=`
-  <div class="card"><div class="hero"><img src="${document.querySelector('.brand img').src}" alt=""><div>
-    <h2>${prenom()?`Bonjour ${esc(prenom())}, bienvenue`:'Bienvenue'} dans la salle d'entraînement de Papyrus !</h2>
-    <p class="lead">Tu es stagiaire au service Administration &amp; comptabilité. Traite un dossier de vente complet, de l'e-mail du client jusqu'à la facture, en suivant les procédures de la farde. Chaque dossier est différent : clients, articles, quantités, demandes particulières, consignes du patron, ruptures de stock, problèmes à la livraison… Ta farde est toujours à portée de main (📁). Prends ta calculatrice !</p>
-    <div class="flow"><span>📧 Demande de prix</span><i>→</i><span>🧾 Devis</span><i>→</i><span>📨 Commande</span><i>→</i><span>✉️ Accusé de réception</span><i>→</i><span>🚚 Bon de livraison</span><i>→</i><span>💶 Facture</span></div>
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn b-s" onclick="introStart()">🎬 Revoir l'introduction</button><button class="btn b-s" onclick="openCodeEntry()">🔑 J'ai un code de progression</button></div></div></div></div>
-  ${tutoRequired()?tutoLockCard():''}
-  ${uq2Card()}
-  ${carteCard()}
-  <div class="g2${tutoRequired()?' lockedg':''}" style="margin-top:14px">
+  const g=introGet(); if(!g.prenom || !g.g || typeof g.debutant!=='boolean') return showWelcome();
+  crumb([]);
+  const tot=COMPS.length, m=COMPS.filter(c=>mastered(cst(c.id))).length, lock=tutoRequired();
+  const saved=CAMP||store.get(), defiOpen=!lock && (anyUnitMastered() || (saved && saved.num>0));
+  const cg=cibleGet(), cl=cg.last||{}, cn=Object.keys(cl).length;
+  const u=uq2Get(), ucur=u.cur&&!u.cur.done, L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1], n=uq2DaysLeft();
+  const tile=(o)=>`<button class="mtile ${o.lock?'mlock':''}" ${o.lock?'disabled':`onclick="${o.go}"`}><span class="mic">${o.ic}</span><span class="mstep">${o.step}</span><b>${o.t}</b><small>${o.d}</small><span class="mst">${o.st}</span></button>`;
+  $('app').innerHTML=`<div class="mhead"><h2>Bonjour ${esc(g.prenom)} !</h2><span class="hint2">Que veux-tu faire aujourd'hui ? <a href="#" onclick="notMe();return false">Ce n'est pas toi ?</a></span></div>
+   ${lock?tutoLockCard():''}
+   <div class="mgrid" style="margin-top:12px">
+    ${tile({ic:'🗺️',step:'1. Apprendre',t:'Ma carte de compétences',d:'Une compétence à la fois avec Marc : leçon, exercices, test.',st:`<i class="mbar"><i style="width:${Math.round(100*m/tot)}%"></i></i>${m} / ${tot} compétences maîtrisées`,go:'goCarte()'})}
+    ${tile({ic:'🎯',step:'2. S\'exercer',t:'Entraînement ciblé : une étape au choix',d:'Tu choisis l\'étape du dossier que tu veux travailler.',st:lock?'🔒 Après la formation avec Marc':cn?STEPS.map((S,j)=>cl[j]!=null?`<span class="note n${cl[j]}" title="${esc(S.t)}">${j+1} ${NOTE_LAB[cl[j]]}</span>`:'').join(' '):'Aucune étape travaillée pour l\'instant',lock,go:'cibleScreen()'})}
+    ${tile({ic:'🏆',step:'3. S\'entraîner',t:'Mode défi : les 10 paliers',d:'Des dossiers complets, de la demande de prix à la facture.',st:!defiOpen?(lock?'🔒 Après la formation avec Marc':'🔒 S\'ouvre quand tu maîtrises une unité de ta carte'):(saved&&saved.num>0?`Palier ${saved.palier} – ${PALIERS[saved.palier].t}`:'Prêt à commencer'),lock:!defiOpen,go:'defiScreen()'})}
+    ${tile({ic:'📝',step:'4. Se tester',t:'Épreuve blanche UQ2',d:'Comme le jour J : 3 enveloppes, 150 minutes, sans aide.',st:ucur?`▶ Épreuve en cours (${esc(u.cur.code)})`:`${n>0?'<b>J – '+n+'</b> · ':''}${l?'dernière : '+UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(' · '):'aucune épreuve passée'}`,go:'uq2Home()'})}
+   </div>
+   <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
+}
+function cibleScreen(){
+  leaveScreens(); crumb([['Entraînement ciblé']]);
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🎯 Entraînement ciblé</h2></div>${cibleCard()}</div>`;
+}
+function defiScreen(){
+  leaveScreens(); crumb([['Mode défi : les 10 paliers']]);
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🏆 Mode défi : les 10 paliers</h2></div>
+   <p class="lead" style="margin-top:6px">Les demandes de clients arrivent l'une après l'autre. Dès que tu termines un dossier, le suivant s'ouvre. Tu montes d'un palier si ta moyenne atteint au moins <b>S</b>.</p>
    ${defiCard()}
-   ${cibleCard()}
-   <div class="dcard"><h3>🎲 Entraînement libre (un seul dossier)</h3>
-    <div class="lvl"><label><input type="radio" name="lvl" value="1">Niveau 1 – Les bases</label><label><input type="radio" name="lvl" value="2" checked>Niveau 2 – Imprévus</label><label><input type="radio" name="lvl" value="3">Niveau 3 – Expert</label></div>
-    <div style="font-size:12px;color:var(--mut)"><b>Niveau 1</b> : écoles et entreprises sans remise, tout se passe bien. <b>Niveau 2</b> : remises, Mme Petit (particulier), question du client, post-it du patron, écart sur la commande, rupture de stock, réserve à la livraison, article hors catalogue. <b>Niveau 3</b> : tous les clients (y compris la boutique en ligne), plusieurs écarts, erreur de livraison, réclamation tardive, TVA 6 %, atelier copie, retrait au magasin, grosses commandes.</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="gcli" class="fld" style="max-width:330px"><option value="">Client au hasard</option>${opts}</select><button class="btn b-g" onclick="startGen()">Générer une mise en situation</button></div></div>
-  </div>
-  ${HIST.length?`<div class="card" style="margin-top:14px"><h3>📁 Mes dossiers de cette séance</h3><table class="t"><tr><th>Dossier</th><th>Niveau</th><th>Situations</th><th>Étapes</th><th>Moyenne</th><th></th></tr>
-   ${HIST.map((h,j)=>{const n=h.steps.map(t=>t.first).filter(v=>v!=null); const m=n.length?(n.reduce((a,b)=>a+b,0)/n.length):null; return `<tr><td>${esc(h.s.titre)}</td><td>${esc(h.s.niveau)}</td><td style="font-size:12px">${events(h.s).join(', ')||'—'}</td><td>${h.steps.filter(t=>t.ok||t.revealed).length}/6</td><td>${m!=null?`<span class="note n${Math.round(m)}">${m.toFixed(1).replace('.',',')}/5</span>`:'—'}</td><td><button class="btn b-s" style="padding:4px 9px" onclick="reopen(${j})">Rouvrir</button></td></tr>`;}).join('')}</table>
-   <p style="font-size:11.5px;color:var(--mut);margin-top:6px">Cette liste n'est pas enregistrée : si tu fermes ou recharges la page, elle repart à zéro (les documents classés restent dans l'🗄️ armoire de classement de cet ordinateur). Pense à imprimer ton bilan si ton professeur le demande.</p></div>`:''}`;
+   <div style="font-size:12px;color:var(--mut);margin-top:8px">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<b>${i}</b> ${PALIERS[i].t}`).join(' • ')}</div>
+   <div class="actions" style="margin-top:10px"><button class="btn b-s" onclick="openArmoire()">🗄️ Armoire de classement</button></div></div>`;
 }
 /* ---------- Entraînement ciblé : l'élève choisit UNE étape du dossier (les précédentes sont déjà faites) ---------- */
 const CIBLE_KEY='papyrus_cible';
@@ -4372,7 +4450,7 @@ function tbTemplate(){
     G5:'Sous-total',H5:'=SOMME(H2:H3)',G6:'Frais de port',H6:'=SI(H5>=150;0;9,5)',G7:'Total HTVA',H7:'=H5+H6',G8:'TVA 21 %',H8:'=ARRONDI(H7*21%;2)',G9:'Total TVAC',H9:'=H7+H8'});
   sh.w={B:190,G:110}; return sh;
 }
-function goTableur(fresh){
+function goTableur(fresh){ crumb([['Ma carte de compétences','goCarte()'],['Mon tableur']]);
   if(typeof coachStop==='function') coachStop(); calcClose();
   const sh = (!fresh && tbFreeGet()) || tbTemplate();
   $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goCarte()">← Ma carte</button><h2 style="margin:0">📊 Mon tableur</h2></div>
@@ -4970,7 +5048,7 @@ const ACT_LAB = {lesson:['📖','Apprendre'], ex:['✏️','S\'exercer'], apply:
 
 /* ---------- La carte ---------- */
 function goCarte(){
-  leaveScreens();
+  leaveScreens(); crumb([['Ma carte de compétences']]);
   const tot=COMPS.length, m=COMPS.filter(c=>mastered(cst(c.id))).length, lock=tutoRequired();
   $('app').innerHTML=`<div class="card carte">
    <div class="ch-top"><h2 style="margin:0">🗺️ Ma carte de compétences</h2><span class="cyc">Cycle 1 · Gestion de la clientèle</span></div>
@@ -4988,7 +5066,7 @@ function unitTile(u, locked){
   const fl=compsOf(u.n).some(c=>cst(c.id).flag);
   return `<button class="utile ${p.m===p.t?'udone':''} ${locked?'ulock':''}" ${locked?'disabled':`onclick="openUnit(${u.n})"`}><span class="uic">${u.ic}</span><span class="un">Unité ${u.n} · CM ${u.cm.join(', ')}</span><b>${u.t}</b><small>${esc(u.d)}</small><span class="udots">${dots}</span><span class="ust">${locked?'🔒 Après l\'unité 0':p.m===p.t?'🏅 Unité maîtrisée':`${p.m} / ${p.t} maîtrisée${p.m>1?'s':''}`}${fl?' · ⚠':''}</span></button>`;
 }
-function openUnit(n){
+function openUnit(n){ crumb([['Ma carte de compétences','goCarte()'],['Unité '+n]]);
   leaveScreens();
   const u=unitOf(n), L=compsOf(n);
   $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goCarte()">← Ma carte</button><h2 style="margin:0">${u.ic} Unité ${n} – ${u.t}</h2></div>
@@ -5001,7 +5079,7 @@ function compRow(c){
   const ph=[['lesson',st.lesson],['ex',st.exOk>=EX_NEED],['apply',!!st.applied],['test',mastered(st)]].map(([k,ok])=>`<span class="php ${ok?'ok':na===k?'cur':''}">${ACT_LAB[k][0]}</span>`).join('');
   return `<button class="crow" onclick="openComp('${c.id}')"><span class="cn">${c.n}</span><span class="ct"><b>${esc(c.t)}</b> ${pfTag(c)} ${uqTag(c.uq2)}<small>${esc(c.obj)}</small></span><span class="cph">${ph}${st.remed.active?'<span class="php ko">🔁</span>':''}</span><span class="clv">${l!=null?lvBadge(l):'<span class="lvb lvnone">—</span>'}${st.flag?' <span title="Signalé au professeur">⚠</span>':''}</span></button>`;
 }
-function openComp(id){
+function openComp(id){ { const c0=COMP[id]; if(c0) crumb([['Ma carte de compétences','goCarte()'],['Unité '+c0.u,'openUnit('+c0.u+')'],[c0.n+' '+c0.t]]); }
   leaveScreens(); ACT=null;
   const c=COMP[id], st=cst(id), u=unitOf(c.u), na=nextAction(id), l=lastLv(st);
   const canTest = st.lesson && (st.remed.active ? st.remed.ok>=remedNeed(st) : st.exOk>=EX_NEED);
@@ -5837,7 +5915,7 @@ function uq2Card(){
 
 /* ---------- accueil du Mode UQ2 ---------- */
 function uq2Home(resume){
-  leaveScreens(); uq2Leave(); FARDE_PAPER=true; document.body.classList.add('uq2mode');
+  leaveScreens(); uq2Leave(); crumb([['Épreuve blanche UQ2']]); FARDE_PAPER=true; document.body.classList.add('uq2mode');
   const st=uq2Get(), cur=st.cur&&!st.cur.done?st.cur:null;
   if(resume && cur){ uq2Open(); return; }
   const H=st.hist.slice().reverse();
@@ -6121,6 +6199,7 @@ function uq2BonusModel(s, x){
 function uq2Go(k){ const st=uq2Get(); if(!st.cur || UQ2_STEPS[k].env!==st.cur.step) return; uq2Collect(); const s2=uq2Get(); s2.cur.vs=k; uq2Set(s2); uq2Render(); }
 function uq2Render(msg){
   const st=uq2Get(), cur=st.cur, s=UQ.s, x=UQ.x, e=cur.step;
+  crumb([['Épreuve blanche UQ2','uq2Home()'],[UQ2_ENV_T[e]]]);
   const steps=UQ2_ENV_STEPS[e]; let k=cur.vs; if(!steps.includes(k)) k=steps[0];
   UQR={A:cur.ans, ro:false};
   const wide=[2,3,5,6].includes(k), last=k===steps[steps.length-1];
@@ -6184,7 +6263,7 @@ function uq2Stars(st){ const H=(st||uq2Get()).hist; return {n:H.reduce((a,h)=>a+
 function uq2Badge(n){ const B=[[25,'🏆 Stagiaire modèle'],[15,'🥇 Pro des procédures'],[8,'🥈 Bon réflexe Papyrus'],[3,'🥉 Premiers pas']]; const b=B.find(x=>n>=x[0]); return b?`<span class="tagx uq" style="font-size:12px">${b[1]}</span>`:''; }
 function uq2Review(i){ uq2Result(i, false); }
 function uq2Result(i, fresh){
-  leaveScreens(); uq2Leave(); FARDE_PAPER=true; document.body.classList.add('uq2mode');
+  leaveScreens(); uq2Leave(); crumb([['Épreuve blanche UQ2','uq2Home()'],['Résultat']]); FARDE_PAPER=true; document.body.classList.add('uq2mode');
   const st=uq2Get(), h=st.hist[i]; if(!h) return uq2Home();
   const s=uq2Gen(h.code, h.gen||1), envs = h.mode==='exam'?[1,2,3]:[h.env];
   const G = h.ans ? uq2Grade(s, h.ans, envs) : Object.fromEntries(Object.entries(h.ind).map(([k,v])=>[k,{ok:v,det:[],score:''}]));
@@ -6256,8 +6335,8 @@ function uq2CfgSave(){
 }
 
 $('regdate').textContent=REG.maj;
-goHome();
-if(!introGet().done || /[?#&]intro\b/i.test(location.search+location.hash)) introStart();
+showWelcome();
+if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
 </script>
 <div id="pwabar" class="pwabar hidden"></div>
 <script>
@@ -6265,7 +6344,7 @@ if(!introGet().done || /[?#&]intro\b/i.test(location.search+location.hash)) intr
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER = '43.5';
+const APP_VER='43.6';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
