@@ -273,10 +273,19 @@
   2. écrire la fonction de son écran, sur le modèle de `goChap`.
   - Limite actuelle : `crumb()` insère toujours `CHAPITRES[0]`. Un 2e chapitre devra mémoriser le chapitre courant.
 
+### v43.17 – Fenêtres de documents redimensionnables (6 décembre 2026)
+- **Redimensionnement** par les 4 bords et les 4 coins, à la souris ou au doigt (pointer events) : largeur et hauteur, agrandir ou rétrécir.
+  - Taille minimale : 260 × 160 px ; la fenêtre reste dans l'écran.
+  - Le coin bas-droit porte une poignée visible.
+- **Nouveaux boutons** dans la barre de la fenêtre :
+  - « ↔ Ajuster » : le document occupe toute la largeur de la fenêtre, et suit quand on la redimensionne ; un 2e clic revient à 100 % ;
+  - « ⛶ » : plein écran, puis retour à la taille précédente.
+- Les boutons A− / A+ et le déplacement par la barre de titre ne changent pas.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.16'` ; `sw.js` : cache `papyrus-v43-16`.
+- `APP_VER = '43.17'` ; `sw.js` : cache `papyrus-v43-17`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;

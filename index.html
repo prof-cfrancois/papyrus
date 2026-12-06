@@ -734,7 +734,14 @@ body.uq2mode #aide{display:none!important}
 .mbar{display:inline-block;width:90px;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-right:6px}.mbar i{display:block;height:100%;background:var(--g)}
 .uqcw{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.uqcb{border:1px solid var(--line2);background:#fffef5;border-radius:6px;padding:2px 4px;cursor:pointer;font-size:13px;line-height:1}.uqcb:hover{border-color:var(--g);background:var(--gbg)}
 @media print{.uqcb{display:none}}
-.dwin{position:fixed;background:#fff;border:1px solid #94a3b8;border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.35);display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:260px;min-height:160px}
+.dwin{position:fixed;background:#fff;border:1px solid #94a3b8;border-radius:10px;box-shadow:0 14px 40px rgba(15,23,42,.35);display:flex;flex-direction:column;overflow:visible;min-width:260px;min-height:160px}
+.dwin>.dwb{border-radius:0 0 10px 10px}
+.dwr{position:absolute;z-index:2;touch-action:none}
+.dwr-n,.dwr-s{left:12px;right:12px;height:12px;cursor:ns-resize}.dwr-n{top:-6px}.dwr-s{bottom:-6px}
+.dwr-e,.dwr-w{top:12px;bottom:12px;width:12px;cursor:ew-resize}.dwr-e{right:-6px}.dwr-w{left:-6px}
+.dwr-ne,.dwr-nw,.dwr-se,.dwr-sw{width:22px;height:22px}.dwr-ne{top:-7px;right:-7px;cursor:nesw-resize}.dwr-sw{bottom:-7px;left:-7px;cursor:nesw-resize}.dwr-nw{top:-7px;left:-7px;cursor:nwse-resize}
+.dwr-se{bottom:-5px;right:-5px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 45%,#64748b 45%,#64748b 55%,transparent 55%,transparent 68%,#64748b 68%,#64748b 78%,transparent 78%)}
+.dwin.dwfull .dwr{display:none}
 .dwh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:linear-gradient(#f1f5f9,#e2e8f0);border-bottom:1px solid #cbd5e1;cursor:move;touch-action:none;user-select:none;font-size:13px}.dwh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dwz{display:flex;gap:4px;flex:0 0 auto}.dwz button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 7px;cursor:pointer;font-weight:700}.dwz button:last-child{color:#b91c1c}
 .dwb{flex:1 1 auto;overflow:auto;padding:10px}
@@ -2328,18 +2335,42 @@ function dwOpen(title, html, o={}){
   const W=Math.min(o.w||900, innerWidth-20), H=Math.min(o.h||Math.round(innerHeight*.78), innerHeight-20);
   const L=o.x!=null?o.x:Math.max(10, Math.min(innerWidth-W-10, 60+(DW.n%6)*28)), T=o.y!=null?o.y:Math.max(10, Math.min(innerHeight-H-10, 70+(DW.n%6)*28));
   Object.assign(w.style,{left:L+'px', top:T+'px', width:W+'px', height:H+'px', zIndex:++DW.z});
-  w.innerHTML=`<div class="dwh" title="Saisis la barre pour déplacer la fenêtre"><b>${title}</b><span class="dwz"><button type="button" onclick="dwZoom(this,-1)" title="Réduire le texte">A−</button><button type="button" onclick="dwZoom(this,1)" title="Agrandir le texte">A+</button><button type="button" onclick="this.closest('.dwin').remove()" title="Fermer">✕</button></span></div><div class="dwb"><div class="dwc">${html}</div></div>`;
+  w.innerHTML=`<div class="dwh" title="Saisis la barre pour déplacer la fenêtre"><b>${title}</b><span class="dwz"><button type="button" onclick="dwZoom(this,-1)" title="Réduire le texte">A−</button><button type="button" onclick="dwZoom(this,1)" title="Agrandir le texte">A+</button><button type="button" onclick="dwFit(this)" title="Ajuster le document à la largeur de la fenêtre">↔ Ajuster</button><button type="button" onclick="dwMax(this)" title="Plein écran / taille précédente">⛶</button><button type="button" onclick="this.closest('.dwin').remove()" title="Fermer">✕</button></span></div><div class="dwb"><div class="dwc">${html}</div></div>${['n','s','e','w','ne','nw','se','sw'].map(d=>`<span class="dwr dwr-${d}" data-d="${d}"></span>`).join('')}`;
   w.querySelectorAll('[id]').forEach(e=>{ if(!e.closest('svg')) e.removeAttribute('id'); });  /* les id des dessins SVG (dégradés, masques) restent */
   document.body.appendChild(w); w.dataset.z='1';
   return w;
 }
 function dwZoom(b,d){ const w=b.closest('.dwin'), c=w.querySelector('.dwc'); let z=+(w.dataset.z||1); z=Math.max(.6,Math.min(2,Math.round((z+d*.15)*100)/100)); w.dataset.z=z; c.style.zoom=z; }
+/* « Ajuster » : le document prend toute la largeur de la fenêtre (et le reste quand on la redimensionne) */
+function dwFit(b, keep){
+  const w=b.closest('.dwin'), c=w.querySelector('.dwc'), bd=w.querySelector('.dwb');
+  if(!keep && w.dataset.fit){ delete w.dataset.fit; c.style.zoom=w.dataset.z=1; return; }
+  w.dataset.fit='1'; c.style.zoom=1; const nat=Math.max(c.scrollWidth, 300), avail=bd.clientWidth-22;
+  const z=Math.max(.4, Math.min(2.5, avail/nat)); c.style.zoom=z; w.dataset.z=z;
+}
+function dwMax(b){
+  const w=b.closest('.dwin');
+  if(w.classList.contains('dwfull')){ w.classList.remove('dwfull'); Object.assign(w.style, JSON.parse(w.dataset.prev||'{}')); }
+  else { w.dataset.prev=JSON.stringify({left:w.style.left, top:w.style.top, width:w.style.width, height:w.style.height}); w.classList.add('dwfull'); Object.assign(w.style,{left:'8px', top:'8px', width:(innerWidth-16)+'px', height:(innerHeight-16)+'px'}); }
+  if(w.dataset.fit) setTimeout(()=>dwFit(b,true),30);
+}
 function dwCloseAll(){ document.querySelectorAll('.dwin').forEach(w=>w.remove()); DW.n=0; }
 (function(){ let V=null;
   document.addEventListener('pointerdown',e=>{ const w=e.target.closest&&e.target.closest('.dwin'); if(!w) return; w.style.zIndex=++DW.z;
+    const rz=e.target.closest('.dwr');
+    if(rz){ const r=w.getBoundingClientRect(); V={w, rz:rz.dataset.d, x0:e.clientX, y0:e.clientY, r}; w.classList.remove('dwfull'); e.preventDefault(); return; }
     const h=e.target.closest('.dwh'); if(!h||e.target.closest('button')) return;
     const r=w.getBoundingClientRect(); V={w, dx:e.clientX-r.left, dy:e.clientY-r.top}; e.preventDefault(); });
   document.addEventListener('pointermove',e=>{ if(!V) return; const w=V.w;
+    if(V.rz){ const d=V.rz, r=V.r, dx=e.clientX-V.x0, dy=e.clientY-V.y0, MW=260, MH=160;
+      let L=r.left, T=r.top, W=r.width, H=r.height;
+      if(d.includes('e')) W=Math.max(MW, Math.min(innerWidth-L, r.width+dx));
+      if(d.includes('s')) H=Math.max(MH, Math.min(innerHeight-T, r.height+dy));
+      if(d.includes('w')){ W=Math.max(MW, r.width-dx); L=r.right-W; if(L<0){ W+=L; L=0; } }
+      if(d.includes('n')){ H=Math.max(MH, r.height-dy); T=r.bottom-H; if(T<0){ H+=T; T=0; } }
+      Object.assign(w.style,{left:L+'px', top:T+'px', width:W+'px', height:H+'px'});
+      if(w.dataset.fit) dwFit(w.querySelector('.dwz button'), true);
+      return; }
     w.style.left=Math.min(Math.max(-w.offsetWidth+100, e.clientX-V.dx), innerWidth-100)+'px'; w.style.top=Math.min(Math.max(0, e.clientY-V.dy), innerHeight-40)+'px'; });
   document.addEventListener('pointerup',()=>{ V=null; }); document.addEventListener('pointercancel',()=>{ V=null; });
 })();
@@ -6652,7 +6683,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.16';
+const APP_VER='43.17';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
