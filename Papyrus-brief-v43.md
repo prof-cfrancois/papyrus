@@ -152,10 +152,28 @@
 - Étape 5 : « 🗗 Ouvrir les 3 documents côte à côte ». Les fenêtres se ferment à la remise d'une enveloppe et en quittant l'épreuve.
 - Correction : critères inchangés ; la copie modèle obtient toujours 12/12 (1000 dossiers).
 
+### v43.9 – Voix off dans l'introduction animée (6 décembre 2026)
+- Toute la cinématique est lue à voix haute :
+  - la bande-annonce (« Papyrus SRL présente… ») ;
+  - le titre ;
+  - chaque réplique entre les personnages ;
+  - la narration au poste de travail ;
+  - la carte de fin.
+- La synthèse vocale est celle du navigateur (`speechSynthesis`), sans fichier audio. Les voix françaises sont choisies dans cet ordre : belges, puis françaises ; voix installées sur l'appareil d'abord, car elles fonctionnent hors connexion.
+- Une voix par rôle quand l'appareil en a plusieurs :
+  - les femmes (Nadia, Sophie, Julie) ;
+  - les hommes (Cédric, Karim, Marc, Enzo, Lucas) ;
+  - la ou le stagiaire, selon le personnage choisi ;
+  - le narrateur.
+- Avec une seule voix, la hauteur change selon le rôle.
+- La réplique suivante attend la fin de la lecture (lecture auto : 0,7 s après la voix). Un clic passe à la suite et coupe la voix.
+- Bouton « 🔊 Voix off : oui / non » dans la cinématique, mémorisé (`introGet().voice`). Sans voix française sur l'appareil : « 🔇 Voix off indisponible » et l'introduction fonctionne comme avant.
+- Ce que la voix lit est un peu adapté : « 8 h 25 » devient « 8 heures 25 », les émojis et les guillemets sont retirés.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.8'` ; `sw.js` : cache `papyrus-v43-8`.
+- `APP_VER = '43.9'` ; `sw.js` : cache `papyrus-v43-9`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;

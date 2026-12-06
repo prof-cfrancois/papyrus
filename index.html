@@ -791,7 +791,7 @@ body.uq2mode #aide{display:none!important}
     <div class="ifade" id="ifade"></div>
   </div>
   <div class="isave"><button class="iskip" onclick="$('isaveFile').click()">📂 J'ai déjà une sauvegarde (clé USB)</button> <button class="iskip" onclick="openCodeEntry()">🔑 J'ai un code</button><input type="file" id="isaveFile" accept=".json,application/json" style="display:none" onchange="loadProgress(this,'isaveMsg')"><div id="isaveMsg"></div></div>
-  <div class="ictl"><button class="iskip" id="iauto" onclick="autoToggle()">⏸ Lecture auto : non</button><button class="iskip" id="iskipb" onclick="skipAny()">Passer l'introduction ⏭</button></div>
+  <div class="ictl"><button class="iskip" id="ivoice" onclick="voxToggle()">🔊 Voix off : oui</button><button class="iskip" id="iauto" onclick="autoToggle()">⏸ Lecture auto : non</button><button class="iskip" id="iskipb" onclick="skipAny()">Passer l'introduction ⏭</button></div>
 </div>
 
 <div id="jserr" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:999;background:#fef2f2;border:2px solid #dc2626;color:#7f1d1d;border-radius:10px;padding:8px 12px;font:13px/1.4 sans-serif"></div>
@@ -3478,11 +3478,52 @@ const ISCRIPT = [
  {end:true}
 ];
 
-/* ---------- Lecture automatique (le son est retiré pour l'instant) ---------- */
-const VOX={auto:false};
+/* ---------- v43.9 : voix off de la cinématique (synthèse vocale du navigateur ; voix installées sur l'appareil → fonctionne aussi hors connexion) ---------- */
+const VOX={auto:false, on:true, tok:0, list:[]};
+const VOX_F=/(amelie|audrey|aurelie|julie|marie|celine|hortense|virginie|denise|charline|lea|sylvie|chantal|caroline|eloise|vivienne|ariane|josephine|brigitte|coralie|jacqueline|yvette|female|femme)/;
+const VOX_M=/(thomas|daniel|paul|nicolas|henri|gerard|claude|remy|mathieu|jacques|antoine|alain|guillaume|fabrice|jerome|yves|jean|olivier|male|homme)/;
+const VOX_G={ceo:'m',karim:'m',marc:'m',enzo:'m',lucas:'m',nadia:'f',sophie:'f',julie:'f'};
+function voxLoad(){ try{ const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));
+  const sc=v=>(/fr-BE/i.test(v.lang)?4:/fr-FR/i.test(v.lang)?2:0)+(v.localService?3:0);   // belge d'abord ; voix locales (hors connexion) d'abord
+  VOX.list=v.sort((a,b)=>sc(b)-sc(a)); }catch(e){ VOX.list=[]; } voxButtons(); }
+if('speechSynthesis' in window){ voxLoad(); try{ speechSynthesis.addEventListener('voiceschanged',voxLoad); }catch(e){} }
+const voxOk = () => VOX.on && 'speechSynthesis' in window && VOX.list.length>0;
+function voxVoice(who){
+  const L=VOX.list, nm=v=>norm(v.name), F=L.filter(v=>VOX_F.test(nm(v))), M=L.filter(v=>VOX_M.test(nm(v)));
+  const sg=introGet().g||'f', g = who==null ? 'n' : who==='P' ? 'P'+sg : (VOX_G[who]||'n');
+  const f0=F[0]||null, m0=M[0]||null, stud = sg==='f' ? (F[1]||f0) : (M[1]||m0);
+  const used=[f0,m0,stud].filter(Boolean), narr = L.find(v=>!used.includes(v)&&v.localService) || (sg==='f'?m0:f0) || L.find(v=>!used.includes(v)) || L[0];   /* voix locale d'abord : elle marche hors connexion */
+  let v, pitch=1, rate=1.02;
+  if(g==='f'){ v=f0||L[0]; pitch=f0?1.02:1.25; }
+  else if(g==='m'){ v=m0||L[0]; pitch=m0?0.95:0.8; }
+  else if(g==='Pf'||g==='Pm'){ v=stud||L[0]; pitch = (stud && stud!==f0 && stud!==m0) ? 1.05 : (sg==='f'?1.35:0.9); rate=1.05; }   // la stagiaire / le stagiaire : voix plus jeune
+  else { v=narr; pitch=1; rate=0.95; }   // la voix off (narrateur)
+  return {v, pitch, rate};
+}
+function voxClean(t){
+  return String(t).replace(/<[^>]+>/g,' ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/[«»"]/g,'')
+    .replace(/(\d+)\s*h\s*(\d{2})/g,'$1 heures $2').replace(/&/g,' et ').replace(/\bSRL\b/g,'S.R.L.').replace(/\s+/g,' ').trim();
+}
+/* lit le texte ; au-delà de ~180 caractères, par phrases (certains navigateurs coupent les longues lectures) */
+function voxSay(text, who, onend){
+  voxStop(); const t=voxClean(text); if(!voxOk() || !t){ if(onend) onend(); return false; }
+  const tok=++VOX.tok, V=voxVoice(who), parts=(t.match(/[^.!?…]+[.!?…]*\s*/g)||[t]).reduce((a,x)=>{ if(a.length && (a[a.length-1]+x).length<180) a[a.length-1]+=x; else a.push(x); return a; },[]);
+  let i=0, guard=null;
+  const done=()=>{ clearTimeout(guard); if(tok!==VOX.tok) return; VOX.tok++; if(onend) onend(); };
+  const next=()=>{ if(tok!==VOX.tok) return; if(i>=parts.length) return done();
+    const u=new SpeechSynthesisUtterance(parts[i++]); u.lang=V.v.lang; u.voice=V.v; u.pitch=V.pitch; u.rate=V.rate;
+    u.onend=()=>next(); u.onerror=()=>next();
+    clearTimeout(guard); guard=setTimeout(next, 2500+parts[i-1].length*110);   // filet de sécurité si le navigateur n'envoie pas « fin »
+    try{ speechSynthesis.speak(u); }catch(e){ done(); } };
+  setTimeout(next,60);
+  return true;
+}
+function voxStop(){ VOX.tok++; try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+function voxToggle(){ VOX.on=!VOX.on; introSet(Object.assign(introGet(),{voice:VOX.on})); if(!VOX.on){ voxStop(); IST.speaking=false; if(IST.finish) IST.finish(); } voxButtons(); }
 function autoToggle(){ VOX.auto=!VOX.auto; introSet(Object.assign(introGet(),{auto:VOX.auto})); voxButtons(); if(VOX.auto && IST.mode==='story' && IST.finish) IST.finish(); }
-function voxButtons(){ const a=$('iauto'); if(a) a.textContent = VOX.auto ? '⏩ Lecture auto : oui' : '⏸ Lecture auto : non'; }
-function voxStop(){}
+function voxButtons(){ const a=$('iauto'); if(a) a.textContent = VOX.auto ? '⏩ Lecture auto : oui' : '⏸ Lecture auto : non';
+  const b=$('ivoice'); if(!b) return; const has='speechSynthesis' in window && VOX.list.length>0;
+  b.disabled=!has; b.textContent = !has ? '🔇 Voix off indisponible sur cet appareil' : VOX.on ? '🔊 Voix off : oui' : '🔇 Voix off : non'; }
 
 /* ---------- Le plan du bâtiment : déplacements entre les scènes ---------- */
 const PLAN_N = {   // points de passage (coordonnées du plan)
@@ -3617,7 +3658,7 @@ function deskStart(){
   $('ibg').className='ibg'; $('ibg').innerHTML=deskBack(); $('ifg').innerHTML=deskFront(); $('ifg').classList.remove('hidden');
   $('ichars').innerHTML=`<div class="ich stud" id="dstud" data-c="P" style="left:-20%">${studentSvg(g,true,'d')}</div>`;
   $('ibox').classList.add('compact');
-  const say=t=>{ $('iname').className='iname nar'; $('itxt').className='itxt nar'; $('itxt').textContent=t.replace(/\{P\}/g,prenom()); $('ibox').classList.remove('hidden'); $('ibox').classList.add('done'); };
+  const say=t=>{ voxSay(t.replace(/\{P\}/g,prenom()),null); $('iname').className='iname nar'; $('itxt').className='itxt nar'; $('itxt').textContent=t.replace(/\{P\}/g,prenom()); $('ibox').classList.remove('hidden'); $('ibox').classList.add('done'); };
   const ev=deskEvent(s);
   const T=[
    [200, ()=>{ say(`{P} s'installe à son poste de travail…`); $('dstud').style.left='27%'; }],
@@ -3653,7 +3694,7 @@ function deskEvent(s){
   }
 }
 function deskEndCard(ev){
-  IST.mode='end'; $('ibox').classList.add('hidden');
+  IST.mode='end'; $('ibox').classList.add('hidden'); voxSay('À toi de jouer, '+(prenom()||'stagiaire')+' !',null);
   $('icards').innerHTML=`<div class="ititle end desk"><div class="t1">À toi de jouer, ${esc(prenom()||'stagiaire')} !</div>
    <div class="t3"><button class="btn b-g" onclick="deskGo()">${ev.ic} ${esc(ev.lab)} →</button><button class="btn b-s" onclick="IST.deskOpen=null;introEnd()">🏠 Retour à l'accueil</button></div></div>`;
 }
@@ -3698,19 +3739,20 @@ function introStart(){
   introClear(); IST={i:-1,typing:null,full:'',timers:[],sc:null,mode:'trailer'};
   $('intro').classList.remove('hidden','deskmode'); document.body.style.overflow='hidden';
   IST.deskOpen=null; IST.afterForm=null; $('iskipb').textContent='Passer l\'introduction ⏭';
-  { const g=introGet(); VOX.auto = !!g.auto; voxButtons(); }
+  { const g=introGet(); VOX.auto = !!g.auto; VOX.on = g.voice!==false; voxLoad(); }
   $('ibox').classList.add('hidden'); $('ibox').classList.remove('compact'); $('iform').classList.add('hidden'); $('ichars').innerHTML=''; $('ifg').classList.add('hidden'); $('ifg').innerHTML=''; IST.firstS=null; $('iloc').classList.add('hidden'); $('icards').innerHTML='';
   $('ibg').className='ibg kb'; $('ibg').innerHTML=BG.facade();
-  const card=(html,at,dur=2300)=>iT(()=>{ $('icards').innerHTML=`<div class="icard" style="animation-duration:${dur}ms">${html}</div>`; },at);
+  const card=(html,at,dur=2300)=>iT(()=>{ $('icards').innerHTML=`<div class="icard" style="animation-duration:${dur}ms">${html}</div>`; voxSay(html.replace(/<br>/g,' '),null); },at);
   card(`<small>Papyrus SRL présente…</small>`,300);
   card(`Une papeterie.<br>Des écoles. Des entreprises.`,2700);
-  iT(()=>{ $('icards').innerHTML=`<div class="icast">${ORG.filter(m=>!m.me).map((m,i)=>`<div class="icm" style="animation-delay:${i*0.32}s">${avatar3D(Object.assign({id:m.id+'t',nom:m.nom,bg:'#e2e8f0'},m.p))}<b>${esc(m.nom.split(' ')[0])}</b><span>${esc(m.fn.replace(/^← /,''))}</span></div>`).join('')}</div><div class="icard2">Une équipe de 9 personnes</div>`; },5100);
+  iT(()=>{ $('icards').innerHTML=`<div class="icast">${ORG.filter(m=>!m.me).map((m,i)=>`<div class="icm" style="animation-delay:${i*0.32}s">${avatar3D(Object.assign({id:m.id+'t',nom:m.nom,bg:'#e2e8f0'},m.p))}<b>${esc(m.nom.split(' ')[0])}</b><span>${esc(m.fn.replace(/^← /,''))}</span></div>`).join('')}</div><div class="icard2">Une équipe de 9 personnes</div>`; voxSay('Une équipe de neuf personnes.',null); },5100);
   card(`Des devis. Des commandes.<br>Des factures…`,9300);
   card(`… et une nouvelle recrue :<br><span style="color:#86efac">toi.</span>`,11700);
   iT(introTitle,14200);
 }
 function introTitle(){
   introClear(); IST.mode='title';
+  voxSay('Ton premier jour de stage.',null);
   $('icards').innerHTML=`<div class="ititle"><img src="${document.querySelector('.brand img').src}" alt=""><div class="t1">TON PREMIER JOUR<br>DE STAGE</div><div class="t2">Clique ou appuie sur Entrée pour commencer</div></div>`;
 }
 function debPick(d){ IST.deb=d; debPaint(); $('iferr').textContent=''; }
@@ -3776,13 +3818,14 @@ function introSay(st){
   const myI=IST.i; let advanced=false;
   const finish=()=>{ if(IST.i!==myI || IST.typing || IST.speaking) return;
     document.querySelectorAll('.ich.talk').forEach(e=>e.classList.remove('talk'));
-    if(VOX.auto && !advanced){ advanced=true; iT(()=>{ if(IST.i===myI && IST.mode==='story') introNext(); }, 1400 + t.length*45); } };   // temps de lecture
+    if(VOX.auto && !advanced){ advanced=true; iT(()=>{ if(IST.i===myI && IST.mode==='story') introNext(); }, voxOk() ? 700 : 1400 + t.length*45); } };   // temps de lecture (plus court quand la voix vient de lire)
   IST.speaking = false;
   IST.finish = finish;
   IST.typing=setInterval(()=>{ n+=2; $('itxt').textContent=t.slice(0,n); if(n>=t.length){ clearInterval(IST.typing); IST.typing=null; $('ibox').classList.add('done'); finish(); } },28);
+  IST.speaking = voxSay(t, st.who, ()=>{ if(IST.i!==myI) return; IST.speaking=false; if(!IST.typing) finish(); });
 }
 function introEndCard(){
-  IST.mode='end'; $('ibox').classList.add('hidden');
+  IST.mode='end'; $('ibox').classList.add('hidden'); voxSay('À toi de jouer, '+(prenom()||'stagiaire')+' !',null);
   document.querySelectorAll('.ich').forEach(e=>e.classList.remove('dim','talk'));
   $('icards').innerHTML=`<div class="ititle end"><div class="t1">À toi de jouer, ${esc(prenom()||'stagiaire')} !</div>
    <div class="t3"><button class="btn b-g" onclick="introFinish(true)">${tutoRequired()?'🎓 Commencer ma formation avec Marc':'▶ Entrer dans la salle d\'entraînement'}</button><button class="btn b-s" onclick="introFinish(false)">🏠 Aller à l'accueil</button></div></div>`;
@@ -6423,7 +6466,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.8';
+const APP_VER='43.9';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
