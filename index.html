@@ -1312,7 +1312,7 @@ function genOnce(cfg, forcedCid){
   const sender = part ? (web? web.nom.replace(/^(M\.|Mme) /,'') : 'Laurence Petit') : c.ecole ? 'Secrétariat de direction' : 'Service administratif';
   const intro = part ? pick(['Je souhaiterais recevoir une offre de prix pour :','Pourriez-vous me faire un prix pour :']) : c.ecole ? pick(['Pour nos besoins des prochaines semaines, nous souhaitons recevoir une offre de prix pour :','Notre établissement souhaite recevoir une offre de prix pour les fournitures suivantes :']) : pick(['Pourriez-vous nous faire parvenir une offre de prix pour :','Nous souhaitons recevoir votre meilleure offre pour :']);
   return {
-    id:'G'+Date.now()+rnd(0,999), titre:`Dossier ${cid} – ${web?web.nom+' (boutique en ligne)':c.nom}`, niveau:'Palier '+N+' – '+PALIERS[N].t, level:N, cid, part, web,
+    id:'G'+Date.now()+rnd(0,999), titre:`Dossier ${cid} – ${web?web.nom+' (boutique en ligne)':c.nom}`, niveau:'Niveau '+N+' – '+PALIERS[N].t, level:N, cid, part, web,
     from: part ? `${web?web.nom:c.nom} <${web?web.mail:c.mail}>` : `${sender} – ${c.nom} <${c.mail}>`,
     signer: part?(web?web.nom:c.nom):sender, signerF: part?'':(c.ecole?'Pour la direction — ':'Pour ')+c.nom,
     subject: part? pick(['Demande de prix','Question pour une commande']) : pick(['Demande de prix','Demande d\'offre','Fournitures – demande de prix']), intro, dDemande, heure:String(rnd(8,16)).padStart(2,'0')+' h '+String(rnd(0,59)).padStart(2,'0'),
@@ -2244,7 +2244,7 @@ function saveSummary(data){
   const nd = camp&&camp.res ? camp.res.length : 0, pal = camp ? camp.palier : 1, docs = arch&&arch.items ? Object.keys(arch.items).length : 0;
   const nm = comp&&comp.c ? Object.values(comp.c).filter(s=>s.tests&&s.tests.length&&s.tests[s.tests.length-1].lv>=3&&!(s.remed&&s.remed.active)).length : 0;
   let uq=0; try{ const u=JSON.parse(data['papyrus_uq2']||'null'); uq=u&&u.hist?u.hist.length:0; }catch(e){}
-  return `${nm} compétence(s) maîtrisée(s) – mode défi : palier ${pal}, ${nd} dossier(s) – ${docs} document(s) dans l'armoire – ${uq} épreuve(s) blanche(s) UQ2`;
+  return `${nm} compétence(s) maîtrisée(s) – dossiers complets : niveau ${pal}, ${nd} dossier(s) – ${docs} document(s) dans l'armoire – ${uq} épreuve(s) blanche(s) UQ2`;
 }
 function openSave(){
   const prenom=savePrenom();
@@ -2587,7 +2587,7 @@ function markScroll(){
 window.addEventListener('resize',()=>{ clearTimeout(window._msT); window._msT=setTimeout(markScroll,150); });
 function renderDossier(){
   const s=DOS.s, i=DOS.cur, st=DOS.steps[i];
-  crumb(DOS.focus&&DOS.focus.free?[['Entraînement ciblé','cibleScreen()'],['Étape '+(DOS.focus.step+1)+' – '+STEPS[DOS.focus.step].t]] : DOS.camp?[['Mode défi','defiScreen()'],['Dossier n° '+DOS.camp.num]] : s.tuto?[['Ma carte de compétences','goCarte()'],['Formation avec Marc']] : DOS.focus?[['Ma carte de compétences','goCarte()'],['Mise en situation']] : [['Dossier']]);
+  crumb(DOS.focus&&DOS.focus.free?[['Entraînement ciblé','cibleScreen()'],['Étape '+(DOS.focus.step+1)+' – '+STEPS[DOS.focus.step].t]] : DOS.camp?[['Dossiers complets','defiScreen()'],['Dossier n° '+DOS.camp.num]] : s.tuto?[['Mon parcours d\'apprentissage','goCarte()'],['Formation avec Marc']] : DOS.focus?[['Mon parcours d\'apprentissage','goCarte()'],['Mise en pratique']] : [['Dossier']]);
   calcClose(); const def=STEPFN[i](); CHECKS=def.C;
   const stepsHtml = STEPS.map((S,j)=>{ const sj=DOS.steps[j]; const cls=[j===i?'cur':'', (sj.ok||sj.revealed)?'done':'', unlocked(j)?'':'lock'].join(' ');
     const n = sj.first!=null?`<span class="note n${sj.first}" style="margin-left:auto">${NOTE_LAB[sj.first]}</span>`:'';
@@ -2600,7 +2600,7 @@ function renderDossier(){
     <div class="sbox"><b>${esc(s.titre)}</b><br><span style="color:var(--mut)">${esc(s.niveau)}</span><br><button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="showBilan()">📊 Bilan du dossier</button> <button class="btn b-s" style="margin-top:6px;padding:5px 9px;font-size:12px" onclick="openArmoire()">🗄️ Armoire</button></div>
    </div>
    <div>
-    ${DOS.camp&&i===0&&DOS.camp.isNew?`<div class="newp">🆕 <b>Nouveau palier ${DOS.camp.palier} – ${PALIERS[DOS.camp.palier].t}</b><br>${PALIERS[DOS.camp.palier].nouv}</div>`:''}
+    ${DOS.camp&&i===0&&DOS.camp.isNew?`<div class="newp">🆕 <b>Nouveau niveau ${DOS.camp.palier} – ${PALIERS[DOS.camp.palier].t}</b><br>${PALIERS[DOS.camp.palier].nouv}</div>`:''}
     <div class="mission">🎯 <b>Étape ${i+1} – ${STEPS[i].t}.</b> ${def.mission}</div>
     <div class="cols${def.wide?' wide':''}">
      <div><div class="panelT">📄 Document(s) reçu(s)</div><div id="docs">${def.docs}</div></div>
@@ -2751,12 +2751,12 @@ function endDossier(){
   store.set(CAMP);
   const mr = Math.round(moy);
   let msg, cls;
-if(moy>=SEUIL && old<10){ msg=`🎉 <b>Bravo, palier ${old} réussi !</b> Tu passes au <b>palier ${CAMP.palier} – ${PALIERS[CAMP.palier].t}</b>.<br><span style="font-size:13px">${PALIERS[CAMP.palier].nouv}</span>`; cls='good'; }
+if(moy>=SEUIL && old<10){ msg=`🎉 <b>Bravo, niveau ${old} réussi !</b> Tu passes au <b>niveau ${CAMP.palier} – ${PALIERS[CAMP.palier].t}</b>.<br><span style="font-size:13px">${PALIERS[CAMP.palier].nouv}</span>`; cls='good'; }
   else if(moy>=SEUIL){ msg=`🏆 <b>Niveau expert maintenu !</b> Les dossiers suivants combinent tous les imprévus.`; cls='good'; }
-  else { msg=`💪 <b>Moyenne inférieure à S (3/5) : on consolide.</b> Le prochain dossier reste au palier ${old} – ${PALIERS[old].t}, avec un nouveau client.`; cls='bad'; }
+  else { msg=`💪 <b>Moyenne inférieure à S (3/5) : on consolide.</b> Le prochain dossier reste au niveau ${old} – ${PALIERS[old].t}, avec un nouveau client.`; cls='bad'; }
   $('app').innerHTML = `<div class="card trans">
    <h2>📊 Dossier n° ${DOS.camp.num} terminé</h2>
-   <p class="lead">${esc(DOS.s.titre)} • Palier ${old} – ${PALIERS[old].t}</p>
+   <p class="lead">${esc(DOS.s.titre)} • Niveau ${old} – ${PALIERS[old].t}</p>
    <div class="g2" style="margin-top:10px"><div>
     <table class="t"><tr><th>Étape</th><th>Note au 1er essai</th><th>Correction vue</th></tr>
     ${STEPS.map((S,j)=>{const t=DOS.steps[j]; const v=t.first??0; return `<tr><td>${S.ic} ${S.t}</td><td><span class="note n${v}">${NOTE_LAB[v]} (${v}/5)</span></td><td>${t.revealed?'oui':'non'}</td></tr>`;}).join('')}
@@ -2765,27 +2765,27 @@ if(moy>=SEUIL && old<10){ msg=`🎉 <b>Bravo, palier ${old} réussi !</b> Tu pas
     <div>${progressBar()}<div class="fb ${cls}" style="margin-top:10px">${msg}</div>${progCodeBox()}
      <div class="mailnew">📬 <b>Nouveau message dans la boîte de réception…</b><br>Un client vient d'envoyer une demande de prix. Ouverture dans <b id="cd">8</b> s.</div>
      <div class="savehint">💾 <b>Pense à sauvegarder ta progression sur ta clé USB</b> avant de fermer l'application. <button class="btn b-y" onclick="clearInterval(TIMER); openSave(); saveProgress()">💾 Sauvegarder maintenant</button></div>
-     <div class="actions" style="margin-top:10px"><button class="btn b-g" onclick="nextCampDossier()">Ouvrir la demande maintenant →</button><button class="btn b-s" onclick="pauseCamp()">⏸ Faire une pause</button><button class="btn b-s" onclick="campReport()">📋 Mon parcours</button></div></div></div></div>`;
+     <div class="actions" style="margin-top:10px"><button class="btn b-g" onclick="nextCampDossier()">Ouvrir la demande maintenant →</button><button class="btn b-s" onclick="pauseCamp()">⏸ Faire une pause</button><button class="btn b-s" onclick="campReport()">📋 Mon bilan</button></div></div></div></div>`;
   let n=8; TIMER=setInterval(()=>{ n--; const e=$('cd'); if(e) e.textContent=n; if(n<=0){ clearInterval(TIMER); nextCampDossier(); } },1000);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function pauseCamp(){ clearInterval(TIMER); const e=document.querySelector('.mailnew'); if(e) e.innerHTML='⏸ <b>Pause.</b> Le prochain dossier t\'attend : clique sur « Ouvrir la demande » quand tu es prêt(e).'; }
 function progressBar(){
   const p=CAMP?CAMP.palier:1;
-  return `<div class="pbar">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="pstep ${i<p?'pdone':i===p?'pcur':''}" title="Palier ${i} – ${PALIERS[i].t}"><span>${i}</span></div>`).join('')}</div>
-   <div style="font-size:12px;color:var(--mut);margin-top:4px">Palier actuel : <b>${p} – ${PALIERS[p].t}</b> • Dossiers traités : ${CAMP?CAMP.res.length:0}</div>`;
+  return `<div class="pbar">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="pstep ${i<p?'pdone':i===p?'pcur':''}" title="Niveau ${i} – ${PALIERS[i].t}"><span>${i}</span></div>`).join('')}</div>
+   <div style="font-size:12px;color:var(--mut);margin-top:4px">Niveau actuel : <b>${p} – ${PALIERS[p].t}</b> • Dossiers traités : ${CAMP?CAMP.res.length:0}</div>`;
 }
 function campBox(){
-  return `<div class="sbox" style="border-color:var(--gbd);background:var(--gbg)"><b>🚀 Mon parcours</b><br>Dossier n° ${DOS.camp.num} • Palier ${DOS.camp.palier}/10<br><span style="font-size:11.5px;color:var(--mut)">${PALIERS[DOS.camp.palier].t}</span>${progressBar().replace(/<div style="font-size:12px[^]*$/,'')}</div>`;
+  return `<div class="sbox" style="border-color:var(--gbd);background:var(--gbg)"><b>🏆 Dossiers complets</b><br>Dossier n° ${DOS.camp.num} • Niveau ${DOS.camp.palier}/10<br><span style="font-size:11.5px;color:var(--mut)">${PALIERS[DOS.camp.palier].t}</span>${progressBar().replace(/<div style="font-size:12px[^]*$/,'')}</div>`;
 }
-function campReport(){ crumb([['Mode défi','defiScreen()'],['Mon parcours']]);
+function campReport(){ crumb([['Dossiers complets','defiScreen()'],['Mon bilan']]);
   clearInterval(TIMER);
   const r=CAMP.res; const m=r.length?r.reduce((a,b)=>a+b.moy,0)/r.length:0;
-  $('app').innerHTML=`<div class="card"><h2>📋 Mon parcours de stagiaire chez Papyrus</h2>${progressBar()}${progCodeBox()}
-   <table class="t" style="margin-top:12px"><tr><th>N°</th><th>Palier</th><th>Dossier</th><th>Situations rencontrées</th><th>Moyenne</th></tr>
+  $('app').innerHTML=`<div class="card"><h2>📋 Mon bilan de stagiaire chez Papyrus</h2>${progressBar()}${progCodeBox()}
+   <table class="t" style="margin-top:12px"><tr><th>N°</th><th>Niveau</th><th>Dossier</th><th>Situations rencontrées</th><th>Moyenne</th></tr>
    ${r.map(x=>`<tr><td>${x.num}</td><td>${x.palier} – ${PALIERS[x.palier].t}</td><td>${esc(x.titre.replace(/^Dossier n° \d+ – /,''))}</td><td style="font-size:12px">${(x.ev||[]).join(', ')||'—'}</td><td><span class="note n${Math.round(x.moy)}">${x.moy.toFixed(1).replace('.',',')}/5</span></td></tr>`).join('')||'<tr><td colspan="5">Aucun dossier terminé pour l\'instant.</td></tr>'}
-   </table><p style="margin-top:10px">Moyenne générale : <b>${m.toFixed(1).replace('.',',')} / 5</b> • Meilleur palier atteint : <b>${CAMP.best||CAMP.palier}</b></p>
-   <div class="actions noprint" style="margin-top:12px"><button class="btn b-g" onclick="roomParcours(false)">Continuer mon parcours →</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+   </table><p style="margin-top:10px">Moyenne générale : <b>${m.toFixed(1).replace('.',',')} / 5</b> • Meilleur niveau atteint : <b>${CAMP.best||CAMP.palier}</b></p>
+   <div class="actions noprint" style="margin-top:12px"><button class="btn b-g" onclick="roomParcours(false)">Continuer mes dossiers →</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
 }
 
 /* =====================================================================
@@ -2873,9 +2873,9 @@ function goHome(){
   $('app').innerHTML=`<div class="mhead"><h2>Bonjour ${esc(g.prenom)} !</h2><span class="hint2">Que veux-tu faire aujourd'hui ? <a href="#" onclick="notMe();return false">Ce n'est pas toi ?</a></span></div>
    ${lock?tutoLockCard():''}
    <div class="mgrid" style="margin-top:12px">
-    ${tile({ic:'🗺️',step:'1. Apprendre',t:'Ma carte de compétences',d:'Une compétence à la fois avec Marc : leçon, exercices, test.',st:`<i class="mbar"><i style="width:${Math.round(100*m/tot)}%"></i></i>${m} / ${tot} compétences maîtrisées`,go:'goCarte()'})}
+    ${tile({ic:'🧭',step:'1. Apprendre',t:'Mon parcours d\'apprentissage',d:'17 savoir-faire, un à la fois : leçon, exercices, mise en pratique, test.',st:`<i class="mbar"><i style="width:${Math.round(100*m/tot)}%"></i></i>${m} / ${tot} compétences maîtrisées`,go:'goCarte()'})}
     ${tile({ic:'🎯',step:'2. S\'exercer',t:'Entraînement ciblé : une étape au choix',d:'Tu choisis l\'étape du dossier que tu veux travailler.',st:lock?'🔒 Après la formation avec Marc':cn?STEPS.map((S,j)=>cl[j]!=null?`<span class="note n${cl[j]}" title="${esc(S.t)}">${j+1} ${NOTE_LAB[cl[j]]}</span>`:'').join(' '):'Aucune étape travaillée pour l\'instant',lock,go:'cibleScreen()'})}
-    ${tile({ic:'🏆',step:'3. S\'entraîner',t:'Mode défi : les 10 paliers',d:'Des dossiers complets, de la demande de prix à la facture.',st:!defiOpen?(lock?'🔒 Après la formation avec Marc':'🔒 S\'ouvre quand tu maîtrises une unité de ta carte'):(saved&&saved.num>0?`Palier ${saved.palier} – ${PALIERS[saved.palier].t}`:'Prêt à commencer'),lock:!defiOpen,go:'defiScreen()'})}
+    ${tile({ic:'🏆',step:'3. S\'entraîner',t:'Dossiers complets : 10 niveaux',d:'Tu traites des dossiers entiers, de la demande de prix à la facture, de plus en plus difficiles.',st:!defiOpen?(lock?'🔒 Après la formation avec Marc':'🔒 S\'ouvre quand tu maîtrises une unité de ton parcours d\'apprentissage'):(saved&&saved.num>0?`Niveau ${saved.palier}/10 – ${PALIERS[saved.palier].t}`:'Prêt à commencer'),lock:!defiOpen,go:'defiScreen()'})}
     ${tile({ic:'📝',step:'4. Se tester',t:'Épreuve blanche UQ2',d:'Comme le jour J : 3 enveloppes, 150 minutes, sans aide.',st:ucur?`▶ Épreuve en cours (${esc(u.cur.code)})`:`${n>0?'<b>J – '+n+'</b> · ':''}${l?'dernière : '+UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(' · '):'aucune épreuve passée'}`,go:'uq2Home()'})}
    </div>
    <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
@@ -2885,9 +2885,9 @@ function cibleScreen(){
   $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🎯 Entraînement ciblé</h2></div>${cibleCard()}</div>`;
 }
 function defiScreen(){
-  leaveScreens(); crumb([['Mode défi : les 10 paliers']]);
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🏆 Mode défi : les 10 paliers</h2></div>
-   <p class="lead" style="margin-top:6px">Les demandes de clients arrivent l'une après l'autre. Dès que tu termines un dossier, le suivant s'ouvre. Tu montes d'un palier si ta moyenne atteint au moins <b>S</b>.</p>
+  leaveScreens(); crumb([['Dossiers complets']]);
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🏆 Dossiers complets : 10 niveaux</h2></div>
+   <p class="lead" style="margin-top:6px">Les demandes de clients arrivent l'une après l'autre. Dès que tu termines un dossier, le suivant s'ouvre. Tu passes au niveau suivant si ta moyenne atteint au moins <b>S</b>.</p>
    ${defiCard()}
    <div style="font-size:12px;color:var(--mut);margin-top:8px">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<b>${i}</b> ${PALIERS[i].t}`).join(' • ')}</div>
    <div class="actions" style="margin-top:10px"><button class="btn b-s" onclick="openArmoire()">🗄️ Armoire de classement</button></div></div>`;
@@ -2928,20 +2928,20 @@ function startGen(){ const lv=+(document.querySelector('input[name=lvl]:checked'
 function carteCard(){
   const tot=COMPS.length, m=COMPS.filter(c=>mastered(cst(c.id))).length;
   const nx=COMPS.find(c=>!mastered(cst(c.id)));
-  return `<div class="dcard camp" style="margin-top:14px"><h3>🗺️ Ma carte de compétences <span style="font-weight:600;font-size:12.5px;color:var(--mut)">— ton parcours principal</span></h3>
+  return `<div class="dcard camp" style="margin-top:14px"><h3>🧭 Mon parcours d'apprentissage</h3>
    <p style="font-size:13.5px">Une compétence à la fois : <b>apprendre</b> avec Marc, <b>s'exercer</b>, <b>appliquer</b> dans un dossier Papyrus, <b>se tester</b>. Pas encore ? On <b>remédie</b>, puis nouveau test.</p>
    <div class="cprog"><div class="cbar"><i style="width:${Math.round(100*m/tot)}%"></i></div><span><b>${m}</b> / ${tot} compétences maîtrisées</span></div>
-   <div class="actions" style="margin-top:8px">${tutoRequired()?'':(nx?`<button class="btn b-g" onclick="openComp('${nx.id}')">▶ Continuer : ${nx.n} ${esc(nx.t)}</button>`:'')}<button class="btn ${tutoRequired()||!nx?'b-g':'b-s'}" onclick="goCarte()">🗺️ Ouvrir ma carte</button><button class="btn b-s" onclick="goTableur()">📊 Mon tableur</button></div></div>`;
+   <div class="actions" style="margin-top:8px">${tutoRequired()?'':(nx?`<button class="btn b-g" onclick="openComp('${nx.id}')">▶ Continuer : ${nx.n} ${esc(nx.t)}</button>`:'')}<button class="btn ${tutoRequired()||!nx?'b-g':'b-s'}" onclick="goCarte()">🧭 Ouvrir mon parcours</button><button class="btn b-s" onclick="goTableur()">📊 Mon tableur</button></div></div>`;
 }
 function defiCard(){
   clearInterval(TIMER);
   const saved = CAMP || store.get(), open = anyUnitMastered() || (saved && saved.num>0);
-  if(!open) return `<div class="dcard"><h3>🏆 Mode défi : les 10 paliers</h3><p style="font-size:13px">Des dossiers complets enchaînés, de plus en plus difficiles. <b>🔒 Il s'ouvre quand tu maîtrises une unité de ta carte.</b></p>
+  if(!open) return `<div class="dcard"><h3>🏆 Dossiers complets : 10 niveaux</h3><p style="font-size:13px">Des dossiers complets enchaînés, de plus en plus difficiles. <b>🔒 Ils s'ouvrent quand tu maîtrises une unité de ton parcours d'apprentissage.</b></p>
    <div class="pbar">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="pstep"><span>${i}</span></div>`).join('')}</div></div>`;
-  return `<div class="dcard"><h3>🏆 Mode défi : les 10 paliers</h3>
-   <p style="font-size:13px">Les dossiers arrivent l'un après l'autre, de la demande de prix à la facture. Tu montes d'un palier avec une moyenne d'au moins <b>S</b>.</p>
+  return `<div class="dcard"><h3>🏆 Dossiers complets : 10 niveaux</h3>
+   <p style="font-size:13px">Les dossiers arrivent l'un après l'autre, de la demande de prix à la facture. Tu passes au niveau suivant avec une moyenne d'au moins <b>S</b>.</p>
    <div class="pbar" style="margin:4px 0 2px">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="pstep ${saved&&i<saved.palier?'pdone':saved&&i===saved.palier?'pcur':''}" title="${PALIERS[i].t}"><span>${i}</span></div>`).join('')}</div>
-   <div class="actions" style="margin-top:8px">${saved&&saved.num>0?`<button class="btn b-g" onclick="roomParcours(false)">▶ Reprendre (palier ${saved.palier})</button><button class="btn b-s" onclick="CAMP=CAMP||store.get();campReport()">📋 Mon parcours</button><button class="btn b-w" onclick="if(confirmReset()){roomParcours(true);}">↺ Recommencer</button>`:`<button class="btn b-g" onclick="roomParcours(true)">▶ Relever le défi</button>`}</div></div>`;
+   <div class="actions" style="margin-top:8px">${saved&&saved.num>0?`<button class="btn b-g" onclick="roomParcours(false)">▶ Reprendre (niveau ${saved.palier})</button><button class="btn b-s" onclick="CAMP=CAMP||store.get();campReport()">📋 Mon bilan</button><button class="btn b-w" onclick="if(confirmReset()){roomParcours(true);}">↺ Recommencer</button>`:`<button class="btn b-g" onclick="roomParcours(true)">▶ Relever le défi</button>`}</div></div>`;
 }
 function tutoLockCard(){
   return `<div class="dcard camp tutolock" style="margin-top:14px"><h3>🎓 Ta première mission : la formation avec Marc</h3>
@@ -2951,11 +2951,11 @@ function tutoLockCard(){
 function campCard(){
   clearInterval(TIMER);
   const saved = CAMP || store.get();
-  return `<div class="dcard camp" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>🚀 Mon parcours de stagiaire <span style="font-weight:600;font-size:12.5px;color:var(--mut)">— recommandé</span></h3></div>
-   <p style="font-size:13px">Les demandes de clients arrivent <b>l'une après l'autre</b>. Dès que tu termines un dossier (de la demande de prix à la facture), le suivant s'ouvre automatiquement. La difficulté augmente de palier en palier : tu montes d'un palier si ta moyenne atteint au moins <b>S (3/5)</b> ; sinon, tu consolides avec un nouveau client du même palier.</p>
+  return `<div class="dcard camp" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>🚀 Mes dossiers complets <span style="font-weight:600;font-size:12.5px;color:var(--mut)">— recommandé</span></h3></div>
+   <p style="font-size:13px">Les demandes de clients arrivent <b>l'une après l'autre</b>. Dès que tu termines un dossier (de la demande de prix à la facture), le suivant s'ouvre automatiquement. La difficulté augmente de niveau en niveau : tu passes au niveau suivant si ta moyenne atteint au moins <b>S (3/5)</b> ; sinon, tu consolides avec un nouveau client du même palier.</p>
    <div class="pbar" style="margin:8px 0 2px">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div class="pstep ${saved&&i<saved.palier?'pdone':saved&&i===saved.palier?'pcur':''}" title="${PALIERS[i].t}"><span>${i}</span></div>`).join('')}</div>
    <div style="font-size:12px;color:var(--mut)">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<b>${i}</b> ${PALIERS[i].t}`).join(' • ')}</div>
-   <div class="actions" style="margin-top:10px">${saved&&saved.num>0?`<button class="btn b-g" onclick="roomParcours(false)">▶ Reprendre mon parcours (palier ${saved.palier}, ${saved.res.length} dossier${saved.res.length>1?'s':''} terminé${saved.res.length>1?'s':''})</button><button class="btn b-s" onclick="CAMP=CAMP||store.get();campReport()">📋 Mon parcours</button><button class="btn b-w" onclick="if(confirmReset()){roomParcours(true);}">↺ Recommencer au palier 1</button>`:`<button class="btn b-g" onclick="roomParcours(true)">▶ Commencer mon parcours</button>`}</div></div>`;
+   <div class="actions" style="margin-top:10px">${saved&&saved.num>0?`<button class="btn b-g" onclick="roomParcours(false)">▶ Reprendre mes dossiers (niveau ${saved.palier}, ${saved.res.length} dossier${saved.res.length>1?'s':''} terminé${saved.res.length>1?'s':''})</button><button class="btn b-s" onclick="CAMP=CAMP||store.get();campReport()">📋 Mon bilan</button><button class="btn b-w" onclick="if(confirmReset()){roomParcours(true);}">↺ Recommencer au niveau 1</button>`:`<button class="btn b-g" onclick="roomParcours(true)">▶ Commencer les dossiers</button>`}</div></div>`;
 }
 let resetArmed=false;
 function confirmReset(){ if(resetArmed){ resetArmed=false; return true; } resetArmed=true; const b=[...document.querySelectorAll('.dcard .b-w')][0]; if(b) b.textContent='⚠ Cliquer encore pour confirmer'; setTimeout(()=>{resetArmed=false;},4000); return false; }
@@ -4293,8 +4293,8 @@ function tutoFinish(){
     ${(()=>{ const g=tutoGet(), h=g.hints||{}, tot=Object.values(h).reduce((a,b)=>a+b,0), top=Object.entries(g.hb||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
       return `<p style="font-size:13.5px">💡 Indices demandés : <b>${tot}</b> (${[0,1,2,3,4,5].map(i=>'étape '+(i+1)+' : '+(h[i]||0)).join(' · ')}).${top.length?'<br>🔎 À retravailler en priorité : '+top.map(t=>'<b>'+esc(t[0])+'</b>').join(', ')+'.':' Sans aucun indice : impressionnant !'}</p>`; })()}
     <div class="flow"><span>📧 Demande de prix</span><i>→</i><span>🧾 Devis</span><i>→</i><span>📨 Commande</span><i>→</i><span>✉️ Accusé de réception</span><i>→</i><span>🚚 Bon de livraison</span><i>→</i><span>💶 Facture</span></div>
-    <p style="margin-top:10px">Maintenant, ta carte de compétences s'ouvre : on avance une compétence à la fois. Je reste à côté : chaque fois que tu rencontres quelque chose de <b>nouveau</b> (une remise, deux taux de TVA, un escompte…), je viens te l'expliquer.</p>
-    <div class="actions" style="margin-top:12px;justify-content:center"><button class="btn b-g" onclick="goCarte()">🗺️ Ouvrir ma carte de compétences</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+    <p style="margin-top:10px">Maintenant, ton parcours d'apprentissage s'ouvre : on avance une compétence à la fois. Je reste à côté : chaque fois que tu rencontres quelque chose de <b>nouveau</b> (une remise, deux taux de TVA, un escompte…), je viens te l'expliquer.</p>
+    <div class="actions" style="margin-top:12px;justify-content:center"><button class="btn b-g" onclick="goCarte()">🧭 Ouvrir mon parcours d'apprentissage</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
   window.scrollTo({top:0});
 }
 
@@ -4329,11 +4329,11 @@ function modalOpen(html){ let m=$('pmodal'); if(!m){ m=document.createElement('d
 function modalClose(){ const m=$('pmodal'); if(m) m.classList.remove('open'); }
 function openCodeEntry(){
   modalOpen(`<h3>🔑 J'ai un code de progression</h3>
-   <p style="font-size:13.5px">Tu as perdu ta progression ? Écris ton prénom (comme d'habitude) et ton code. Tu repars au palier de ton code.</p>
+   <p style="font-size:13.5px">Tu as perdu ta progression ? Écris ton prénom (comme d'habitude) et ton code. Tu repars au niveau de ton code.</p>
    <label class="pml">Ton prénom<input id="pcPre" class="fld" maxlength="20" value="${esc(prenom()||'')}" autocomplete="off"></label>
    <label class="pml">Ton code<input id="pcCode" class="fld mono" maxlength="14" placeholder="PAP-…" autocomplete="off" style="text-transform:uppercase"></label>
    <div id="pcMsg"></div>
-   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Annuler</button><button class="btn b-g" onclick="codeApply()">Reprendre à ce palier</button></div>`);
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Annuler</button><button class="btn b-g" onclick="codeApply()">Reprendre à ce niveau</button></div>`);
   setTimeout(()=>{ const i=$(prenom()?'pcCode':'pcPre'); if(i) i.focus(); },50);
 }
 function codeApply(){
@@ -4345,7 +4345,7 @@ function codeApply(){
   if(progCode(pre,P)!==`PAP-${P}-${m[2]}`) return msg('Ce code ne correspond pas à ce prénom. Vérifie ton prénom (écrit comme d\'habitude) et chaque caractère du code. Sinon, demande à ton professeur.');
   const P0=pre.charAt(0).toUpperCase()+pre.slice(1);
   setPalier(P,{prenom: prenom()?null:P0});
-  $('pcMsg').innerHTML=`<div class="fb good" style="margin:8px 0">✅ Code accepté : tu reprends au <b>palier ${P} – ${PALIERS[P].t}</b>.</div>`;
+  $('pcMsg').innerHTML=`<div class="fb good" style="margin:8px 0">✅ Code accepté : tu reprends au <b>niveau ${P} – ${PALIERS[P].t}</b>.</div>`;
   setTimeout(()=>{ modalClose(); const ia=$('intro'); if(ia && !ia.classList.contains('hidden')) introEnd(); goHome(); }, 1300);
 }
 /* --- Espace professeur --- */
@@ -4365,7 +4365,7 @@ function teacherPanel(msg){
   const c=store.get(), g=tutoGet(), it=introGet(), P=c?c.palier:1;
   modalOpen(`<h3>🔓 Espace professeur</h3>
    <table class="t" style="font-size:13px;margin:6px 0 10px"><tr><td>Élève</td><td><b>${esc(it.prenom||'—')}</b> ${it.debutant===true?'(débutant)':it.debutant===false?'(a déjà suivi des cours)':''}</td></tr>
-    <tr><td>Parcours</td><td>palier <b>${P}</b> – ${PALIERS[P].t} • ${c&&c.res?c.res.length:0} dossier(s) terminé(s)</td></tr>
+    <tr><td>Dossiers complets</td><td>niveau <b>${P}</b> – ${PALIERS[P].t} • ${c&&c.res?c.res.length:0} dossier(s) terminé(s)</td></tr>
     <tr><td>Formation avec Marc</td><td>${g.done?'✅ terminée':g.at?'⏳ en cours (étape '+(g.at+1)+')':'⏳ pas encore faite'}${g.mode?' – mode '+(g.mode==='lance'?'« Je me lance »':'« Accompagne-moi »'):''}</td></tr>
     <tr><td>Indices demandés à Marc</td><td>${(()=>{ const h=g.hints||{}, tot=Object.values(h).reduce((a,b)=>a+b,0); const top=Object.entries(g.hb||{}).sort((a,b)=>b[1]-a[1]).slice(0,3); return tot?`<b>${tot}</b> (${[0,1,2,3,4,5].map(i=>(i+1)+' : '+(h[i]||0)).join(' · ')})${top.length?'<br><small>Le plus d\'aide sur : '+top.map(t=>esc(t[0])+' ('+t[1]+')').join(', ')+'</small>':''}`:'0'; })()}</td></tr>
     <tr><td>Mini-tutoriels vus</td><td>${(g.seen||[]).length}</td></tr>
@@ -4373,9 +4373,9 @@ function teacherPanel(msg){
     <tr><td>Mode UQ2</td><td>${(()=>{ const u=uq2Get(), T=uq2Stars(u), L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1]; return `${L.length} épreuve(s) blanche(s)${l?` • dernière : ${UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(', ')}`:''} • ⭐ ${T.n} étoile(s) bonus / ${T.max}`; })()}</td></tr>
     <tr><td>Carte de compétences</td><td><b>${COMPS.filter(c=>mastered(cst(c.id))).length}</b> / ${COMPS.length} maîtrisée(s)${COMPS.some(c=>cst(c.id).flag)?` • <b style="color:var(--ko)">⚠ ${COMPS.filter(c=>cst(c.id).flag).length} signalement(s)</b>`:''}</td></tr></table>
    <div class="actions" style="margin:0 0 10px"><button class="btn b-g" onclick="modalClose(); teacherCarte()">🗺️ Carte de l'élève</button><button class="btn b-g" onclick="modalClose(); teacherLessons()">📚 Leçons imprimables</button><button class="btn b-g" onclick="uq2TeacherCfg()">🎯 Paramètres UQ2</button></div>
-   <label class="pml">Mode défi : placer l'élève au palier
+   <label class="pml">Dossiers complets : placer l'élève au niveau
     <select id="tcPal" class="fld">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}" ${i===P?'selected':''}>${i} – ${PALIERS[i].t}</option>`).join('')}</select></label>
-   <div class="actions" style="flex-wrap:wrap"><button class="btn b-g" onclick="setPalier(+$('tcPal').value); teacherPanel('Palier appliqué.')">Appliquer le palier</button>
+   <div class="actions" style="flex-wrap:wrap"><button class="btn b-g" onclick="setPalier(+$('tcPal').value); teacherPanel('Niveau appliqué.')">Appliquer le niveau</button>
     <button class="btn b-s" onclick="(()=>{const g=tutoGet(); g.done=!g.done; if(!g.done){ g.at=0; g.hints={}; g.hb={}; } tutoSet(g); teacherPanel(g.done?'Formation validée.':'Formation à refaire.');})()">${g.done?'Faire refaire la formation':'Valider la formation'}</button>
     <button class="btn b-s" onclick="(()=>{const g=tutoGet(); g.seen=[]; tutoSet(g); teacherPanel('Mini-tutoriels remis à zéro.');})()">Remettre les mini-tutoriels à zéro</button></div>
    ${msg?`<div class="fb good" style="margin:8px 0">✅ ${msg}</div>`:''}
@@ -4677,10 +4677,10 @@ function tbTemplate(){
     G5:'Sous-total',H5:'=SOMME(H2:H3)',G6:'Frais de port',H6:'=SI(H5>=150;0;9,5)',G7:'Total HTVA',H7:'=H5+H6',G8:'TVA 21 %',H8:'=ARRONDI(H7*21%;2)',G9:'Total TVAC',H9:'=H7+H8'});
   sh.w={B:190,G:110}; return sh;
 }
-function goTableur(fresh){ crumb([['Ma carte de compétences','goCarte()'],['Mon tableur']]);
+function goTableur(fresh){ crumb([['Mon parcours d\'apprentissage','goCarte()'],['Mon tableur']]);
   if(typeof coachStop==='function') coachStop(); calcClose();
   const sh = (!fresh && tbFreeGet()) || tbTemplate();
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goCarte()">← Ma carte</button><h2 style="margin:0">📊 Mon tableur</h2></div>
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goCarte()">← Mon parcours</button><h2 style="margin:0">📊 Mon tableur</h2></div>
    <p class="lead">Ton tableur personnel, même sans internet. Il est gardé dans ce navigateur. Exporte-le pour l'ouvrir dans Excel ou Google Sheets.</p>
    <div class="tbaide"><b>Les formules à connaître</b> : <code>=C2*D2</code> (multiplier) · <code>=SOMME(E2:E9)</code> (additionner) · <code>=ARRONDI(E10*21%;2)</code> (arrondir à 2 décimales) · <code>=SI(H5>=150;0;9,5)</code> (si… alors… sinon).</div>
    ${tbHtml(sh)}
@@ -5275,15 +5275,15 @@ const ACT_LAB = {lesson:['📖','Apprendre'], ex:['✏️','S\'exercer'], apply:
 
 /* ---------- La carte ---------- */
 function goCarte(){
-  leaveScreens(); crumb([['Ma carte de compétences']]);
+  leaveScreens(); crumb([['Mon parcours d\'apprentissage']]);
   const tot=COMPS.length, m=COMPS.filter(c=>mastered(cst(c.id))).length, lock=tutoRequired();
   $('app').innerHTML=`<div class="card carte">
-   <div class="ch-top"><h2 style="margin:0">🗺️ Ma carte de compétences</h2><span class="cyc">Cycle 1 · Gestion de la clientèle</span></div>
+   <div class="ch-top"><h2 style="margin:0">🧭 Mon parcours d'apprentissage</h2><span class="cyc">Cycle 1 · Gestion de la clientèle</span></div>
    <p class="lead">${prenom()?esc(prenom())+', voici':'Voici'} ton parcours. Une compétence à la fois : <b>apprendre → s'exercer → appliquer → se tester</b>. Une compétence est maîtrisée à partir de <b>S</b>.</p>
    <div class="cprog"><div class="cbar"><i style="width:${Math.round(100*m/tot)}%"></i></div><span><b>${m}</b> / ${tot} compétences maîtrisées</span></div>
    ${lock?`<div class="fb info" style="margin-top:10px">🎓 Commence par l'<b>unité 0</b> : la formation avec Marc. Ensuite, toute la carte s'ouvre.</div>`:''}
    <div class="route">${UNITS.map(u=>unitTile(u, lock && u.n>0)).join('')}</div>
-   <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="goTableur()">📊 Mon tableur</button><button class="btn b-s" onclick="printCarte()">🖨 Imprimer ma carte</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+   <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="goTableur()">📊 Mon tableur</button><button class="btn b-s" onclick="printCarte()">🖨 Imprimer mon parcours</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
 }
 function unitTile(u, locked){
   if(u.n===0){ const d=!!tutoGet().done;
@@ -5293,10 +5293,10 @@ function unitTile(u, locked){
   const fl=compsOf(u.n).some(c=>cst(c.id).flag);
   return `<button class="utile ${p.m===p.t?'udone':''} ${locked?'ulock':''}" ${locked?'disabled':`onclick="openUnit(${u.n})"`}><span class="uic">${u.ic}</span><span class="un">Unité ${u.n} · CM ${u.cm.join(', ')}</span><b>${u.t}</b><small>${esc(u.d)}</small><span class="udots">${dots}</span><span class="ust">${locked?'🔒 Après l\'unité 0':p.m===p.t?'🏅 Unité maîtrisée':`${p.m} / ${p.t} maîtrisée${p.m>1?'s':''}`}${fl?' · ⚠':''}</span></button>`;
 }
-function openUnit(n){ crumb([['Ma carte de compétences','goCarte()'],['Unité '+n]]);
+function openUnit(n){ crumb([['Mon parcours d\'apprentissage','goCarte()'],['Unité '+n]]);
   leaveScreens();
   const u=unitOf(n), L=compsOf(n);
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goCarte()">← Ma carte</button><h2 style="margin:0">${u.ic} Unité ${n} – ${u.t}</h2></div>
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goCarte()">← Mon parcours</button><h2 style="margin:0">${u.ic} Unité ${n} – ${u.t}</h2></div>
    <p class="lead">${esc(u.d)} <span class="tagp">CM ${u.cm.join(', ')}</span></p>
    <div class="clist">${L.map(c=>compRow(c)).join('')}</div>
    ${n===2?`<div class="fb info" style="margin-top:10px">📊 Le <b>tableur</b> est aussi disponible en accès libre : <button class="btn b-s" onclick="goTableur()">Ouvrir mon tableur</button></div>`:''}</div>`;
@@ -5306,7 +5306,7 @@ function compRow(c){
   const ph=[['lesson',st.lesson],['ex',st.exOk>=EX_NEED],['apply',!!st.applied],['test',mastered(st)]].map(([k,ok])=>`<span class="php ${ok?'ok':na===k?'cur':''}">${ACT_LAB[k][0]}</span>`).join('');
   return `<button class="crow" onclick="openComp('${c.id}')"><span class="cn">${c.n}</span><span class="ct"><b>${esc(c.t)}</b> ${pfTag(c)} ${uqTag(c.uq2)}<small>${esc(c.obj)}</small></span><span class="cph">${ph}${st.remed.active?'<span class="php ko">🔁</span>':''}</span><span class="clv">${l!=null?lvBadge(l):'<span class="lvb lvnone">—</span>'}${st.flag?' <span title="Signalé au professeur">⚠</span>':''}</span></button>`;
 }
-function openComp(id){ { const c0=COMP[id]; if(c0) crumb([['Ma carte de compétences','goCarte()'],['Unité '+c0.u,'openUnit('+c0.u+')'],[c0.n+' '+c0.t]]); }
+function openComp(id){ { const c0=COMP[id]; if(c0) crumb([['Mon parcours d\'apprentissage','goCarte()'],['Unité '+c0.u,'openUnit('+c0.u+')'],[c0.n+' '+c0.t]]); }
   leaveScreens(); ACT=null;
   const c=COMP[id], st=cst(id), u=unitOf(c.u), na=nextAction(id), l=lastLv(st);
   const canTest = st.lesson && (st.remed.active ? st.remed.ok>=remedNeed(st) : st.exOk>=EX_NEED);
@@ -5324,7 +5324,7 @@ function openComp(id){ { const c0=COMP[id]; if(c0) crumb([['Ma carte de compéte
    <p class="lead">${esc(c.obj)} <span class="tagp">CM ${c.cm}</span></p>
    <div class="marcsay">${marcAv(52)}<div class="bub">${msg}${st.flag?'<br><b>⚠ Ton professeur est prévenu : il t\'aidera pour cette compétence.</b>':''}</div></div>
    <div class="loop">${steps.join('<i class="larr">→</i>')}</div>
-   <div class="actions noprint" style="margin-top:12px">${na!=='done'?`<button class="btn b-g big" onclick="${{lesson:`lessonStart('${id}')`,ex:`exStart('${id}','ex')`,apply:`applyStart('${id}')`,test:`testStart('${id}')`,remed:`remedStart('${id}')`}[na]}">${ACT_LAB[na][0]} ${ACT_LAB[na][1]} →</button>`:(nx?`<button class="btn b-g big" onclick="openComp('${nx.id}')">Compétence suivante : ${nx.n} →</button>`:`<button class="btn b-g big" onclick="goCarte()">🗺️ Retour à ma carte</button>`)}
+   <div class="actions noprint" style="margin-top:12px">${na!=='done'?`<button class="btn b-g big" onclick="${{lesson:`lessonStart('${id}')`,ex:`exStart('${id}','ex')`,apply:`applyStart('${id}')`,test:`testStart('${id}')`,remed:`remedStart('${id}')`}[na]}">${ACT_LAB[na][0]} ${ACT_LAB[na][1]} →</button>`:(nx?`<button class="btn b-g big" onclick="openComp('${nx.id}')">Compétence suivante : ${nx.n} →</button>`:`<button class="btn b-g big" onclick="goCarte()">🧭 Retour à mon parcours</button>`)}
     <button class="btn b-s" onclick="printLesson('${id}',false)">🖨 Imprimer la leçon</button>${na==='apply'?`<button class="btn b-s" onclick="testStart('${id}')">Passer au test</button>`:''}</div></div>`;
 }
 
@@ -5497,7 +5497,7 @@ function testEnd(){
    <h3 style="margin-top:12px">La correction</h3>
    ${types.length?`<div class="errsum">🔎 <b>Erreurs reconnues :</b> ${types.map(t=>`<span class="errtag">${esc(errName(t))}${cnt[t]>1?' × '+cnt[t]:''}</span>`).join(' ')}</div>`:''}
    ${ACT.res.map((r,j)=>`<div class="tq ${r.good===r.total?'ok':'ko'}"><b>${r.good===r.total?'✅':'❌'} Question ${j+1}</b> <small>(${r.good}/${r.total})</small>${(r.dg||[]).length?` ${[...new Set(r.dg)].map(t=>`<span class="errtag">${esc(errName(t))}</span>`).join(' ')}`:''}<div class="tqc">${r.ex}</div></div>`).join('')}
-   <div class="actions" style="margin-top:12px">${lv>=3?(nx?`<button class="btn b-g big" onclick="openComp('${nx.id}')">Compétence suivante : ${nx.n} →</button>`:`<button class="btn b-g big" onclick="goCarte()">🗺️ Retour à ma carte</button>`):`<button class="btn b-g big" onclick="remedStart('${id}')">🔁 Commencer la remédiation →</button>`}<button class="btn b-s" onclick="openComp('${id}')">Retour à la compétence</button></div></div>`;
+   <div class="actions" style="margin-top:12px">${lv>=3?(nx?`<button class="btn b-g big" onclick="openComp('${nx.id}')">Compétence suivante : ${nx.n} →</button>`:`<button class="btn b-g big" onclick="goCarte()">🧭 Retour à mon parcours</button>`):`<button class="btn b-g big" onclick="remedStart('${id}')">🔁 Commencer la remédiation →</button>`}<button class="btn b-s" onclick="openComp('${id}')">Retour à la compétence</button></div></div>`;
   ACT=null; window.scrollTo({top:0});
 }
 
@@ -5533,7 +5533,7 @@ function applyStart(id){
   for(let j=0;j<c.step;j++) DOS.steps[j].revealed=true;
   if(c.step>2) DOS.stamped=true;
   DOS.cur=c.step; renderDossier();
-  document.querySelector('.mission')?.insertAdjacentHTML('beforebegin',`<div class="newp">🏢 <b>Mise en situation – ${c.n} ${esc(c.t)}</b><br>Les étapes précédentes sont déjà faites. Fais l'étape <b>${c.step+1} – ${STEPS[c.step].t}</b>, puis clique sur <b>Vérifier</b>. Ta note au premier essai sera notée sur ta carte.</div>`);
+  document.querySelector('.mission')?.insertAdjacentHTML('beforebegin',`<div class="newp">🏢 <b>Mise en situation – ${c.n} ${esc(c.t)}</b><br>Les étapes précédentes sont déjà faites. Fais l'étape <b>${c.step+1} – ${STEPS[c.step].t}</b>, puis clique sur <b>Vérifier</b>. Ta note au premier essai sera notée dans ton parcours.</div>`);
 }
 function applySheetEnd(){
   const R=qGrade(ACT.Q,true,false), lv=lvOf(R.total?R.good/R.total:0), st=cst(ACT.id);
@@ -5547,7 +5547,7 @@ function focusDone(){
   const c=COMP[f.id]; DOS.focusDone=true;
   $('app').innerHTML=`<div class="card"><h2>🏢 Mise en situation terminée</h2><p class="lead">${c.n} ${esc(c.t)} — étape « ${STEPS[f.step].t} »</p>
    <div class="tres">${lvBadge(lv)}<div>Note au premier essai : <b>${LV_TXT[lv]}</b>${t.revealed?'<br><small>Tu as consulté la correction.</small>':''}</div></div>
-   <div class="actions" style="margin-top:12px"><button class="btn b-g big" onclick="openComp('${f.id}')">Retour à la compétence →</button><button class="btn b-s" onclick="goCarte()">🗺️ Ma carte</button></div></div>`;
+   <div class="actions" style="margin-top:12px"><button class="btn b-g big" onclick="openComp('${f.id}')">Retour à la compétence →</button><button class="btn b-s" onclick="goCarte()">🧭 Mon parcours</button></div></div>`;
   window.scrollTo({top:0});
 }
 
@@ -6545,7 +6545,7 @@ function uq2Result(i, fresh){
    <p class="hint2">Compétence acquise : au moins 2 indicateurs acquis sur 3. « Après l'oral » : le retour oral avec Marc arrive dans la prochaine version ; la colonne reprend l'écrit.</p>${calcRem}
    ${bonusHtml}
    <h3 style="margin-top:12px">🔎 Le détail, tâche par tâche</h3>${det}
-   ${miss.length?`<h3 style="margin-top:12px">🔁 Remédier (facultatif)</h3><p style="font-size:13px">Ces savoir-faire de ta carte entraînent les indicateurs non acquis :</p><div class="actions">${sfBtns}</div>`:''}
+   ${miss.length?`<h3 style="margin-top:12px">🔁 Remédier (facultatif)</h3><p style="font-size:13px">Ces savoir-faire de ton parcours d'apprentissage entraînent les indicateurs non acquis :</p><div class="actions">${sfBtns}</div>`:''}
    <div class="actions noprint" style="margin-top:14px"><button class="btn b-s" onclick="uq2ShowCopy(${i},false)">🧾 Ma copie</button><button class="btn b-s" onclick="uq2ShowCopy(${i},true)">✅ Le corrigé</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button></div>
    ${fresh?`<div class="mailnew" id="uqnext">📬 <b>Un nouveau client vient d'écrire…</b> Nouvelle épreuve blanche dans <b id="uqcd">30</b> s.<div class="actions" style="margin-top:6px"><button class="btn b-g" onclick="uq2NextNow()">Ouvrir maintenant</button><button class="btn b-s" onclick="uq2Pause()">⏸ Pause</button></div></div>`:`<div class="actions" style="margin-top:10px"><button class="btn b-g" onclick="uq2Start('exam')">▶ Nouvelle épreuve blanche</button></div>`}</div>`;
   if(fresh){ let n=30; UQ.next=setInterval(()=>{ n--; const e=$('uqcd'); if(e) e.textContent=n; if(n<=0){ clearInterval(UQ.next); uq2NextNow(); } },1000); }
@@ -6599,7 +6599,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.13';
+const APP_VER='43.14';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){

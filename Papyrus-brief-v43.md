@@ -242,10 +242,18 @@
   - « Faire refaire la formation » remet les indices à zéro.
 - L'ancien parcours pas à pas reste dans le code (`buildTutoItemsV1`), mais il n'est plus utilisé.
 
+### v43.14 – Nouveaux noms des modules (6 décembre 2026)
+- « Ma carte de compétences » devient **« 🧭 Mon parcours d'apprentissage »** : 17 savoir-faire, un à la fois (leçon, exercices, mise en pratique, test).
+- « Mode défi : les 10 paliers » devient **« 🏆 Dossiers complets : 10 niveaux »** : des dossiers entiers, de la demande de prix à la facture, de plus en plus difficiles.
+  - « palier » devient « niveau » dans tous les textes visibles ; le code garde `palier`, `PALIERS` et `CAMP`.
+  - Le bilan des dossiers (`campReport`) devient « 📋 Mon bilan », pour ne pas le confondre avec « Mon parcours ».
+- Dans un savoir-faire, la phase « Mise en situation » devient **« Mise en pratique »**, pour ne pas la confondre avec les dossiers complets.
+- Menu, dans l'ordre : 1. Apprendre – Mon parcours d'apprentissage · 2. S'exercer – Entraînement ciblé · 3. S'entraîner – Dossiers complets · 4. Se tester – Épreuve blanche UQ2.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.13'` ; `sw.js` : cache `papyrus-v43-13`.
+- `APP_VER = '43.14'` ; `sw.js` : cache `papyrus-v43-14`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
