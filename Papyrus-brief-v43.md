@@ -250,10 +250,22 @@
 - Dans un savoir-faire, la phase « Mise en situation » devient **« Mise en pratique »**, pour ne pas la confondre avec les dossiers complets.
 - Menu, dans l'ordre : 1. Apprendre – Mon parcours d'apprentissage · 2. S'exercer – Entraînement ciblé · 3. S'entraîner – Dossiers complets · 4. Se tester – Épreuve blanche UQ2.
 
+### v43.15 – Épreuve blanche : reprendre, recommencer, abandonner (6 décembre 2026)
+- **Tuile du menu** (`uq2Entry`) :
+  - sans épreuve en cours, elle ouvre directement l'écran de l'épreuve blanche, sans choix ;
+  - avec une épreuve en cours, une fenêtre propose « ▶ Reprendre » ou « 🔄 Recommencer une nouvelle » ; elle rappelle le code, le client, l'enveloppe atteinte et les minutes restantes.
+- **Bouton « 🏳 Abandonner »** dans la barre de l'épreuve, en rouge, à côté de « Remettre l'enveloppe ». L'écran de l'épreuve blanche propose aussi « L'abandonner et en commencer une nouvelle ».
+- **Abandon** (`uq2Abandon`) :
+  - confirmation obligatoire ;
+  - le travail est effacé et n'est pas corrigé ; `cur` est remis à zéro, et le chronomètre est arrêté ;
+  - une trace est gardée dans `papyrus_uq2.ab` (date, code, client, enveloppe atteinte) ;
+  - les abandons apparaissent sous « Mes épreuves blanches » et dans le panneau enseignant (« n abandonnée(s) ») ;
+  - un dossier abandonné compte pour l'anti-répétition (`uq2PickHist`) : la nouvelle épreuve est d'un autre client.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.14'` ; `sw.js` : cache `papyrus-v43-14`.
+- `APP_VER = '43.15'` ; `sw.js` : cache `papyrus-v43-15`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;

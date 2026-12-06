@@ -754,6 +754,9 @@ body.coachside{padding-bottom:170px}
 #coachBox .cbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .tmode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tmode button{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line2);background:#fff;border-radius:14px;padding:14px;cursor:pointer}.tmode button:hover{border-color:var(--g);background:var(--gbg)}.tmode b{font-size:16px}.tmode span{font-size:13px;color:var(--mut)}
 @media(max-width:600px){.tmode{grid-template-columns:1fr}}
+.uqch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.uqch button{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line2);background:#fff;border-radius:14px;padding:14px;cursor:pointer}.uqch button:hover{border-color:var(--g);background:var(--gbg)}.uqch b{font-size:16px}.uqch span{font-size:13px;color:var(--mut)}
+.uqbtns .uqab{color:#b91c1c;border-color:#fecaca}
+@media(max-width:600px){.uqch{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2876,7 +2879,7 @@ function goHome(){
     ${tile({ic:'🧭',step:'1. Apprendre',t:'Mon parcours d\'apprentissage',d:'17 savoir-faire, un à la fois : leçon, exercices, mise en pratique, test.',st:`<i class="mbar"><i style="width:${Math.round(100*m/tot)}%"></i></i>${m} / ${tot} compétences maîtrisées`,go:'goCarte()'})}
     ${tile({ic:'🎯',step:'2. S\'exercer',t:'Entraînement ciblé : une étape au choix',d:'Tu choisis l\'étape du dossier que tu veux travailler.',st:lock?'🔒 Après la formation avec Marc':cn?STEPS.map((S,j)=>cl[j]!=null?`<span class="note n${cl[j]}" title="${esc(S.t)}">${j+1} ${NOTE_LAB[cl[j]]}</span>`:'').join(' '):'Aucune étape travaillée pour l\'instant',lock,go:'cibleScreen()'})}
     ${tile({ic:'🏆',step:'3. S\'entraîner',t:'Dossiers complets : 10 niveaux',d:'Tu traites des dossiers entiers, de la demande de prix à la facture, de plus en plus difficiles.',st:!defiOpen?(lock?'🔒 Après la formation avec Marc':'🔒 S\'ouvre quand tu maîtrises une unité de ton parcours d\'apprentissage'):(saved&&saved.num>0?`Niveau ${saved.palier}/10 – ${PALIERS[saved.palier].t}`:'Prêt à commencer'),lock:!defiOpen,go:'defiScreen()'})}
-    ${tile({ic:'📝',step:'4. Se tester',t:'Épreuve blanche UQ2',d:'Comme le jour J : 3 enveloppes, 150 minutes, sans aide.',st:ucur?`▶ Épreuve en cours (${esc(u.cur.code)})`:`${n>0?'<b>J – '+n+'</b> · ':''}${l?'dernière : '+UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(' · '):'aucune épreuve passée'}`,go:'uq2Home()'})}
+    ${tile({ic:'📝',step:'4. Se tester',t:'Épreuve blanche UQ2',d:'Comme le jour J : 3 enveloppes, 150 minutes, sans aide.',st:ucur?`⏳ Épreuve en cours (${esc(u.cur.code)}) : reprendre ou recommencer`:`${n>0?'<b>J – '+n+'</b> · ':''}${l?'dernière : '+UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(' · '):'aucune épreuve passée'}`,go:'uq2Entry()'})}
    </div>
    <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
 }
@@ -4370,7 +4373,7 @@ function teacherPanel(msg){
     <tr><td>Indices demandés à Marc</td><td>${(()=>{ const h=g.hints||{}, tot=Object.values(h).reduce((a,b)=>a+b,0); const top=Object.entries(g.hb||{}).sort((a,b)=>b[1]-a[1]).slice(0,3); return tot?`<b>${tot}</b> (${[0,1,2,3,4,5].map(i=>(i+1)+' : '+(h[i]||0)).join(' · ')})${top.length?'<br><small>Le plus d\'aide sur : '+top.map(t=>esc(t[0])+' ('+t[1]+')').join(', ')+'</small>':''}`:'0'; })()}</td></tr>
     <tr><td>Mini-tutoriels vus</td><td>${(g.seen||[]).length}</td></tr>
     <tr><td>Code de progression</td><td class="mono">${it.prenom?progCode(it.prenom,P):'— (pas de prénom)'}</td></tr>
-    <tr><td>Mode UQ2</td><td>${(()=>{ const u=uq2Get(), T=uq2Stars(u), L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1]; return `${L.length} épreuve(s) blanche(s)${l?` • dernière : ${UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(', ')}`:''} • ⭐ ${T.n} étoile(s) bonus / ${T.max}`; })()}</td></tr>
+    <tr><td>Mode UQ2</td><td>${(()=>{ const u=uq2Get(), T=uq2Stars(u), L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1]; return `${L.length} épreuve(s) blanche(s)${(u.ab||[]).length?` • <b>${u.ab.length} abandonnée(s)</b>`:''}${l?` • dernière : ${UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(', ')}`:''} • ⭐ ${T.n} étoile(s) bonus / ${T.max}`; })()}</td></tr>
     <tr><td>Carte de compétences</td><td><b>${COMPS.filter(c=>mastered(cst(c.id))).length}</b> / ${COMPS.length} maîtrisée(s)${COMPS.some(c=>cst(c.id).flag)?` • <b style="color:var(--ko)">⚠ ${COMPS.filter(c=>cst(c.id).flag).length} signalement(s)</b>`:''}</td></tr></table>
    <div class="actions" style="margin:0 0 10px"><button class="btn b-g" onclick="modalClose(); teacherCarte()">🗺️ Carte de l'élève</button><button class="btn b-g" onclick="modalClose(); teacherLessons()">📚 Leçons imprimables</button><button class="btn b-g" onclick="uq2TeacherCfg()">🎯 Paramètres UQ2</button></div>
    <label class="pml">Dossiers complets : placer l'élève au niveau
@@ -6154,7 +6157,7 @@ function uq2Home(resume){
     <tr><td><b>2 – La commande</b></td><td>le devis correct + le bon de commande du client</td><td>un tableau de contrôle du bon de commande avec les écarts signalés au responsable, le recalcul de la commande modifiée et la fiche de transmission interne</td><td>110 minutes après le début</td></tr>
     <tr><td><b>3 – La facture</b></td><td>la commande confirmée + le bon de livraison signé</td><td>le tableau des trois documents (commande, livraison, quantités à facturer) et une facture de vente complète</td><td>fin de l'épreuve (150 minutes)</td></tr></table>
    <div class="fb info" style="margin-top:10px">📏 <b>Consignes</b> : tous les calculs sont détaillés ; les montants sont arrondis à 2 décimales (3e chiffre de 0 à 4 : on garde ; de 5 à 9 : on ajoute 1 cent). Seule ta <b>farde Papyrus</b> est autorisée (📁), avec une calculatrice. Une enveloppe remise ne revient plus. Les heures limites ne sont jamais prolongées.</div>
-   ${cur?`<div class="fb bad" style="margin-top:10px">⏳ Une épreuve est en cours : <b>${esc(cur.code)}</b>. <button class="btn b-g" onclick="uq2Open()">▶ La reprendre</button></div>`:''}
+   ${cur?`<div class="fb bad" style="margin-top:10px">⏳ Une épreuve est en cours : <b>${esc(cur.code)}</b>. <button class="btn b-g" onclick="uq2Open()">▶ La reprendre</button> <button class="btn b-s" onclick="uq2AbandonAsk()">🔄 L'abandonner et en commencer une nouvelle</button></div>`:''}
    <div class="g2" style="margin-top:12px">
     <div class="dcard guided"><h3>📝 Épreuve blanche complète</h3><p style="font-size:13px">Un nouveau dossier, 3 enveloppes, chronomètre de 150 minutes. Résultat sur la grille officielle de l'UQ2.</p>
      <div class="actions"><button class="btn b-g big" ${cur?'disabled':''} onclick="uq2Start('exam')">▶ Commencer (150 min)</button></div></div>
@@ -6163,16 +6166,42 @@ function uq2Home(resume){
    </div>
    ${(()=>{ const T=uq2Stars(st); return T.max?`<div class="uqbon" style="margin-top:12px"><b>⭐ Mes étoiles Papyrus : ${T.n}</b> <span class="hint2">(sur ${T.max} bonus proposés)</span> ${uq2Badge(T.n)}<br><span class="hint2">Les étoiles récompensent le travail « à la façon Papyrus » : procédures, e-mails, classement, droit. Elles ne changent pas ta grille UQ2.</span></div>`:''; })()}
    <h3 style="margin-top:16px">📚 Mes épreuves blanches</h3>
+   ${(()=>{ const A=(st.ab||[]).slice().reverse(); return A.length?`<p class="hint2" style="margin:4px 0">🏳 Épreuves abandonnées : <b>${A.length}</b> – ${A.slice(0,5).map(a=>`${fmtD(new Date(a.d))} <span class="mono">${esc(a.code)}</span> (${a.mode==='exam'?'complète, enveloppe '+a.step:'enveloppe '+a.env})`).join(' • ')}${A.length>5?' …':''}</p>`:''; })()}
    ${H.length?`<table class="t"><tr><th>Date</th><th>Code</th><th>Client</th><th>Demande reçue par</th><th>Type</th>${UQ2_COMP.map(c=>`<th>${c[0]}</th>`).join('')}<th>⭐ Bonus</th><th></th></tr>
     ${H.map((h,j)=>`<tr><td>${fmtD(new Date(h.d))}</td><td class="mono">${esc(h.code)}</td><td>${esc(h.f.cid)} – ${esc(CLIENTS[h.f.cid].nom)}</td><td>${esc(UQ2_CANAUX[h.f.canal])}</td><td>${h.mode==='exam'?'complète':'enveloppe '+h.env}</td>${UQ2_COMP.map(c=>`<td>${h.res&&h.res[c[0]]?(h.res[c[0]].ok?'<b style="color:var(--ok)">O</b>':'<b style="color:var(--ko)">N</b>'):'—'}</td>`).join('')}<td>${h.bt?`${h.b} / ${h.bt}`:'—'}</td><td><button class="btn b-s" style="padding:4px 9px" onclick="uq2Review(${st.hist.length-1-j})">Revoir</button></td></tr>`).join('')}</table>`:'<p class="hint2">Aucune épreuve blanche terminée pour l\'instant.</p>'}
    <p class="hint2" style="margin-top:8px">Réglages actuels du professeur : clients ${cfg.clients.join(', ')} • ${cfg.nArt==='4'?'4 articles par dossier':cfg.nArt+' articles'} • articles à 6 % : ${cfg.tva6?'oui':'non'}.</p></div>`;
 }
 
 /* ---------- démarrage ---------- */
+/* v43.15 : reprendre, recommencer, abandonner */
+function uq2Entry(){
+  const st=uq2Get(), cur=st.cur&&!st.cur.done?st.cur:null;
+  if(!cur) return uq2Home();
+  const typ=cur.mode==='exam'?'Épreuve complète':'Entraînement – enveloppe '+cur.env;
+  const left=cur.mode==='exam'?Math.max(0,Math.round((cur.t0+150*60000-uq2Now())/60000)):null;
+  modalOpen(`<h3>📝 Tu as une épreuve blanche en cours</h3>
+   <p style="font-size:13.5px"><b>${typ}</b> – dossier <span class="mono">${esc(cur.code)}</span> (${esc(CLIENTS[cur.f.cid].nom)})<br>Tu en es à l'<b>enveloppe ${cur.step}</b>${left!=null?` • il reste <b>${left} min</b> au chronomètre`:''}.</p>
+   <div class="uqch"><button onclick="modalClose();uq2Open()"><b>▶ Reprendre</b><span>Je continue cette épreuve là où je l'ai laissée.</span></button>
+   <button onclick="uq2AbandonAsk(true)"><b>🔄 Recommencer une nouvelle</b><span>J'abandonne celle-ci (elle ne sera pas corrigée) et je choisis une nouvelle épreuve.</span></button></div>
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Annuler</button></div>`);
+}
+function uq2AbandonAsk(fromEntry){
+  const cur=uq2Get().cur; if(!cur) return;
+  modalOpen(`<h3>🏳 Abandonner l'épreuve <span class="mono">${esc(cur.code)}</span> ?</h3>
+   <p style="font-size:13.5px">Ton travail sur cette épreuve sera <b>effacé</b> et <b>ne sera pas corrigé</b>. L'abandon reste noté dans « Mes épreuves blanches » (ton professeur le voit).</p>
+   <p style="font-size:13.5px">Ensuite, tu reviens à l'écran de l'épreuve blanche pour en commencer une nouvelle : ce sera un autre client.</p>
+   <div class="actions" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn b-s" onclick="${fromEntry?'uq2Entry()':'modalClose()'}">Non, je continue</button><button class="btn b-w" onclick="uq2Abandon()">🏳 Oui, j'abandonne cette épreuve</button></div>`);
+}
+function uq2Abandon(){
+  const st=uq2Get(), cur=st.cur; if(!cur) return;
+  st.ab=st.ab||[]; st.ab.push({code:cur.code, d:new Date().toISOString(), mode:cur.mode, env:cur.env, step:cur.step, f:cur.f, done:Object.keys(cur.sub||{}).length});
+  st.cur=null; uq2Set(st); modalClose(); uq2Leave(); uq2Home();
+}
+const uq2PickHist = st => st.hist.concat((st.ab||[]).map(a=>({f:a.f, d:a.d}))).sort((a,b)=>String(a.d).localeCompare(String(b.d)));
 function uq2Start(mode, env, code){
   const st=uq2Get();
   let s, f;
-  if(code){ s=uq2Gen(code); f=uq2Feat(s); } else { const P=uq2Pick(st.hist, uq2Cfg()); code=P.code; s=P.s; f=P.f; }
+  if(code){ s=uq2Gen(code); f=uq2Feat(s); } else { const P=uq2Pick(uq2PickHist(st), uq2Cfg()); code=P.code; s=P.s; f=P.f; }
   st.cur={code, gen:UQ2_GEN, mode, env:env||null, t0:uq2Now(), step:mode==='train'?env:1, vs:UQ2_ENV_STEPS[mode==='train'?env:1][0], sub:{}, auto:{}, ans:{}, done:false, f};
   uq2Set(st); uq2Open();
 }
@@ -6461,7 +6490,7 @@ function uq2Render(msg){
       return `<button class="st ${cls}" ${en===e?`onclick="uq2Go(${j})"`:''}><span class="n">${en<e?'✓':en>e?'🔒':j}</span><span>${S.ic} ${S.t}<small>${S.sub}</small></span></button>`; }).join('')).join('');
   $('app').innerHTML=`<div class="uqbar"><div><b>🎯 ${UQ2_ENV_T[e]}</b> <span class="mono" style="color:var(--mut)">${esc(cur.code)}</span></div>
     <div id="uqclock" class="uqclock"></div>
-    <div class="uqbtns"><button class="btn b-s" onclick="openFarde()">📁 Ma farde</button><button class="btn b-s" onclick="uq2Calc(this)">🧮 Calculatrice</button><button class="btn b-g" onclick="uq2AskSubmit()">📨 Remettre l'enveloppe ${e}</button></div></div>
+    <div class="uqbtns"><button class="btn b-s" onclick="openFarde()">📁 Ma farde</button><button class="btn b-s" onclick="uq2Calc(this)">🧮 Calculatrice</button><button class="btn b-g" onclick="uq2AskSubmit()">📨 Remettre l'enveloppe ${e}</button><button class="btn b-s uqab" onclick="uq2AbandonAsk()" title="Abandonner cette épreuve (elle ne sera pas corrigée)">🏳 Abandonner</button></div></div>
    ${msg?`<div class="fb bad" style="margin:8px 0">${msg}</div>`:''}
    <div class="dossier">
     <div class="stepper">${stepper}<div class="sbox"><b>Épreuve blanche UQ2</b><br><span style="color:var(--mut)">${cur.mode==='exam'?'3 enveloppes – 150 minutes':'Entraînement – enveloppe '+e}</span><br><span class="hint2">Sans aide : seules ta farde et une calculatrice sont autorisées.</span></div></div>
@@ -6599,7 +6628,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.14';
+const APP_VER='43.15';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
