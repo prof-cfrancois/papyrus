@@ -282,10 +282,33 @@
   - « ⛶ » : plein écran, puis retour à la taille précédente.
 - Les boutons A− / A+ et le déplacement par la barre de titre ne changent pas.
 
+### v43.18 – Formation : « Je me débrouille » / « J'ai besoin d'aide » (6 décembre 2026)
+- **Bouton « 🙋 Je me débrouille »** dans la bulle de Marc :
+  - Marc se retire, et le message « Marc te laisse travailler seul(e)… » s'affiche quelques secondes ;
+  - l'élève avance seul avec les boutons habituels (Vérifier, Étape suivante) ;
+  - le choix est mémorisé (`papyrus_tuto.solo`) ; il reste valable aux étapes suivantes et après une reprise ;
+  - la progression par étape est toujours enregistrée (`nextStep` appelle `tutoProg`).
+- **Bouton rond « 🆘 J'ai besoin d'aide »** (avatar de Marc), en bas à droite, tant que l'élève travaille seul :
+  - Marc revient là où en est l'élève : travail en cours, correction des cases rouges ou bilan de l'étape ;
+  - les indices sont tout de suite disponibles ;
+  - Marc reste jusqu'au prochain « Je me débrouille ».
+- **Panneau enseignant**, ligne « Travail en autonomie » : Marc renvoyé ou non, et nombre d'appels à l'aide (`papyrus_tuto.help`).
+
+### v43.19 – En autonomie, l'élève garde la relecture et le bilan (6 décembre 2026)
+- **Choix** : en mode « Je me débrouille », les questions de réflexion sautent (elles guident, et l'élève a choisi de ne plus être guidé). La relecture et le bilan restent.
+- **Relecture** (`tutoSoloGate` et `tutoSoloCheck`) :
+  - au premier clic sur « Vérifier », ou sur « Étape suivante », une fenêtre affiche les 3 points de relecture de l'étape (`TUTO_CHK`) ;
+  - la vérification ne part qu'une fois les 3 points cochés ;
+  - elle est demandée une seule fois par étape.
+- **Bilan** (`tutoSoloBilan`) : quand l'étape est réussie, une fenêtre indique le nombre d'essais, le travail en autonomie et les indices éventuels.
+  - Elle ajoute un conseil : autonomie justifiée, appel à Marc si l'élève doute, ou cases rouges à revoir.
+  - Elle propose ensuite « Étape suivante → ».
+- Avec Marc présent, rien ne change (bulle de relecture et bilan de Marc).
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.17'` ; `sw.js` : cache `papyrus-v43-17`.
+- `APP_VER = '43.19'` ; `sw.js` : cache `papyrus-v43-19`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;

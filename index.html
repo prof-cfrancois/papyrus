@@ -773,6 +773,13 @@ body.coachside{padding-bottom:170px}
 .chap .chgo{grid-area:go;font-weight:800;color:var(--g);white-space:nowrap}
 .chap.chsoon{cursor:default;border-style:dashed;background:transparent;box-shadow:none;grid-template-areas:"ic t";grid-template-columns:auto 1fr;opacity:.75}.chap.chsoon:hover{transform:none;border-color:var(--line)}
 @media(max-width:600px){.chap{grid-template-areas:"n n" "ic t" "st st" "go go";grid-template-columns:auto 1fr}}
+#coachBox .csolo{margin-left:auto;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}#coachBox .csolo+.cquit{margin-left:6px}
+#helpFab{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #dc2626;border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 8px 24px rgba(15,23,42,.25);cursor:pointer;text-align:left;font:inherit;animation:fabIn .4s ease}
+#helpFab:hover{background:#fef2f2}#helpFab .hfav{width:44px;height:44px;border-radius:50%;overflow:hidden;display:block}#helpFab .hfav svg{width:44px;height:44px}#helpFab b{display:block;color:#b91c1c;font-size:14px}#helpFab small{color:#64748b;font-size:12px}
+@keyframes fabIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media print{#helpFab{display:none}}
+.ptoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:90;background:#14532d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;transition:opacity .5s}.ptoast.out{opacity:0}
+.sololist{display:flex;flex-direction:column;gap:8px;margin:10px 0}.sololist label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}.sololist input{margin-top:3px;width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -2671,8 +2678,9 @@ function renderDossier(){
   coachOnRender();
 }
 function goStep(j){ if(!unlocked(j)) return; DOS.cur=j; renderDossier(); }
-function nextStep(){ if(DOS.focus && DOS.cur===DOS.focus.step){ focusDone(); return; } if(DOS.s&&DOS.s.tuto&&DOS.cur===5){ tutoFinish(); return; } if(DOS.cur<5){ DOS.cur++; renderDossier(); } else if(DOS.camp){ DOS.done=true; endDossier(); } else showBilan(); }
+function nextStep(){ if(tutoSoloGate('next')) return; if(DOS && DOS.s && DOS.s.tuto && DOS.steps[DOS.cur].ok) tutoProg(DOS.cur); if(DOS.focus && DOS.cur===DOS.focus.step){ focusDone(); return; } if(DOS.s&&DOS.s.tuto&&DOS.cur===5){ tutoFinish(); return; } if(DOS.cur<5){ DOS.cur++; renderDossier(); } else if(DOS.camp){ DOS.done=true; endDossier(); } else showBilan(); }
 function verify(silent){
+  if(!silent && tutoSoloGate('verify')) return;
   const st=DOS.steps[DOS.cur];
   document.querySelectorAll('#form [data-k]').forEach(el=> st.ans[el.dataset.k]=el.value);
   let good=0; const wrong=[]; const critRes={};
@@ -2685,7 +2693,7 @@ function verify(silent){
   Object.entries(critRes).forEach(([k,list])=>{ const el=document.querySelector(`#form [data-k="${k}"]`); if(!el) return; let ul=el.parentNode.querySelector('.crit'); if(!ul){ ul=document.createElement('ul'); ul.className='crit'; el.parentNode.appendChild(ul);} ul.innerHTML=list.map(o=>`<li class="${o.ok?'ok':'ko'}">${o.ok?'✓':'✗'} ${esc(o.c.label.replace(/^[^:]+: /,''))}</li>`).join(''); });
   const ratio=good/CHECKS.length;
   if(!silent){ st.tries++; if(st.first==null) st.first=noteOf(ratio); }
-  if(wrong.length===0){ st.ok=true; archiveSync(); }
+  if(wrong.length===0){ st.ok=true; archiveSync(); if(!silent && DOS.s && DOS.s.tuto && tutoGet().solo) setTimeout(()=>tutoSoloBilan(),500); }
   if(DOS.camp && DOS.cur===5 && (st.ok||st.revealed) && !silent && !DOS.done){ DOS.done=true; setTimeout(()=>{ if(DOS && DOS.done && !DOS.closed) endDossier(); }, 2500); }
   const fb=$('fb');
   if(wrong.length===0) fb.innerHTML=`<div class="fb good">✅ <b>Parfait : ${good}/${CHECKS.length} !</b> ${DOS.cur<5?'Tu peux passer à l\'étape suivante.':'Le dossier est terminé : bravo !'} ${st.first!=null?`<br>Note au premier essai : <span class="note n${st.first}">${NOTE_LAB[st.first]} (${st.first}/5)</span>`:''}</div>`;
@@ -4113,7 +4121,7 @@ function coachEls(){
   if(!bb){ bb=document.createElement('div'); bb.id='coachBox'; document.body.appendChild(bb); }
   return {hl, bb};
 }
-function coachStop(){ if(CO&&CO.timer) clearInterval(CO.timer); CO=null; document.body.classList.remove('coachside'); const h=$('coachHL'), b=$('coachBox'); if(h) h.remove(); if(b) b.remove(); document.body.classList.remove('coaching'); }
+function coachStop(){ if(CO&&CO.timer) clearInterval(CO.timer); CO=null; document.body.classList.remove('coachside'); helpFab(false); const h=$('coachHL'), b=$('coachBox'); if(h) h.remove(); if(b) b.remove(); document.body.classList.remove('coaching'); }
 function fieldEl(k){ return document.querySelector(`#form [data-k="${k}"]`); }
 function visibleOf(el){
   if(!el) return null;
@@ -4204,7 +4212,7 @@ function coachPaint(scroll){
   const nDo=CO.items.filter(x=>x.type==='do').length, iDo=CO.items.slice(0,CO.i+1).filter(x=>x.type==='do').length;
   const av = `<div class="cav">${avatar3D(Object.assign({id:'coachm', bg:'#dcfce7'}, (ORG.find(m=>m.id==='marc')||{}).p||{}))}</div>`;
   const head = `<div class="chd">${av}<div><b>Marc Dupont</b><small>${CO.mini?'Nouveau pour toi':'Ton tuteur • étape '+(CO.step+1)+'/6'+(tutoGet().mode==='lance'?' • 🚀 Je me lance':' • 🤝 Accompagne-moi')}</small></div>
-    ${DOS&&DOS.s&&DOS.s.tuto?'<button class="cquit" onclick="tutoQuit()" title="Quitter la formation et revenir au menu">✕ Quitter</button>':''}<button class="cmin" onclick="coachMin()" title="Réduire">▁</button></div>`;
+    ${DOS&&DOS.s&&DOS.s.tuto?'<button class="csolo" onclick="tutoSolo()" title="Marc se retire. Il revient quand tu cliques sur « J\'ai besoin d\'aide ».">🙋 Je me débrouille</button><button class="cquit" onclick="tutoQuit()" title="Quitter la formation et revenir au menu">✕ Quitter</button>':''}<button class="cmin" onclick="coachMin()" title="Réduire">▁</button></div>`;
   let body='', btns='';
   const tag = it.mode==='show'?'<span class="ctag show">👀 Je te montre</span>':it.mode==='guided'?'<span class="ctag guided">🤝 On le fait ensemble</span>':it.mode==='solo'?'<span class="ctag solo">💪 À toi</span>':'';
   const sub = DOS&&DOS.s&&DOS.s.tuto;
@@ -4328,6 +4336,7 @@ function coachOnRender(){
   const st=DOS.steps[DOS.cur];
   if(DOS.s.tuto){
     document.body.classList.add('tutomode');
+    if(tutoGet().solo){ coachStop(); helpFab(true); return; }
     if(st.ok || st.revealed){ coachStop(); return; }
     setTimeout(()=>{ if(DOS && DOS.s.tuto) coachStart(DOS.cur, buildTutoItems(DOS.cur)); }, 350);
     return;
@@ -4336,6 +4345,48 @@ function coachOnRender(){
   if(st.ok || st.revealed){ coachStop(); return; }
   const items=miniItems(DOS.cur);
   if(items.length) setTimeout(()=>{ if(DOS) coachStart(DOS.cur, items, true); }, 450); else coachStop();
+}
+/* v43.18 : l'élève peut renvoyer Marc (« Je me débrouille ») et le rappeler (« J'ai besoin d'aide ») */
+function tutoSolo(){
+  const g=tutoGet(); g.solo=true; tutoSet(g); coachStop(); helpFab(true);
+  papToast('🙋 Marc te laisse travailler seul(e). Si tu bloques : bouton « J\'ai besoin d\'aide », en bas à droite.');
+}
+function papToast(t){ const d=document.createElement('div'); d.className='ptoast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),3800); setTimeout(()=>d.remove(),4400); }
+function helpFab(on){
+  let f=$('helpFab'); if(!on){ if(f) f.remove(); return; }
+  if(!f){ f=document.createElement('button'); f.id='helpFab'; f.type='button'; f.onclick=tutoHelp; document.body.appendChild(f); }
+  f.innerHTML=`<span class="hfav">${avatar3D(Object.assign({id:'fabm', bg:'#dcfce7'}, (ORG.find(m=>m.id==='marc')||{}).p||{}))}</span><span><b>🆘 J'ai besoin d'aide</b><small>Marc revient t'aider</small></span>`;
+}
+function tutoHelp(){
+  if(!DOS || !DOS.s || !DOS.s.tuto) return helpFab(false);
+  const g=tutoGet(); g.solo=false; g.help=(g.help||0)+1; tutoSet(g); helpFab(false);
+  const st=DOS.steps[DOS.cur], items=buildTutoItems(DOS.cur);
+  const want = st.ok ? 'next' : st.tries>0 ? 'fix' : 'free';
+  coachStart(DOS.cur, items); const i=items.findIndex(x=>x.type===want);
+  if(i>=0){ CO.i=i-1; coachNext(); }
+}
+/* v43.19 : en autonomie, l'élève garde la relecture (avant de vérifier) et le bilan (avant l'étape suivante) */
+function tutoSoloGate(what){
+  if(!DOS || !DOS.s || !DOS.s.tuto || !tutoGet().solo || CO) return false;
+  const k=DOS.cur, st=DOS.steps[k]; DOS.chk=DOS.chk||{}; DOS.bil=DOS.bil||{};
+  if(!DOS.chk[k]){ tutoSoloCheck(what); return true; }
+  if(what==='next' && st.ok && !DOS.bil[k]){ tutoSoloBilan(); return true; }
+  return false;
+}
+function tutoSoloCheck(then){
+  const L=TUTO_CHK[DOS.cur]||[];
+  modalOpen(`<h3>🔍 Relis-toi avant de ${then==='next'?'passer à la suite':'faire vérifier'}</h3><p style="font-size:13px;color:var(--mut)">Tu travailles seul(e) : la règle des quatre yeux commence par tes propres yeux.</p>
+   <div class="cchk sololist">${L.map(t=>`<label><input type="checkbox" onchange="document.getElementById('sgo').disabled=![...document.querySelectorAll('.sololist input')].every(x=>x.checked)"> ${esc(t)}</label>`).join('')}</div>
+   <div class="actions" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn b-s" onclick="modalClose()">← Je corrige encore</button><button class="btn b-g" id="sgo" disabled onclick="DOS.chk[DOS.cur]=true;modalClose();${then==='next'?'nextStep()':'verify()'}">✔ ${then==='next'?'C\'est relu, je continue':'C\'est relu, je fais vérifier'}</button></div>`);
+}
+function tutoSoloBilan(){
+  if(!DOS || !DOS.s || !DOS.s.tuto) return;
+  const k=DOS.cur, st=DOS.steps[k], h=(tutoGet().hints||{})[k]||0; DOS.bil=DOS.bil||{};
+  modalOpen(`<h3>🎉 Étape ${k+1} réussie – ${STEPS[k].t}</h3>
+   <p style="font-size:14px">${st.tries<=1?'Du <b>premier coup</b>':'Après <b>'+st.tries+' vérifications</b>'}, en travaillant <b>seul(e)</b>${h?` (avec ${h} indice${h>1?'s':''} de Marc)`:''}.</p>
+   <p style="font-size:13.5px">${st.tries<=1&&!h?'💪 Ton autonomie est justifiée : continue comme ça !':st.tries>2?'🔎 Plusieurs vérifications : à l\'étape suivante, n\'hésite pas à appeler Marc (🆘) si tu doutes.':'👍 Bien joué. Relis bien les cases qui étaient en rouge : ce sont tes points à surveiller.'}</p>
+   <p class="hint2">Ta progression est enregistrée.</p>
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-g" onclick="DOS.bil[${k}]=true;modalClose();nextStep()">${k<5?'Étape suivante →':'🎓 Terminer ma formation'}</button></div>`);
 }
 function tutoQuit(){
   modalOpen(`<h3>Quitter la formation avec Marc ?</h3><p style="font-size:13.5px">Tu reviens au menu. Ta progression est enregistrée : tu reprendras à l'étape où tu t'es arrêté(e).</p>
@@ -4425,6 +4476,7 @@ function teacherPanel(msg){
    <table class="t" style="font-size:13px;margin:6px 0 10px"><tr><td>Élève</td><td><b>${esc(it.prenom||'—')}</b> ${it.debutant===true?'(débutant)':it.debutant===false?'(a déjà suivi des cours)':''}</td></tr>
     <tr><td>Dossiers complets</td><td>niveau <b>${P}</b> – ${PALIERS[P].t} • ${c&&c.res?c.res.length:0} dossier(s) terminé(s)</td></tr>
     <tr><td>Formation avec Marc</td><td>${g.done?'✅ terminée':g.at?'⏳ en cours (étape '+(g.at+1)+')':'⏳ pas encore faite'}${g.mode?' – mode '+(g.mode==='lance'?'« Je me lance »':'« Accompagne-moi »'):''}</td></tr>
+    <tr><td>Travail en autonomie</td><td>${g.solo?'🙋 en ce moment, Marc est renvoyé':'avec Marc'}${g.help?` • 🆘 « J'ai besoin d'aide » : <b>${g.help}</b> fois`:''}</td></tr>
     <tr><td>Indices demandés à Marc</td><td>${(()=>{ const h=g.hints||{}, tot=Object.values(h).reduce((a,b)=>a+b,0); const top=Object.entries(g.hb||{}).sort((a,b)=>b[1]-a[1]).slice(0,3); return tot?`<b>${tot}</b> (${[0,1,2,3,4,5].map(i=>(i+1)+' : '+(h[i]||0)).join(' · ')})${top.length?'<br><small>Le plus d\'aide sur : '+top.map(t=>esc(t[0])+' ('+t[1]+')').join(', ')+'</small>':''}`:'0'; })()}</td></tr>
     <tr><td>Mini-tutoriels vus</td><td>${(g.seen||[]).length}</td></tr>
     <tr><td>Code de progression</td><td class="mono">${it.prenom?progCode(it.prenom,P):'— (pas de prénom)'}</td></tr>
@@ -6683,7 +6735,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.17';
+const APP_VER='43.19';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
