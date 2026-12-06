@@ -1,6 +1,6 @@
 /* Papyrus – service worker (fonctionnement hors connexion)
    À CHAQUE LIVRAISON : changer le numéro de version ci-dessous. */
-const VERSION = 'papyrus-v43-9';
+const VERSION = 'papyrus-v43-10';
 const CORE = ['./', 'index.html'];
 const EXTRA = ['manifest.webmanifest', 'apple-touch-icon.png', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 

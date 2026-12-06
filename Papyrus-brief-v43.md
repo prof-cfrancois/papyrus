@@ -170,10 +170,26 @@
 - Bouton « 🔊 Voix off : oui / non » dans la cinématique, mémorisé (`introGet().voice`). Sans voix française sur l'appareil : « 🔇 Voix off indisponible » et l'introduction fonctionne comme avant.
 - Ce que la voix lit est un peu adapté : « 8 h 25 » devient « 8 heures 25 », les émojis et les guillemets sont retirés.
 
+### v43.10 – Voix off enregistrée (6 décembre 2026)
+- **Abandon de la synthèse vocale du navigateur** : elle était jugée trop robotique, et ses changements de hauteur la rendaient artificielle.
+- **Voix neuronale française unique**, féminine et sans accent régional : Kokoro v1.0, voix « ff_siwis », licence Apache 2.0, générée hors ligne. Elle lit toute la cinématique comme une vraie voix off.
+- **Fichiers audio** :
+  - 47 extraits MP3 (40 kbit/s, 3 min 35 au total) intégrés à `index.html` (`<script id="voxdata">`, 1,5 Mo) ;
+  - même rendu sur tous les appareils ;
+  - fonctionne hors connexion, sans rien installer.
+- **Le prénom de l'élève n'est pas prononcé** : il est seulement affiché, parce qu'il ne peut pas être enregistré à l'avance (« Ah, c'est toi ! », « Entre ! »…).
+- **Notifications du poste de travail** : elles sont lues sans les noms variables. Exemples : « Quelqu'un décroche à l'accueil… », « une lettre d'un client ».
+- **Prononciations corrigées** : Mons (« monss »), Enzo (« ènzo »), e-mail, S.R.L., 8 heures 25, papyrus point bé.
+- **Rythme** :
+  - la bande-annonce enchaîne les phrases sans les couper ;
+  - le titre attend la fin de la voix ;
+  - les étapes du poste de travail sont espacées pour laisser finir chaque phrase.
+- **Modifier un texte de la cinématique** : il faut regénérer son extrait (script `gen_vox.py`, Kokoro). Sinon, la réplique s'affiche sans voix.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.9'` ; `sw.js` : cache `papyrus-v43-9`.
+- `APP_VER = '43.10'` ; `sw.js` : cache `papyrus-v43-10`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
