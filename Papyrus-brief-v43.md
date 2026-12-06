@@ -186,10 +186,26 @@
   - les étapes du poste de travail sont espacées pour laisser finir chaque phrase.
 - **Modifier un texte de la cinématique** : il faut regénérer son extrait (script `gen_vox.py`, Kokoro). Sinon, la réplique s'affiche sans voix.
 
+### v43.11 – Introduction sans voix off, contenu précisé (6 décembre 2026)
+- **Voix off supprimée** (jugée trop artificielle) : plus de bouton, plus de son, `index.html` revient à 0,85 Mo. La v43.10 est abandonnée ; l'introduction se lit à l'écran, avec la « Lecture auto ».
+- **Scénario précisé** d'après la présentation de l'entreprise donnée par l'enseignant :
+  - **Nadia** : elle sert les particuliers au comptoir ; horaires du magasin (lu–ve 8 h 30 – 17 h 30, sa 9 h – 13 h).
+  - **Cédric François** :
+    - propriétaire et directeur général (CEO), il assure la gestion quotidienne ;
+    - activité : papeterie, fournitures scolaires, matériel de bureau ; services : photocopies, impressions de livres et de prospectus ;
+    - clients pros (écoles, administrations, entreprises) facturés au prix pro HTVA ; particuliers au comptoir ou sur la boutique en ligne, au prix magasin TTC ;
+    - PME de 9 personnes, « toi compris(e) » accordé selon le personnage : 8 membres du personnel dont un étudiant jobiste, et la ou le stagiaire.
+  - **Karim** : les pros commandent par téléphone, par e-mail, sur la boutique en ligne ou auprès du délégué commercial, ou se servent en libre-service (cash & carry).
+  - **Enzo** : livraison en camionnette dans la région de Mons, sinon par bpost.
+  - **Lucas** : présent le samedi et à la rentrée.
+  - **Julie** : photocopies, impressions de livres et de prospectus.
+- **Bande-annonce** : « Des écoles. Des administrations. Des entreprises. Des particuliers. »
+- **Correction** : les noms de famille composés s'affichent correctement dans les bulles (« Karim El Amrani »).
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.10'` ; `sw.js` : cache `papyrus-v43-10`.
+- `APP_VER = '43.11'` ; `sw.js` : cache `papyrus-v43-11`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
