@@ -757,6 +757,15 @@ body.coachside{padding-bottom:170px}
 .uqch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.uqch button{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line2);background:#fff;border-radius:14px;padding:14px;cursor:pointer}.uqch button:hover{border-color:var(--g);background:var(--gbg)}.uqch b{font-size:16px}.uqch span{font-size:13px;color:var(--mut)}
 .uqbtns .uqab{color:#b91c1c;border-color:#fecaca}
 @media(max-width:600px){.uqch{grid-template-columns:1fr}}
+.chlist{display:flex;flex-direction:column;gap:12px}
+.chap{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n n n" "ic t go" "ic st go";column-gap:14px;row-gap:4px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.05);transition:transform .1s,border-color .15s;font:inherit;color:inherit}
+.chap:hover{border-color:var(--g);transform:translateY(-2px)}
+.chap .chn{grid-area:n;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--g)}
+.chap .chic{grid-area:ic;font-size:38px}.chap .cht{grid-area:t;display:flex;flex-direction:column}.chap .cht b{font-size:19px}.chap .cht small{color:var(--mut);font-size:14px}
+.chap .chst{grid-area:st;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#334155}
+.chap .chgo{grid-area:go;font-weight:800;color:var(--g);white-space:nowrap}
+.chap.chsoon{cursor:default;border-style:dashed;background:transparent;box-shadow:none;grid-template-areas:"ic t";grid-template-columns:auto 1fr;opacity:.75}.chap.chsoon:hover{transform:none;border-color:var(--line)}
+@media(max-width:600px){.chap{grid-template-areas:"n n" "ic t" "st st" "go go";grid-template-columns:auto 1fr}}
 </style>
 </head>
 <body>
@@ -2788,7 +2797,7 @@ function campReport(){ crumb([['Dossiers complets','defiScreen()'],['Mon bilan']
    <table class="t" style="margin-top:12px"><tr><th>N°</th><th>Niveau</th><th>Dossier</th><th>Situations rencontrées</th><th>Moyenne</th></tr>
    ${r.map(x=>`<tr><td>${x.num}</td><td>${x.palier} – ${PALIERS[x.palier].t}</td><td>${esc(x.titre.replace(/^Dossier n° \d+ – /,''))}</td><td style="font-size:12px">${(x.ev||[]).join(', ')||'—'}</td><td><span class="note n${Math.round(x.moy)}">${x.moy.toFixed(1).replace('.',',')}/5</span></td></tr>`).join('')||'<tr><td colspan="5">Aucun dossier terminé pour l\'instant.</td></tr>'}
    </table><p style="margin-top:10px">Moyenne générale : <b>${m.toFixed(1).replace('.',',')} / 5</b> • Meilleur niveau atteint : <b>${CAMP.best||CAMP.palier}</b></p>
-   <div class="actions noprint" style="margin-top:12px"><button class="btn b-g" onclick="roomParcours(false)">Continuer mes dossiers →</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+   <div class="actions noprint" style="margin-top:12px"><button class="btn b-g" onclick="roomParcours(false)">Continuer mes dossiers →</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button><button class="btn b-s" onclick="goChap()">🤝 Gestion des clients</button></div></div>`;
 }
 
 /* =====================================================================
@@ -2802,14 +2811,14 @@ function showBilan(){
    ${STEPS.map((S,j)=>{const t=DOS.steps[j]; return `<tr><td>${S.ic} ${j+1}. ${S.t}</td><td>${t.first!=null?`<span class="note n${t.first}">${NOTE_LAB[t.first]} (${t.first}/5)</span>`:'—'}</td><td>${t.tries}</td><td>${t.revealed?'oui':'non'}</td></tr>`;}).join('')}
    </table>
    <p style="margin-top:12px;font-size:15px">Moyenne : <b>${moy!=null?moy.toFixed(1).replace('.',',')+' / 5':'—'}</b> ${moy!=null?`<span class="note n${Math.round(moy)}">${NOTE_LAB[Math.round(moy)]}</span>`:''}</p>
-   <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="renderDossier()">← Revenir au dossier</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer mon bilan</button><button class="btn b-g" onclick="goHome()">Nouveau dossier</button></div></div>`;
+   <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="renderDossier()">← Revenir au dossier</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer mon bilan</button><button class="btn b-g" onclick="defiScreen()">Nouveau dossier</button></div></div>`;
 }
 /* ---------- v43.6 : fil d'Ariane ---------- */
-function crumb(parts){
+function crumb(parts, raw){
   const el=$('crumb'); if(!el) return;
   if(parts===null){ el.classList.add('hidden'); return; }
   el.classList.remove('hidden');
-  const L=[['🏠 Menu','goHome()']].concat(parts||[]);
+  const L=[['🏠 Menu','goHome()']].concat(!raw && parts && parts.length ? [[CHAPITRES[0].court,'goChap()']] : []).concat(parts||[]);
   el.innerHTML=L.map((p,i)=>i<L.length-1&&p[1]?`<a href="#" onclick="${p[1]};return false">${esc(p[0])}</a>`:`<b>${esc(p[0])}</b>`).join(' <span>›</span> ');
 }
 /* ---------- v43.6 : page d'accueil « Papyrus » (identification de l'élève) ---------- */
@@ -2864,16 +2873,31 @@ function notMeGo(){
   CAMP=null; modalClose(); showWelcome();
 }
 /* ---------- v43.6 : le menu (4 tuiles, dans l'ordre de l'apprentissage) ---------- */
+/* v43.16 : menu principal = liste des chapitres. Pour ajouter un chapitre : une entrée dans CHAPITRES (+ son écran). */
+const CHAPITRES = [
+ {id:'clients', ic:'🤝', t:'Assurer la gestion des clients', st:'depuis la demande d\'offre jusqu\'à la facture de vente', court:'Gestion des clients', go:'goChap()',
+  stat:()=>{ const m=COMPS.filter(c=>mastered(cst(c.id))).length, sv=CAMP||store.get(), u=uq2Get(), n=u.hist.filter(h=>h.mode==='exam').length;
+    return (tutoRequired()?'<span><b>🎓 Commence par ta formation avec Marc</b></span>':'')+`<span>🧭 ${m}/${COMPS.length} savoir-faire</span><span>🏆 ${sv&&sv.num>0?'niveau '+sv.palier+'/10':'dossiers : pas commencé'}</span><span>📝 ${n} épreuve${n>1?'s':''} blanche${n>1?'s':''}</span>`; }}
+];
 function goHome(){
   uq2Leave(); if(typeof coachStop==='function') coachStop(); document.body.classList.remove('tutomode');
   const g=introGet(); if(!g.prenom || !g.g || typeof g.debutant!=='boolean') return showWelcome();
-  crumb([]);
+  crumb([],true);
+  $('app').innerHTML=`<div class="mhead"><h2>Bonjour ${esc(g.prenom)} !</h2><span class="hint2">Choisis un chapitre. <a href="#" onclick="notMe();return false">Ce n'est pas toi ?</a></span></div>
+   <div class="chlist">${CHAPITRES.map((c,i)=>`<button class="chap" onclick="${c.go}"><span class="chn">Chapitre ${i+1}</span><span class="chic">${c.ic}</span><span class="cht"><b>${esc(c.t)}</b><small>${esc(c.st)}</small></span><span class="chst">${c.stat?c.stat():''}</span><span class="chgo">Ouvrir →</span></button>`).join('')}
+    <div class="chap chsoon"><span class="chic">➕</span><span class="cht"><b>D'autres chapitres arriveront ici</b><small>Ton professeur les ajoutera au fil de l'année.</small></span></div></div>
+   <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
+}
+function goChap(){
+  uq2Leave(); if(typeof coachStop==='function') coachStop(); document.body.classList.remove('tutomode');
+  const g=introGet(); if(!g.prenom || !g.g || typeof g.debutant!=='boolean') return showWelcome();
+  crumb([[CHAPITRES[0].court]],true);
   const tot=COMPS.length, m=COMPS.filter(c=>mastered(cst(c.id))).length, lock=tutoRequired();
   const saved=CAMP||store.get(), defiOpen=!lock && (anyUnitMastered() || (saved && saved.num>0));
   const cg=cibleGet(), cl=cg.last||{}, cn=Object.keys(cl).length;
   const u=uq2Get(), ucur=u.cur&&!u.cur.done, L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1], n=uq2DaysLeft();
   const tile=(o)=>`<button class="mtile ${o.lock?'mlock':''}" ${o.lock?'disabled':`onclick="${o.go}"`}><span class="mic">${o.ic}</span><span class="mstep">${o.step}</span><b>${o.t}</b><small>${o.d}</small><span class="mst">${o.st}</span></button>`;
-  $('app').innerHTML=`<div class="mhead"><h2>Bonjour ${esc(g.prenom)} !</h2><span class="hint2">Que veux-tu faire aujourd'hui ? <a href="#" onclick="notMe();return false">Ce n'est pas toi ?</a></span></div>
+  $('app').innerHTML=`<div class="mhead"><h2>🤝 Assurer la gestion des clients</h2><span class="hint2">Depuis la demande d'offre jusqu'à la facture de vente • <a href="#" onclick="goHome();return false">← Tous les chapitres</a></span></div>
    ${lock?tutoLockCard():''}
    <div class="mgrid" style="margin-top:12px">
     ${tile({ic:'🧭',step:'1. Apprendre',t:'Mon parcours d\'apprentissage',d:'17 savoir-faire, un à la fois : leçon, exercices, mise en pratique, test.',st:`<i class="mbar"><i style="width:${Math.round(100*m/tot)}%"></i></i>${m} / ${tot} compétences maîtrisées`,go:'goCarte()'})}
@@ -2881,15 +2905,15 @@ function goHome(){
     ${tile({ic:'🏆',step:'3. S\'entraîner',t:'Dossiers complets : 10 niveaux',d:'Tu traites des dossiers entiers, de la demande de prix à la facture, de plus en plus difficiles.',st:!defiOpen?(lock?'🔒 Après la formation avec Marc':'🔒 S\'ouvre quand tu maîtrises une unité de ton parcours d\'apprentissage'):(saved&&saved.num>0?`Niveau ${saved.palier}/10 – ${PALIERS[saved.palier].t}`:'Prêt à commencer'),lock:!defiOpen,go:'defiScreen()'})}
     ${tile({ic:'📝',step:'4. Se tester',t:'Épreuve blanche UQ2',d:'Comme le jour J : 3 enveloppes, 150 minutes, sans aide.',st:ucur?`⏳ Épreuve en cours (${esc(u.cur.code)}) : reprendre ou recommencer`:`${n>0?'<b>J – '+n+'</b> · ':''}${l?'dernière : '+UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(' · '):'aucune épreuve passée'}`,go:'uq2Entry()'})}
    </div>
-   <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
+   <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a></p>`;
 }
 function cibleScreen(){
   leaveScreens(); crumb([['Entraînement ciblé']]);
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🎯 Entraînement ciblé</h2></div>${cibleCard()}</div>`;
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goChap()">← Gestion des clients</button><h2 style="margin:0">🎯 Entraînement ciblé</h2></div>${cibleCard()}</div>`;
 }
 function defiScreen(){
   leaveScreens(); crumb([['Dossiers complets']]);
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">🏆 Dossiers complets : 10 niveaux</h2></div>
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goChap()">← Gestion des clients</button><h2 style="margin:0">🏆 Dossiers complets : 10 niveaux</h2></div>
    <p class="lead" style="margin-top:6px">Les demandes de clients arrivent l'une après l'autre. Dès que tu termines un dossier, le suivant s'ouvre. Tu passes au niveau suivant si ta moyenne atteint au moins <b>S</b>.</p>
    ${defiCard()}
    <div style="font-size:12px;color:var(--mut);margin-top:8px">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<b>${i}</b> ${PALIERS[i].t}`).join(' • ')}</div>
@@ -2924,7 +2948,7 @@ function cibleDone(){
   g.last=g.last||{}; g.last[f.step]=lv; g.n=(g.n||0)+1; cibleSet(g); DOS.focusDone=true;
   $('app').innerHTML=`<div class="card"><h2>🎯 Étape ${f.step+1} terminée – ${STEPS[f.step].t}</h2>
    <div class="tres"><span class="note n${lv}">${NOTE_LAB[lv]}</span><div>Note au premier essai : <b>${NOTE_LAB[lv]} (${lv}/5)</b>${t.revealed?'<br><small>Tu as consulté la correction.</small>':''}</div></div>
-   <div class="actions" style="margin-top:12px"><button class="btn b-g big" onclick="cibleStart(${f.step})">🔁 Encore une fois cette étape (nouveau client)</button><button class="btn b-s" onclick="goHome()">Choisir une autre étape</button></div></div>`;
+   <div class="actions" style="margin-top:12px"><button class="btn b-g big" onclick="cibleStart(${f.step})">🔁 Encore une fois cette étape (nouveau client)</button><button class="btn b-s" onclick="cibleScreen()">Choisir une autre étape</button></div></div>`;
   window.scrollTo({top:0});
 }
 function startGen(){ const lv=+(document.querySelector('input[name=lvl]:checked')||{value:2}).value; const cid=$('gcli').value||null; const s=generate(cfgOf({1:1,2:6,3:10}[lv],false),cid); s.niveau='Entraînement libre – niveau '+lv; s.libre=true; deskEnter(s, ()=>newDossier(s)); }
@@ -4284,7 +4308,7 @@ function coachOnRender(){
 }
 function tutoQuit(){
   modalOpen(`<h3>Quitter la formation avec Marc ?</h3><p style="font-size:13.5px">Tu reviens au menu. Ta progression est enregistrée : tu reprendras à l'étape où tu t'es arrêté(e).</p>
-   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Continuer la formation</button><button class="btn b-w" onclick="modalClose();coachStop();document.body.classList.remove('tutomode');DOS=null;goHome()">✕ Quitter et revenir au menu</button></div>`);
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Continuer la formation</button><button class="btn b-w" onclick="modalClose();coachStop();document.body.classList.remove('tutomode');DOS=null;goChap()">✕ Quitter et revenir au menu</button></div>`);
 }
 function tutoFinish(){
   coachStop(); document.body.classList.remove('tutomode');
@@ -4297,7 +4321,7 @@ function tutoFinish(){
       return `<p style="font-size:13.5px">💡 Indices demandés : <b>${tot}</b> (${[0,1,2,3,4,5].map(i=>'étape '+(i+1)+' : '+(h[i]||0)).join(' · ')}).${top.length?'<br>🔎 À retravailler en priorité : '+top.map(t=>'<b>'+esc(t[0])+'</b>').join(', ')+'.':' Sans aucun indice : impressionnant !'}</p>`; })()}
     <div class="flow"><span>📧 Demande de prix</span><i>→</i><span>🧾 Devis</span><i>→</i><span>📨 Commande</span><i>→</i><span>✉️ Accusé de réception</span><i>→</i><span>🚚 Bon de livraison</span><i>→</i><span>💶 Facture</span></div>
     <p style="margin-top:10px">Maintenant, ton parcours d'apprentissage s'ouvre : on avance une compétence à la fois. Je reste à côté : chaque fois que tu rencontres quelque chose de <b>nouveau</b> (une remise, deux taux de TVA, un escompte…), je viens te l'expliquer.</p>
-    <div class="actions" style="margin-top:12px;justify-content:center"><button class="btn b-g" onclick="goCarte()">🧭 Ouvrir mon parcours d'apprentissage</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+    <div class="actions" style="margin-top:12px;justify-content:center"><button class="btn b-g" onclick="goCarte()">🧭 Ouvrir mon parcours d'apprentissage</button><button class="btn b-s" onclick="goChap()">🤝 Gestion des clients</button></div></div>`;
   window.scrollTo({top:0});
 }
 
@@ -5286,7 +5310,7 @@ function goCarte(){
    <div class="cprog"><div class="cbar"><i style="width:${Math.round(100*m/tot)}%"></i></div><span><b>${m}</b> / ${tot} compétences maîtrisées</span></div>
    ${lock?`<div class="fb info" style="margin-top:10px">🎓 Commence par l'<b>unité 0</b> : la formation avec Marc. Ensuite, toute la carte s'ouvre.</div>`:''}
    <div class="route">${UNITS.map(u=>unitTile(u, lock && u.n>0)).join('')}</div>
-   <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="goTableur()">📊 Mon tableur</button><button class="btn b-s" onclick="printCarte()">🖨 Imprimer mon parcours</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
+   <div class="actions noprint" style="margin-top:12px"><button class="btn b-s" onclick="goTableur()">📊 Mon tableur</button><button class="btn b-s" onclick="printCarte()">🖨 Imprimer mon parcours</button><button class="btn b-s" onclick="goChap()">🤝 Gestion des clients</button></div></div>`;
 }
 function unitTile(u, locked){
   if(u.n===0){ const d=!!tutoGet().done;
@@ -6150,7 +6174,7 @@ function uq2Home(resume){
   if(resume && cur){ uq2Open(); return; }
   const H=st.hist.slice().reverse();
   const cfg=uq2Cfg();
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Accueil</button><h2 style="margin:0">🎯 Mode UQ2 – Épreuve blanche</h2></div>
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goChap()">← Gestion des clients</button><h2 style="margin:0">🎯 Mode UQ2 – Épreuve blanche</h2></div>
    <p class="lead" style="margin-top:6px">Tu es stagiaire assistant(e) au service Administration &amp; comptabilité de Papyrus SRL, sous la responsabilité de Marc Dupont. Un client envoie une demande de prix. Ton responsable te confie le suivi complet de ce dossier.</p>
    <table class="t" style="margin-top:10px"><tr><th>Enveloppe</th><th>Ce que tu reçois</th><th>Ce que tu produis</th><th>À remettre au plus tard</th></tr>
     <tr><td><b>1 – Le devis</b></td><td>la demande de prix</td><td>une fiche de lecture de la demande de prix et un devis complet et chiffré</td><td>70 minutes après le début</td></tr>
@@ -6628,7 +6652,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.15';
+const APP_VER='43.16';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){

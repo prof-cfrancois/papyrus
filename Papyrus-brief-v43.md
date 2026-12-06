@@ -262,10 +262,21 @@
   - les abandons apparaissent sous « Mes épreuves blanches » et dans le panneau enseignant (« n abandonnée(s) ») ;
   - un dossier abandonné compte pour l'anti-répétition (`uq2PickHist`) : la nouvelle épreuve est d'un autre client.
 
+### v43.16 – Menu principal par chapitres (6 décembre 2026)
+- **🏠 Menu** (`goHome`) : la liste des chapitres, puis une carte en pointillés « D'autres chapitres arriveront ici ».
+- **Chapitre 1** : « 🤝 Assurer la gestion des clients – depuis la demande d'offre jusqu'à la facture de vente ».
+  - Sa carte résume l'avancement (savoir-faire maîtrisés, niveau des dossiers complets, épreuves blanches). Pour un débutant, elle affiche aussi « Commence par ta formation avec Marc ».
+  - L'écran du chapitre (`goChap`) contient les 4 tuiles (Mon parcours d'apprentissage, Entraînement ciblé, Dossiers complets, Épreuve blanche UQ2) et le bandeau de formation.
+- **Fil d'Ariane** : le chapitre s'insère automatiquement (« Menu › Gestion des clients › … »). Les boutons « retour » des écrans du chapitre ramènent au chapitre.
+- **Ajouter un chapitre** :
+  1. ajouter une entrée au tableau `CHAPITRES` (id, ic, t, st, court, go, stat) ;
+  2. écrire la fonction de son écran, sur le modèle de `goChap`.
+  - Limite actuelle : `crumb()` insère toujours `CHAPITRES[0]`. Un 2e chapitre devra mémoriser le chapitre courant.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.15'` ; `sw.js` : cache `papyrus-v43-15`.
+- `APP_VER = '43.16'` ; `sw.js` : cache `papyrus-v43-16`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
