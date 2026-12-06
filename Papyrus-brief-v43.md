@@ -325,10 +325,30 @@
 - **Export** « Excel » (CSV, séparateur `;`, BOM UTF-8) et impression.
 - **Confidentialité** : les fichiers sont lus en mémoire seulement et rien n'est enregistré. Le recalcul passe par `withData`, qui redirige temporairement `localStorage.getItem` vers le fichier ; la progression stockée sur l'ordinateur du professeur n'est pas touchée.
 
+### v43.21 – Pièces jointes et classement dans toute l'application (6 décembre 2026)
+- **Pièces jointes dans l'épreuve blanche.** Les 3 e-mails (à Marc, devis au client, accusé de réception) ont la même zone 📎 que les dossiers :
+  - « Joindre un fichier » ouvre l'explorateur ; on peut aussi glisser le fichier, voir l'aperçu ou retirer la pièce jointe ;
+  - l'explorateur est commun (`pjFiles`, `openFiles`, `pjSet`…) : la variable `PJU` désigne le champ visé ; elle vaut `null` pour les dossiers ;
+  - la zone porte `data-pj` (pas `data-u`), pour ne pas fausser l'enregistrement des réponses.
+- **Correction des pièces jointes** :
+  - e-mail à Marc : « (hors grille) Pièce jointe : le bon de commande du client » ;
+  - bonus du devis : le devis en PDF et rien d'autre ;
+  - bonus de l'accusé : aucune pièce jointe inutile.
+  - La valeur enregistrée est la liste des fichiers (« devis », « bc »…), comme dans les dossiers.
+- **Classement (fiche B7) visible à chaque étape de l'épreuve**, de 2 à 6 (`UQ2_CL`, `uq2Classe`). On y retrouve l'étagère avec les fardes, comme dans les dossiers, et les mêmes questions :
+  - étape 2 : agrafer la demande, ordre dans la farde ;
+  - étape 3 : mention « Accepté » ;
+  - étape 4 : accusé avec la commande ;
+  - étape 5 : bon de livraison avec la commande ;
+  - étape 6 : règle des trois documents.
+  - Le classement est noté en ⭐ bonus (3 blocs) et ne change pas la grille UQ2. Il n'est plus caché dans les bonus repliés.
+- **« 🗄️ Armoire de classement » revient dans le bandeau.** Elle est masquée pendant l'épreuve blanche, où seule la farde papier est autorisée.
+- Vérifié : sur 200 dossiers, la copie modèle réussit les 12 indicateurs et tous les bonus.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.20'` ; `sw.js` : cache `papyrus-v43-20`.
+- `APP_VER = '43.21'` ; `sw.js` : cache `papyrus-v43-21`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;

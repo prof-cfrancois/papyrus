@@ -783,6 +783,8 @@ body.coachside{padding-bottom:170px}
 .cdrop{border:3px dashed var(--line2);border-radius:14px;padding:26px;text-align:center;font-weight:700;color:var(--mut);cursor:pointer;margin:10px 0;background:#fafafa}.cdrop.on,.cdrop:hover{border-color:var(--g);background:var(--gbg);color:var(--g)}
 .ctab td{vertical-align:top;font-size:12.5px}.ctab tr[onclick]{cursor:pointer}.ctab tr[onclick]:hover td{background:#f0fdf4}.ctab tr.calert td:last-child{color:#b45309;font-weight:600}
 .teamsol{font-size:13.5px;line-height:1.6;margin:6px 0 10px 18px}
+body.uq2mode .hdrArm{display:none}
+.uqcl{border-left:4px solid #a16207;background:#fffbeb}
 </style>
 </head>
 <body>
@@ -793,6 +795,7 @@ body.coachside{padding-bottom:170px}
     <div class="hbtns">
       <button class="btn b-g" onclick="goHome()">🏠 Menu</button>
       <button class="btn b-s" onclick="openFarde()">📁 Ma farde Papyrus</button>
+      <button class="btn b-s hdrArm" onclick="openArmoire()">🗄️ Armoire de classement</button>
       <button class="btn b-s" onclick="openSave()" title="Sauvegarder ou reprendre ma progression (clé USB, carte SD)">💾 Ma sauvegarde</button>
     </div>
   </div>
@@ -1927,8 +1930,11 @@ function step0(){
 }
 
 /* ---------- Pièce jointe réaliste : explorateur de fichiers + glisser dans l'e-mail ---------- */
+let PJU=null;   // v43.21 : champ de l'épreuve UQ2 visé (data-u) ; null = dossier classique
+let PJSTEP=null;
+const pjCtx = () => PJU && UQ.s ? {s:UQ.s, x:UQ.x, step:PJSTEP!=null?PJSTEP:((uq2Get().cur||{}).vs||1)-1} : {s:DOS.s, x:DOS.sol, step:DOS.cur};
 function pjFiles(){
-  const s=DOS.s, x=DOS.sol, prev='DEV-'+s.dDevis.getUTCFullYear()+'-'+String(s.devisLast).padStart(3,'0'), d=fmtD(s.dDevis), dm=fmtD(addDays(s.dDevis,-6));
+  const {s, x, step}=pjCtx(), prev='DEV-'+s.dDevis.getUTCFullYear()+'-'+String(s.devisLast).padStart(3,'0'), d=fmtD(s.dDevis), dm=fmtD(addDays(s.dDevis,-6));
   const L=[
    {k:'devis', dir:'devis', name:x.devisNo+'.pdf', ext:'pdf', date:d, size:'84 Ko'},
    {k:'devis_doc', dir:'devis', name:'Devis_'+s.cid+'_brouillon.docx', ext:'doc', date:d, size:'36 Ko'},
@@ -1939,16 +1945,17 @@ function pjFiles(){
    {k:'photo', dir:'bureau', name:'photo-vacances.jpg', ext:'img', date:'14/08/2026', size:'3,2 Mo'},
    {k:'txt', dir:'bureau', name:'liste-de-courses.txt', ext:'txt', date:fmtD(addDays(s.dDevis,-1)), size:'1 Ko'}
   ];
-  if(DOS.cur>=2) L.push({k:'bc', dir:'cmd', name:'Commande-'+(s.bc.no?s.bc.no.replace(/[^\w-]/g,''):'email-'+fmtD(s.bc.d).replace(/\//g,''))+'.pdf', ext:'pdf', date:fmtD(s.bc.d), size:'64 Ko'});
+  if(step>=2) L.push({k:'bc', dir:'cmd', name:'Commande-'+(s.bc.no?s.bc.no.replace(/[^\w-]/g,''):'email-'+fmtD(s.bc.d).replace(/\//g,''))+'.pdf', ext:'pdf', date:fmtD(s.bc.d), size:'64 Ko'});
   return L;
 }
 const PJ_DIRS=[['bureau','🖥️ Bureau','Bureau'],['devis','📁 Devis envoyés','Documents › Papyrus › Devis envoyés'],['cmd','📁 Commandes reçues','Documents › Papyrus › Commandes reçues'],['fac','📁 Factures','Documents › Papyrus › Factures'],['cat','📁 Catalogue & CGV','Documents › Papyrus › Catalogue & CGV']];
 const PJ_ICON={pdf:['PDF','#dc2626'],doc:['DOC','#2563eb'],img:['JPG','#16a34a'],txt:['TXT','#64748b']};
 const pjIcon=e=>`<span class="fic" style="background:${PJ_ICON[e][1]}">${PJ_ICON[e][0]}</span>`;
 let FX={dir:'devis', sel:null};
-function openFiles(){
+function openFiles(btn){
   closeFiles(); FX.sel=null;
-  const zr=(document.querySelector('#form .mdrop')||document.body).getBoundingClientRect(), H=340, W=Math.min(620,innerWidth*0.96);
+  const md=btn&&btn.closest?btn.closest('.mdrop'):document.querySelector('#form .mdrop'); PJU=md&&md.dataset.pj?md.dataset.pj:null;
+  const zr=(md||document.body).getBoundingClientRect(), H=340, W=Math.min(620,innerWidth*0.96);
   let top = zr.bottom+H+16<innerHeight ? zr.bottom+12 : (zr.top-H-12>60 ? zr.top-H-12 : Math.max(60,innerHeight-H-10));   // ne pas cacher la zone de dépôt
   const left = Math.max(10, Math.min(innerWidth-W-10, zr.left+zr.width-W));
   document.body.insertAdjacentHTML('beforeend',`<div class="fexp" id="fexp" style="left:${left}px;top:${top}px">
@@ -1971,21 +1978,22 @@ function filesAttach(k){
   k = k || FX.sel; if(!k){ $('fxsel').innerHTML='<b style="color:#b91c1c">Sélectionne d\'abord un fichier.</b>'; return; }
   pjAdd(k); closeFiles();
 }
-function pjInput(){ return document.querySelector('#form input[data-k="mail_pj"]'); }
+function pjInput(){ return PJU ? document.querySelector(`#form input[data-u="${PJU}"]`) : document.querySelector('#form input[data-k="mail_pj"]'); }
 function pjList(){ const i=pjInput(); return i ? i.value.split(',').filter(Boolean) : []; }
-function pjSet(a){ const i=pjInput(); if(!i) return; i.value=a.join(','); i.classList.remove('ok','ko','rev'); DOS.steps[DOS.cur].ans.mail_pj=i.value; pjPaint(); }
+function pjSet(a){ const i=pjInput(); if(!i) return; i.value=a.join(','); i.classList.remove('ok','ko','rev'); if(PJU) i.dispatchEvent(new Event('change',{bubbles:true})); else DOS.steps[DOS.cur].ans.mail_pj=i.value; pjPaint(); }
 function pjAdd(k){ const a=pjList(); if(!a.includes(k)) a.push(k); pjSet(a); const c=document.querySelector(`.pjchip[data-f="${k}"]`); if(c){ c.classList.add('new'); } }
 function pjRemove(k){ pjSet(pjList().filter(x=>x!==k)); }
 function pjPaint(){
   const i=pjInput(); if(!i) return; const box=i.closest('.mdrop'), F=pjFiles();
-  box.querySelector('.pjchips').innerHTML = pjList().map(k=>{ const f=F.find(x=>x.k===k); if(!f) return ''; return `<span class="pjchip" data-f="${k}">${pjIcon(f.ext)} <span class="pjn" onclick="pjPreview('${k}')" title="Aperçu">${esc(f.name)}</span> <small>${f.size}</small><button type="button" onclick="pjRemove('${k}')" title="Retirer la pièce jointe">✕</button></span>`; }).join('');
+  box.querySelector('.pjchips').innerHTML = pjList().map(k=>{ const f=F.find(x=>x.k===k); if(!f) return ''; return `<span class="pjchip" data-f="${k}">${pjIcon(f.ext)} <span class="pjn" onclick="pjPreview('${k}','${PJU||''}')" title="Aperçu">${esc(f.name)}</span> <small>${f.size}</small><button type="button" onclick="PJU=${PJU?`'${PJU}'`:'null'};pjRemove('${k}')" title="Retirer la pièce jointe">✕</button></span>`; }).join('');
   box.classList.remove('ok','ko','rev'); ['ok','ko','rev'].forEach(c=>{ if(i.classList.contains(c)) box.classList.add(c); });
   box.querySelector('.pjhint').style.display = pjList().length ? 'none' : '';
 }
-function pjPreview(k){
-  const f=pjFiles().find(x=>x.k===k); if(!f) return;
-  if(k==='devis'){ openViewer('📄 Aperçu – '+esc(f.name), devisDoc(DOS.s)); return; }
-  if(k==='bc'){ openViewer('📄 Aperçu – '+esc(f.name), bcDoc(DOS.s)); return; }
+function pjPreview(k, u){
+  if(u!==undefined) PJU=u||null;
+  const f=pjFiles().find(x=>x.k===k); if(!f) return; const cs=pjCtx().s;
+  if(k==='devis'){ openViewer('📄 Aperçu – '+esc(f.name), devisDoc(cs)); return; }
+  if(k==='bc'){ openViewer('📄 Aperçu – '+esc(f.name), bcDoc(cs)); return; }
   const txt={devis_doc:'Brouillon Word du devis : ce n\'est pas la version définitive signée. On envoie au client le PDF.',devis_old:'Le devis d\'un autre client !',cat:'Le catalogue complet de Papyrus (1,8 Mo).',cgv:'Les conditions générales de vente de Papyrus.',fac_old:'Une facture d\'un autre client !',photo:'🏖️ Une photo de vacances… à ne surtout pas envoyer à un client !',txt:'🥖 Pain, lait, œufs… Une liste personnelle !'}[k]||'';
   openViewer('📄 Aperçu – '+esc(f.name), `<div class="paper" style="text-align:center;padding:40px">${pjIcon(f.ext)}<h4 style="margin-top:12px">${esc(f.name)}</h4><p>${txt}</p></div>`);
 }
@@ -2016,7 +2024,7 @@ document.addEventListener('pointerup',e=>{
   document.querySelectorAll('.mdrop').forEach(z=>z.classList.remove('want'));
   if(D.hov) D.hov.classList.remove('hov');
   if(D.g) D.g.remove();
-  if(D.moved && D.hov) pjAdd(D.k);
+  if(D.moved && D.hov){ const md=D.hov.classList.contains('mdrop')?D.hov:D.hov.querySelector('.mdrop'); PJU=md&&md.dataset.pj?md.dataset.pj:null; pjAdd(D.k); }
 });
 document.addEventListener('dblclick',e=>{ const r=e.target.closest&&e.target.closest('.fxr'); if(r) filesAttach(r.dataset.f); });
 
@@ -2042,7 +2050,7 @@ function mailForm(kind, ph){
    <div class="mrow"><label>Cc</label><div>${inp('mail_cc','','copie à… (adresse e-mail)')}</div></div>
    <div class="mrow"><label>Cci</label><div>${inp('mail_cci','','copie cachée… (adresse e-mail)')}</div></div>
    <div class="mrow"><label>Objet</label><div>${inp('mail_obj','','objet du message')}</div></div>
-   <div class="mrow"><label>📎</label><div class="mdrop"><span class="pjchips"></span><button type="button" class="pjbtn" onclick="openFiles()">📎 Joindre un fichier</button><span class="pjhint">ou glisse un fichier ici depuis l'explorateur</span><input type="hidden" data-k="mail_pj" value="${esc(val('mail_pj'))}"></div></div>
+   <div class="mrow"><label>📎</label><div class="mdrop"><span class="pjchips"></span><button type="button" class="pjbtn" onclick="openFiles(this)">📎 Joindre un fichier</button><span class="pjhint">ou glisse un fichier ici depuis l'explorateur</span><input type="hidden" data-k="mail_pj" value="${esc(val('mail_pj'))}"></div></div>
    <div class="mbody">${area('mail', ph)}</div></div>`;
 }
 const MAIL_FICHE_ROWS = [
@@ -2656,6 +2664,7 @@ function markScroll(){
 }
 window.addEventListener('resize',()=>{ clearTimeout(window._msT); window._msT=setTimeout(markScroll,150); });
 function renderDossier(){
+  PJU=null;
   const s=DOS.s, i=DOS.cur, st=DOS.steps[i];
   crumb(DOS.focus&&DOS.focus.free?[['Entraînement ciblé','cibleScreen()'],['Étape '+(DOS.focus.step+1)+' – '+STEPS[DOS.focus.step].t]] : DOS.camp?[['Dossiers complets','defiScreen()'],['Dossier n° '+DOS.camp.num]] : s.tuto?[['Mon parcours d\'apprentissage','goCarte()'],['Formation avec Marc']] : DOS.focus?[['Mon parcours d\'apprentissage','goCarte()'],['Mise en pratique']] : [['Dossier']]);
   calcClose(); const def=STEPFN[i](); CHECKS=def.C;
@@ -6254,6 +6263,7 @@ function uq2Grade(s, A, envs){
     const raw=uqv(A,'e2.msg'), to=norm(uqv(A,'e2.to')), ob=uqv(A,'e2.obj'), sg=uqv(A,'e2.sig');
     const form=[['(hors grille) À : Marc Dupont', /(dupont|marc)/.test(to), uqv(A,'e2.to'), 'm.dupont@papyrus.be'],
       ['(hors grille) Objet court et précis', ob.length>=8, ob, 'ex. : Écarts sur le bon de commande n° …'],
+      ['(hors grille) Pièce jointe : le bon de commande du client', uqPj(A,'e2.pj').includes('bc'), uqPjN(s,A,'e2.pj'), 'le bon de commande (dossier « Commandes reçues »)'],
       ['(hors grille) Formule d\'appel et formule de politesse', /(monsieur|madame|bonjour)/i.test(raw) && /(cordialement|salutations|bien à vous|merci)/i.test(raw), '', 'Monsieur Dupont, … Bien cordialement,'],
       ['(hors grille) Signature', sg.length>=5, sg, 'Prénom Nom – Stagiaire, service Administration & comptabilité – Papyrus SRL']];
     out.i8={ok, det:named.map(([e,o])=>[`Écart nommé : ${uq2EcLab(e)}`, o, '', 'article (code ou désignation) + nature de l\'écart']).concat([['Suite proposée',suite,'','ex. : contacter le client pour confirmer']]).concat(form), score: ok?'complet':'incomplet'};
@@ -6349,7 +6359,7 @@ const uq2Now = () => Date.now() + (window.UQ2_SKEW||0);      // horloge (décala
 const hm = t => { const d=new Date(t); return String(d.getHours()).padStart(2,'0')+' h '+String(d.getMinutes()).padStart(2,'0'); };
 const mmss = ms => { ms=Math.max(0,ms); const m=Math.floor(ms/60000), s=Math.floor(ms%60000/1000); return (m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):String(m))+' min '+String(s).padStart(2,'0')+' s'; };
 function uq2DaysLeft(){ const t=new Date(); const today=D(t.getFullYear(),t.getMonth()+1,t.getDate()); return Math.round((UQ2_EXAM_DATE-today)/86400000); }
-function uq2Leave(){ dwCloseAll(); clearInterval(UQ.timer); UQ.timer=null; clearInterval(UQ.next); UQ.next=null; FARDE_PAPER=false; document.body.classList.remove('uq2mode'); }
+function uq2Leave(){ PJU=null; dwCloseAll(); clearInterval(UQ.timer); UQ.timer=null; clearInterval(UQ.next); UQ.next=null; FARDE_PAPER=false; document.body.classList.remove('uq2mode'); }
 
 /* ---------- carte d'accueil ---------- */
 function uq2Card(){
@@ -6487,11 +6497,17 @@ function uq2FactTable(s){
    ${uqFt(5,'<b>TOTAL À PAYER (TVAC)</b>',UF(P+'fttc'),UC(P+'ttc','86px',P+'fttc'),0,'big')}</table></div>
    <div class="hint2" style="text-align:right">On ne facture que ce qui a été livré et accepté (règle des trois documents) : une ligne non facturée reçoit la quantité 0.</div>`;
 }
+function uq2PjZone(k){
+  if(UQR.ro){ const v=String(UQR.A[k]||'').split(',').filter(Boolean); PJU=k; PJSTEP=9; const F=UQ.s?pjFiles():[]; PJSTEP=null; PJU=null;
+    return `<span class="uqro">${v.length?v.map(x=>esc((F.find(f=>f.k===x)||{name:x}).name)).join(', '):'(aucune pièce jointe)'}</span>`; }
+  return `<div class="mdrop" data-pj="${k}"><span class="pjchips"></span><button type="button" class="pjbtn" onclick="openFiles(this)">📎 Joindre un fichier</button><span class="pjhint">ou glisse un fichier ici depuis l'explorateur</span><input type="hidden" data-u="${k}" value="${esc(UQR.A[k]||'')}"></div>`;
+}
+function uq2PjPaintAll(){ document.querySelectorAll('#form .mdrop[data-pj]').forEach(md=>{ PJU=md.dataset.pj; pjPaint(); }); PJU=null; }
 function uq2MailForm(P, o={}){
   const r=(lab,inner)=>`<div class="mrow"><label>${lab}</label><div>${inner}</div></div>`;
   return `<div class="mailc"><div class="mch"><span class="dot" style="background:#ee6a5f"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#62c554"></span> &nbsp;✉️ Nouveau message</div>
    <div class="mrow"><label>De</label><div class="mro">${o.from||'Stagiaire – Administration &amp; comptabilité – Papyrus SRL &lt;stagiaire@papyrus.be&gt;'}</div></div>
-   ${o.addr?r('À',USelA(P+'to',o.addr,'— choisis le destinataire —'))+r('Cc',USelA(P+'cc',o.addr,'(personne)'))+r('Cci',USelA(P+'cci',o.addr,'(personne)')):r('À',UI(P+'to','destinataire','','100%'))+r('Cc',UI(P+'cc','copie à…','','100%'))+r('Cci',UI(P+'cci','copie cachée…','','100%'))}${r('Objet',UI(P+'obj','objet du message','','100%'))}${o.pj?r('📎 Pièce jointe',UI(P+'pj','nom du fichier joint','mono','100%')):''}
+   ${o.addr?r('À',USelA(P+'to',o.addr,'— choisis le destinataire —'))+r('Cc',USelA(P+'cc',o.addr,'(personne)'))+r('Cci',USelA(P+'cci',o.addr,'(personne)')):r('À',UI(P+'to','destinataire','','100%'))+r('Cc',UI(P+'cc','copie à…','','100%'))+r('Cci',UI(P+'cci','copie cachée…','','100%'))}${r('Objet',UI(P+'obj','objet du message','','100%'))}${r('📎',uq2PjZone(P+'pj'))}
    <div class="mbody">${UTx(P+'msg','Rédige ton message ici…',8)}</div>
    ${r('Signature',UI(P+'sig','ta signature','','100%'))}</div>`;
 }
@@ -6524,7 +6540,8 @@ const UQ2_STEPS = [null,
 const UQ2_ENV_STEPS = {1:[1,2], 2:[3,4], 3:[5,6]};
 const UQ2_ENV_T = ['','Enveloppe 1 – Le devis','Enveloppe 2 – La commande','Enveloppe 3 – La facture'];
 const UQ2_CANSEL = [['mail','E-mail'],['tel','Appel téléphonique'],['note','Note interne'],['lettre','Courrier postal'],['web','Formulaire du site internet'],['comptoir','Visite au comptoir du magasin']];
-function uq2Step(k, s, x){
+function uq2Step(k, s, x){ return uq2StepCore(k, s, x) + uq2Classe(k); }
+function uq2StepCore(k, s, x){
   const c=x.c;
   if(k===1){
     const lab=i=>UQR.ro?esc(UQR.A['e1.la'+i]||'')||'&nbsp;':`<span data-lab="${i}">${esc(UQR.A['e1.la'+i]||'')||'<i class="hint2">ligne '+(i+1)+' de ta fiche de lecture</i>'}</span>`;
@@ -6584,6 +6601,18 @@ function uq2Step(k, s, x){
       <div style="font-size:12px;color:var(--mut);margin-top:6px">Conditions de paiement : ${esc(c.cond)} • Communication structurée : <span class="mono">${s.fact.ogm}</span> • Compte BE94 7320 2227 7214 (BIC CREGBEBB) • Les marchandises restent la propriété de Papyrus SRL jusqu'au paiement complet (CGV, art. 7).</div></div>
      ${uq2BonusBox(6,s,x)}`;
 }
+const UQ2_CL = {
+ 2:{sh:[{k:'e1.cl_dev',doc:'🧾 Copie du devis (+ demande de prix)',e:'devis_cours'}], q:[{k:'e1.cl_joint',q:'Quel document agrafes-tu derrière la copie du devis ?',o:[['dem','La demande de prix du client'],['cmd','La commande du client'],['fac','La facture'],['rien','Rien']],e:'dem'},{k:'e1.cl_ord',q:'À quelle place mets-tu la copie dans la farde ?',o:[['devant','Devant : le document le plus récent se place devant'],['derriere','Derrière, à la fin de la farde'],['alpha','Par ordre alphabétique du client']],e:'devant'}]},
+ 3:{sh:[{k:'e2.cl_cmd',doc:'📨 Commande du client (avec son cachet)',e:'cmd_cours'},{k:'e2.cl_dacc',doc:'✅ Devis accepté par le client',e:'devis_acc'}], q:[{k:'e2.cl_ment',q:'Qu\'écris-tu sur le devis accepté ?',o:[['acc','« Accepté – commande n° … du … »'],['annule','« Annulé »'],['paye','« Payé »'],['rien','Rien']],e:'acc'}]},
+ 4:{sh:[{k:'e2.cl_ar',doc:'✉️ Copie de l\'accusé de réception',e:'cmd_cours'}], q:[{k:'e2.cl_arj',q:'Avec quel document ?',o:[['cmd','Agrafée derrière la commande du client'],['devis','Avec le devis accepté'],['seule','Seule, sans autre document']],e:'cmd'}]},
+ 5:{sh:[{k:'e3.cl_bl',doc:'🚚 Bon de livraison signé',e:'cmd_cours'}], q:[{k:'e3.cl_blj',q:'Avec quel(s) document(s) ?',o:[['cmd','Joint à la commande et à l\'accusé de réception'],['seul','Seul, en attendant la facture'],['jeter','On ne le garde pas : le client a signé']],e:'cmd'}]},
+ 6:{sh:[{k:'e3.cl_fac',doc:'💶 Copie de la facture',e:'enc'}], q:[{k:'e3.cl_annex',q:'Que places-tu derrière la copie de la facture ?',o:[['trois',"La commande, l'accusé de réception et le bon de livraison"],['bl','Le bon de livraison seulement'],['devis','Le devis seulement'],['rien','Rien']],e:'trois'}]}
+};
+function uq2Classe(k){
+  const C=UQ2_CL[k]; if(!C) return '';
+  return `<div class="sec uqcl"><h4>🗄️ Classement des documents <span class="tag">fiche B7</span> <span class="hint2" style="font-weight:400">⭐ bonus – ne change pas ta grille UQ2</span></h4>
+   ${uq2Shelf(C.sh)}${C.q.map(q=>uqRow(q.q,USel(q.k,q.o))).join('')}</div>`;
+}
 function uq2FormE1(s){ const x=solve(s); return uq2Step(1,s,x)+uq2Step(2,s,x); }
 function uq2FormE2(s, x){ return uq2Step(3,s,x)+uq2Step(4,s,x); }
 function uq2FormE3(s, x){ return uq2Step(5,s,x)+uq2Step(6,s,x); }
@@ -6626,19 +6655,16 @@ function uq2Shelf(items){
 const UQ2_SHELF = {1:[{k:'e1.cl_dev',doc:'🧾 Copie du devis (+ demande de prix)',e:'devis_cours'}], 3:[{k:'e2.cl_cmd',doc:'📨 Commande du client (avec son cachet)',e:'cmd_cours'},{k:'e2.cl_dacc',doc:'✅ Devis accepté par le client',e:'devis_acc'}], 6:[{k:'e3.cl_fac',doc:'💶 Copie de la facture (+ commande, accusé, BL)',e:'enc'}]};
 function uq2BonusBox(k, s, x){
   const head = t => `<details class="uqbonus"${UQR.ro?' open':''}><summary>⭐ <b>Bonus facultatif</b> – ${t} <span class="hint2">(seulement si tu as terminé le reste ; ne change pas ta grille UQ2)</span></summary>`;
-  if(k===1) return head('envoyer le devis et le classer (B1, étape 5 – fiche B7)')+`<div style="padding:8px 0">
+  if(k===1) return head('envoyer le devis au client (B1, étape 5)')+`<div style="padding:8px 0">
      <b style="font-size:13px">L'e-mail qui accompagne le devis</b> <span class="hint2">(réponds aussi à la question du client)</span>
      ${uq2MailForm('e1.b_',{addr:uq2Addr(s),pj:true,from:'Service commercial – Papyrus SRL &lt;info@papyrus.be&gt;'})}
-     ${uqRow('Date de relance à noter dans l\'échéancier',UDt('e1.rel'))}
-     <div style="margin-top:8px"><b style="font-size:13px">🗄️ Classement</b></div>${uq2Shelf(UQ2_SHELF[1])}</div></details>`;
-  if(k===3) return head('classer les documents (fiche B7)')+`<div style="padding:8px 0">${uq2Shelf(UQ2_SHELF[3])}</div></details>`;
+     ${uqRow('Date de relance à noter dans l\'échéancier',UDt('e1.rel'))}</div></details>`;
   if(k===4){ const LQ=legalQuestions(s,x);
     return head('l\'accusé de réception et le droit (checklist A3, étape 4 – CGV)')+`<div style="padding:8px 0">
      <b style="font-size:13px">1. L'accusé de réception envoyé au client</b> <span class="hint2">(référence de la commande, total TVAC, date de livraison)</span>
      ${uq2MailForm('e2.a_',{addr:uq2Addr(s),from:'Service commercial – Papyrus SRL &lt;info@papyrus.be&gt;'})}
      <div style="margin-top:10px"><b style="font-size:13px">2. Le droit</b> <span class="hint2">Lis chaque question. Choisis ta réponse. Puis choisis l'article des CGV (farde, P7) qui prouve ta réponse.</span></div>
      ${LQ.map((q,i)=>`<div class="lq"><div class="lqq">⚖️ <b>Question ${i+1}.</b> ${esc(q.q)}</div>${uqRow('Ta réponse',USel('e2.lq'+i,q.o))}${uqRow('Je le justifie par…',USel('e2.la'+i,ART_OPTS))}</div>`).join('')}</div></details>`; }
-  if(k===6) return head('classer la facture (fiche B7)')+`<div style="padding:8px 0">${uq2Shelf(UQ2_SHELF[6])}</div></details>`;
   return '';
 }
 function uq2Bonus(s, A, envs){
@@ -6650,12 +6676,12 @@ function uq2Bonus(s, A, envs){
       ['Cc : Karim El Amrani', /elamrani|karim/.test(mail(uqv(A,'e1.b_cc'))), uqv(A,'e1.b_cc'), 'k.elamrani@papyrus.be'],
       ['Cci : vide', !uqv(A,'e1.b_cci'), uqv(A,'e1.b_cci'), '(vide)'],
       ['Objet : avec le n° du devis', mail(uqv(A,'e1.b_obj')).includes(mail(x.devisNo)), uqv(A,'e1.b_obj'), 'Votre demande de prix – offre '+x.devisNo],
-      ['Pièce jointe : le devis en PDF', mail(uqv(A,'e1.b_pj')).includes(mail(x.devisNo)), uqv(A,'e1.b_pj'), x.devisNo+'.pdf'],
+      ['Pièce jointe : le devis en PDF (et rien d\'autre)', uqPj(A,'e1.b_pj').join()==='devis', uqPjN(s,A,'e1.b_pj'), x.devisNo+'.pdf'],
       ['Réponse à la question du client', qRegex(s,x.dev).test(msg), '', QLAB[s.question]],
       ['Formule d\'appel et de politesse', appel(msg), '', 'Madame, Monsieur, … Bien cordialement,'],
-      ['Date de relance (envoi + 15 jours)', !!dr&&fmtD(dr)===fmtD(x.relance), dr?fmtD(dr):'—', fmtD(x.relance)],
-      ['Classement : copie du devis', uqv(A,'e1.cl_dev')==='devis_cours', uqv(A,'e1.cl_dev')?fardeName(uqv(A,'e1.cl_dev')):'—', 'Devis en cours']];
-    B.push({t:'Envoyer et classer le devis', d, ok:d.every(r=>r[1]), tried:!!(msg||uqv(A,'e1.b_to')||uqv(A,'e1.rel')||uqv(A,'e1.cl_dev'))});
+      ['Date de relance (envoi + 15 jours)', !!dr&&fmtD(dr)===fmtD(x.relance), dr?fmtD(dr):'—', fmtD(x.relance)]];
+    B.push({t:'Envoyer le devis', d, ok:d.every(r=>r[1]), tried:!!(msg||uqv(A,'e1.b_to')||uqv(A,'e1.rel'))});
+    B.push(uq2ClBonus(A,[2],'Classer le devis (fiche B7)'));
   }
   if(envs.includes(2)){
     const msg=uqv(A,'e2.a_msg'), dc=x.dConf;
@@ -6665,23 +6691,30 @@ function uq2Bonus(s, A, envs){
       ['Objet : avec la référence de la commande', mail(uqv(A,'e2.a_obj')).includes(mail(s.bc.no)), uqv(A,'e2.a_obj'), 'Confirmation de votre commande n° '+s.bc.no],
       ['Le nouveau total TVAC', ttcRe.test(msg), '', num2(x.cmd.B.ttc)+' € TVAC'],
       ['La date de livraison confirmée', dRe.test(msg), '', fmtD(dc)],
+      ['Pièce jointe : aucune inutile', !uqPj(A,'e2.a_pj').some(k=>k!=='bc'), uqPjN(s,A,'e2.a_pj'), '(aucune : tout est dans le message)'],
       ['Formule d\'appel et de politesse', appel(msg), '', 'Madame, Monsieur, … Bien cordialement,']];
     B.push({t:'L\'accusé de réception', d, ok:d.every(r=>r[1]), tried:!!(msg||uqv(A,'e2.a_to'))});
     const LQ=legalQuestions(s,x);
     const dq=LQ.map((q,i)=>[`Question ${i+1} : réponse et article`, uqv(A,'e2.lq'+i)===q.e && q.art.includes(uqv(A,'e2.la'+i)), `${(q.o.find(o=>o[0]===uqv(A,'e2.lq'+i))||['','—'])[1]} – art. ${uqv(A,'e2.la'+i)||'—'}`, `${q.o.find(o=>o[0]===q.e)[1]} – art. ${q.art.join(' ou ')}`]);
     B.push({t:'Le droit (CGV)', d:dq, ok:dq.every(r=>r[1]), tried:LQ.some((q,i)=>uqv(A,'e2.lq'+i))});
-    const dc2=[['Classement : commande du client', uqv(A,'e2.cl_cmd')==='cmd_cours', uqv(A,'e2.cl_cmd')?fardeName(uqv(A,'e2.cl_cmd')):'—', 'Commandes clients en cours'],['Classement : devis accepté', uqv(A,'e2.cl_dacc')==='devis_acc', uqv(A,'e2.cl_dacc')?fardeName(uqv(A,'e2.cl_dacc')):'—', 'Devis acceptés']];
-    B.push({t:'Classer la commande', d:dc2, ok:dc2.every(r=>r[1]), tried:!!(uqv(A,'e2.cl_cmd')||uqv(A,'e2.cl_dacc'))});
+    B.push(uq2ClBonus(A,[3,4],'Classer la commande et l\'accusé de réception (fiche B7)'));
   }
   if(envs.includes(3)){
-    const d=[['Classement : copie de la facture', uqv(A,'e3.cl_fac')==='enc', uqv(A,'e3.cl_fac')?fardeName(uqv(A,'e3.cl_fac')):'—', 'Factures à encaisser']];
-    B.push({t:'Classer la facture', d, ok:d.every(r=>r[1]), tried:!!uqv(A,'e3.cl_fac')});
+    B.push(uq2ClBonus(A,[5,6],'Classer le bon de livraison et la facture (fiche B7)'));
   }
   return B;
 }
+const uqPj = (A,k) => String(uqv(A,k)||'').split(',').filter(Boolean);
+function uqPjN(s,A,k){ const L=uqPj(A,k); if(!L.length) return '(aucune)'; const sv=PJU, su=UQ.s, sx=UQ.x; PJU=k; UQ.s=s; UQ.x=solve(s); PJSTEP=9; const F=pjFiles(); PJSTEP=null; PJU=sv; UQ.s=su; UQ.x=sx; return L.map(x=>(F.find(f=>f.k===x)||{name:x}).name).join(', '); }
+function uq2ClBonus(A, steps, t){
+  const d=[]; steps.forEach(k=>{ const C=UQ2_CL[k];
+    C.sh.forEach(it=>d.push(['Classement : '+it.doc.replace(/^\S+\s/,''), uqv(A,it.k)===it.e, uqv(A,it.k)?fardeName(uqv(A,it.k)):'—', fardeName(it.e)]));
+    C.q.forEach(q=>d.push([q.q, uqv(A,q.k)===q.e, (q.o.find(o=>o[0]===uqv(A,q.k))||['','—'])[1], q.o.find(o=>o[0]===q.e)[1]])); });
+  return {t, d, ok:d.every(r=>r[1]), tried:d.some(r=>r[2]&&r[2]!=='—')};
+}
 function uq2BonusModel(s, x){
   const c=x.c, A={};
-  A['e1.b_to']=c.mail; A['e1.b_cc']='k.elamrani@papyrus.be'; A['e1.b_cci']=''; A['e1.b_obj']='Votre demande de prix – offre '+x.devisNo; A['e1.b_pj']=x.devisNo+'.pdf';
+  A['e1.b_to']=c.mail; A['e1.b_cc']='k.elamrani@papyrus.be'; A['e1.b_cci']=''; A['e1.b_obj']='Votre demande de prix – offre '+x.devisNo; A['e1.b_pj']='devis'; A['e2.a_pj']=''; A['e2.pj']='bc'; Object.values(UQ2_CL).forEach(C=>{ C.sh.forEach(it=>A[it.k]=it.e); C.q.forEach(q=>A[q.k]=q.e); });
   const q={port: s.mode==='retrait'?'Le retrait au magasin est toujours gratuit (CGV, art. 5).': x.dev.port?'Votre commande étant inférieure à 150 € HTVA, une participation aux frais de port de 9,50 € HTVA est prévue (CGV, art. 5).':'La livraison sera gratuite : votre commande dépasse 150 € HTVA (CGV, art. 5).',
     validite:'Notre offre est valable 30 jours calendrier (CGV, art. 2).', delai:'Les articles en stock sont livrés dans les 2 jours ouvrables (CGV, art. 5).',
     remise: x.dev.hasRem?`Une remise de ${eur(x.dev.A.rem)} est déjà déduite dans l'offre.`:'Votre fiche ne prévoit pas de remise sur cette commande.',
@@ -6718,7 +6751,7 @@ function uq2Render(msg){
       <div class="work"><div class="panelT">✍️ Ton travail</div><div id="form">${uq2Step(k,s,x)}</div>
        <div class="actions">${k!==steps[0]?`<button class="btn b-s" onclick="uq2Go(${k-1})">← Étape ${k-1}</button>`:''}${last?`<button class="btn b-g" onclick="uq2AskSubmit()">📨 Remettre l'enveloppe ${e}</button>`:`<button class="btn b-b" onclick="uq2Go(${k+1})">Étape ${k+1} →</button>`}</div></div>
      </div></div></div>`;
-  document.querySelectorAll('#form .uqshelf').forEach(shelfPaint);
+  document.querySelectorAll('#form .uqshelf').forEach(shelfPaint); uq2PjPaintAll();
   { let ch=false; document.querySelectorAll('#form [data-fix]').forEach(el=>{ if(cur.ans[el.dataset.u]!==el.value){ cur.ans[el.dataset.u]=el.value; ch=true; } }); if(ch) uq2SaveSoon(cur); }
   if(UQ.dwEnv!==e){ dwCloseAll(); UQ.dwEnv=e; }
   if(k===3 && !cur.ans['e2._stamp']) lockForm();
@@ -6845,7 +6878,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.20';
+const APP_VER='43.21';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
