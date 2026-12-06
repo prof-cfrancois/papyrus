@@ -128,10 +128,34 @@
 - Bandeau réduit à « 🏠 Menu », « 📁 Ma farde Papyrus », « 💾 Ma sauvegarde ». L'armoire est dans le Mode défi (écran et dossier), le tableur dans la carte.
 - **Fil d'Ariane** (`crumb`) sous le bandeau : Menu › Ma carte › Unité 2 › SF 2.2…, Menu › Épreuve blanche UQ2 › Enveloppe 1…, etc.
 
+### v43.7 – Calculatrice dans l'épreuve blanche (6 décembre 2026)
+- Un bouton 🧮 accompagne chaque case où un calcul est demandé :
+  - devis et commande confirmée : total HTVA de ligne, réduction (€), montant après réduction, sous-total, total HTVA, bases et montants de TVA, total TVAC ;
+  - facture : montant de ligne, remises, sous-total, bases et montants de TVA, total à payer ;
+  - fiche de lecture : quantités à convertir (le résultat est inséré sans arrondi).
+- La calculatrice reprend la formule écrite par l'élève dans la case voisine (« =25*4,10 »). L'élève vérifie, puis clique sur « Insérer » : le résultat arrondi à 2 décimales s'inscrit dans la case.
+- La case reste modifiable au clavier : l'élève peut aussi utiliser sa vraie calculatrice. Le bouton « 🧮 Calculatrice » de la barre reste disponible pour un calcul libre.
+- La fenêtre de la calculatrice se place sous la case, au-dessus ou à côté, sans jamais la cacher.
+- Correction inchangée : la calculatrice ne donne pas de point.
+
+### v43.8 – Épreuve blanche : menus déroulants et fenêtres de documents (6 décembre 2026)
+- **Qui relit et signe ce devis ?** : menu déroulant (8 choix) et bouton « 👥 Organigramme » (fenêtre déplaçable ; clic sur un cadre = rôle et adresse e-mail).
+- **Contrôle croisé** : colonnes « Élément contrôlé », « Ce que tu compares » (présence de l'article et quantité ; prix unitaire HTVA ; date de livraison), « Commande = devis ? » (Oui, identique / Non, écart), « Si écart : précise-le » (avec exemples).
+- **E-mails** (message à Marc, bonus devis, bonus accusé de réception) : À, Cc et Cci en menus déroulants « Nom <adresse> » : l'équipe, le client, 3 autres clients et info@papyrus.be (une seule réponse correcte). Objet, message et signature restent à rédiger.
+- **Enveloppe 2** : dans le recalcul de la commande, les codes et désignations du bon de commande sont déjà inscrits (vérifiés à l'enveloppe 1) ; l'enveloppe 3 les donnait déjà.
+- **Fiche de transmission** : 4 menus déroulants de 10 choix (personnes, registres, fardes) et bouton « 👥 Organigramme ». « Registre des commandes fournisseurs » est refusé.
+- **Documents** : chaque document reçu a un bouton « 🔍 Agrandir » qui l'ouvre dans une fenêtre :
+  - déplaçable par sa barre de titre ;
+  - redimensionnable par le coin ;
+  - texte A− / A+ ;
+  - plusieurs fenêtres en même temps.
+- Étape 5 : « 🗗 Ouvrir les 3 documents côte à côte ». Les fenêtres se ferment à la remise d'une enveloppe et en quittant l'épreuve.
+- Correction : critères inchangés ; la copie modèle obtient toujours 12/12 (1000 dossiers).
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.6'` ; `sw.js` : cache `papyrus-v43-6`.
+- `APP_VER = '43.8'` ; `sw.js` : cache `papyrus-v43-8`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
