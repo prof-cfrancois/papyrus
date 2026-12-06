@@ -742,6 +742,18 @@ body.uq2mode #aide{display:none!important}
 .uqd .uqdlab,.tri .tdh{display:flex;align-items:center;gap:8px}.uqd{margin-bottom:8px}
 .uqall{margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .uqsel{display:flex;gap:6px;align-items:center}.uqsel select{flex:1}
+#coachBox .cquit{margin-left:auto;border:1px solid #fecaca;background:#fff;color:#b91c1c;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}#coachBox .cquit:hover{background:#fef2f2}#coachBox .cquit+.cmin{margin-left:6px}
+#coachBox.side{left:0;right:0;bottom:0!important;top:auto!important;transform:none;width:auto;border-radius:14px 14px 0 0;border-width:2px 0 0;padding:6px 16px 8px;max-height:40vh;overflow:auto;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}
+#coachBox.side .chd{grid-column:1/-1;margin-bottom:2px}#coachBox.side .cav{display:none}#coachBox.side .chd small{display:inline;margin-left:8px}#coachBox.side .chd>div{display:flex;align-items:baseline;flex-wrap:wrap}
+#coachBox.side .cbody{font-size:13.5px}#coachBox.side .cbtns{margin:0}
+body.coachside{padding-bottom:170px}
+@media(max-width:760px){#coachBox.side{grid-template-columns:1fr}}
+#coachBox .cq{display:flex;flex-direction:column;gap:6px;margin-top:8px}#coachBox .cq button{text-align:left;border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:13.5px}#coachBox .cq button:hover:not(:disabled){border-color:#1f8a3b}#coachBox .cq button.good{border-color:#16a34a;background:#dcfce7;font-weight:700}#coachBox .cq button.bad{border-color:#fca5a5;background:#fef2f2;text-decoration:line-through;color:#991b1b}
+#coachBox .chint{margin-top:8px;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:7px 10px;font-size:13.5px}
+#coachBox .cchk{display:flex;flex-direction:column;gap:6px;margin-top:8px}#coachBox .cchk label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}#coachBox .cchk input{margin-top:3px;width:17px;height:17px}
+#coachBox .cbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.tmode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tmode button{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line2);background:#fff;border-radius:14px;padding:14px;cursor:pointer}.tmode button:hover{border-color:var(--g);background:var(--gbg)}.tmode b{font-size:16px}.tmode span{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.tmode{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2933,7 +2945,7 @@ function defiCard(){
 }
 function tutoLockCard(){
   return `<div class="dcard camp tutolock" style="margin-top:14px"><h3>🎓 Ta première mission : la formation avec Marc</h3>
-   <p style="font-size:13.5px">Tu n'as encore jamais suivi de cours commerciaux : pas de souci ! Avant ton parcours de stagiaire, <b>Marc Dupont</b> te forme sur un premier dossier complet, case par case. Ensuite, ton parcours s'ouvre.</p>
+   <p style="font-size:13.5px">Tu n'as encore jamais suivi de cours commerciaux : pas de souci ! Avant ton parcours de stagiaire, tu traites un premier dossier complet. <b>C'est toi qui remplis</b> ; <b>Marc Dupont</b> t'aide si tu bloques. Ensuite, ton parcours s'ouvre.</p>
    <div class="actions" style="margin-top:10px"><button class="btn b-g" onclick="startTuto()">▶ Commencer ma formation</button></div></div>`;
 }
 function campCard(){
@@ -3454,8 +3466,9 @@ const ISCRIPT = [
  {who:'nadia', t:"Petit conseil : avec les clients, par contre, c'est toujours « vous » !"},
  {sc:'directeur', ch:['ceo@62'], who:'ceo', t:"Entre, {P} ! Je suis Cédric François, le propriétaire de Papyrus. Je suis aussi le directeur général, le CEO : j'assure la gestion quotidienne de l'entreprise."},
  {who:'ceo', t:"Papyrus vend de la papeterie, des fournitures scolaires et du matériel de bureau. Nous proposons aussi des services : photocopies, impressions de livres et de prospectus."},
- {who:'ceo', t:"Nous avons deux sortes de clients. Les professionnels – écoles, administrations, entreprises – reçoivent une facture au prix pro, hors TVA (HTVA)."},
- {who:'ceo', t:"Les particuliers, eux, achètent au comptoir du magasin ou sur notre boutique en ligne, au prix magasin, TVA comprise (TTC)."},
+ {who:'ceo', t:"Nous avons deux sortes de clients. Les professionnels – écoles, administrations, entreprises – paient le prix pro. Ce prix est hors TVA (HTVA) : sur la facture, on ajoute la TVA."},
+ {who:'ceo', t:"Le total de la facture est donc toujours TVA comprise (TVAC)."},
+ {who:'ceo', t:"Les particuliers, eux, achètent au comptoir du magasin ou sur notre boutique en ligne, au prix magasin, déjà TVA comprise (TVAC)."},
  {who:'ceo', t:"Papyrus est une PME : une petite ou moyenne entreprise. Nous sommes neuf, {toi compris} : huit membres du personnel, dont un étudiant jobiste, et notre stagiaire."},
  {who:'ceo', t:"Ici, chaque document compte : un devis mal calculé ou une facture oubliée, c'est de l'argent perdu."},
  {who:'ceo', t:"Tu vas travailler au service Administration & comptabilité. Viens, je te présente ton responsable."},
@@ -3791,11 +3804,12 @@ function introEndCard(){
   IST.mode='end'; $('ibox').classList.add('hidden'); 
   document.querySelectorAll('.ich').forEach(e=>e.classList.remove('dim','talk'));
   $('icards').innerHTML=`<div class="ititle end"><div class="t1">À toi de jouer, ${esc(prenom()||'stagiaire')} !</div>
-   <div class="t3"><button class="btn b-g" onclick="introFinish(true)">${tutoRequired()?'🎓 Commencer ma formation avec Marc':'▶ Entrer dans la salle d\'entraînement'}</button><button class="btn b-s" onclick="introFinish(false)">🏠 Aller à l'accueil</button></div></div>`;
+   <div class="t2" style="margin-top:6px">Que veux-tu faire maintenant ? Tu choisis dans le menu.</div>
+   <div class="t3"><button class="btn b-g" onclick="introFinish(false)">🏠 Aller au menu</button>${tutoRequired()?'<button class="btn b-s" onclick="introFinish(true)">🎓 Commencer tout de suite ma formation avec Marc</button>':''}</div></div>`;
 }
 function introFinish(go){
   introEnd();
-  if(go){ if(tutoRequired()){ startTuto(); return; } goCarte(); }
+  if(go && tutoRequired()) startTuto();
 }
 function introEnd(){
   introClear(); voxStop(); IST.mode='off'; $('intro').classList.remove('deskmode');
@@ -3839,10 +3853,112 @@ function tutoScenario(){
   }
   Math.random=R; const s=generate(cfgOf(1,false)); s.niveau='Formation guidée avec Marc Dupont'; s.tuto=true; return s;
 }
-function startTuto(){
+/* v43.13 : formation « Essaie d'abord, Marc t'aide si tu bloques » */
+function startTuto(force){
+  const g=tutoGet();
+  if(!g.mode && !force){ return tutoModePick(); }
+  if(g.at>0 && g.at<6 && !g.done && force!=='new' && force!=='resume'){
+    return modalOpen(`<h3>🎓 Ta formation avec Marc</h3><p style="font-size:13.5px">Tu t'es arrêté(e) à l'<b>étape ${g.at+1} – ${STEPS[g.at].t}</b>. Les étapes précédentes sont réussies.</p>
+     <div class="actions" style="justify-content:flex-end;flex-wrap:wrap"><button class="btn b-s" onclick="modalClose();startTuto('new')">Recommencer depuis le début</button><button class="btn b-g" onclick="modalClose();startTuto('resume')">▶ Reprendre à l'étape ${g.at+1}</button></div>`);
+  }
   const s=tutoScenario();
+  if(force==='resume'){ newDossier(s); for(let j=0;j<g.at;j++) DOS.steps[j].ok=true; if(g.at>2) DOS.stamped=true; DOS.cur=g.at; renderDossier(); return; }
+  if(force==='new'){ g.at=0; g.hints={}; g.hb={}; tutoSet(g); }
   deskEnter(s, ()=>{ newDossier(s); });
 }
+function tutoModePick(){
+  modalOpen(`<h3>🎓 Formation avec Marc : comment veux-tu apprendre ?</h3>
+   <p style="font-size:13.5px">Dans les deux cas, <b>c'est toi qui remplis</b>. Marc t'aide seulement si tu le demandes (bouton 💡 Indice).</p>
+   <div class="tmode"><button onclick="tutoModeSet('acc')"><b>🤝 Accompagne-moi</b><span>Marc te montre d'abord la 1re ligne d'articles aux étapes 1 et 2. Ensuite, c'est à toi.</span></button>
+   <button onclick="tutoModeSet('lance')"><b>🚀 Je me lance</b><span>Pas d'exemple : tu essaies tout seul dès le début, avec des indices si tu bloques.</span></button></div>
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Plus tard</button></div>`);
+}
+function tutoModeSet(m){ const g=tutoGet(); g.mode=m; tutoSet(g); modalClose(); startTuto(g.at>0?undefined:'new'); }
+function tutoProg(step){ const g=tutoGet(); g.at=Math.max(g.at||0, step+1); tutoSet(g); }
+const TUTO_MAXLV = step => step>=4 ? 2 : 3;   // étapes 5 et 6 : plus de « Marc le fait »
+const TUTO_MISSION = {
+ 0:()=>`Bonjour ${P_()} ! Une vente suit <b>6 étapes</b>, affichées en haut. On commence par la <b>demande de prix</b> : lis le document à gauche, puis remplis la fiche à droite. Toutes les réponses sont dans <b>ta farde</b> (bouton en haut).`,
+ 1:()=>`Étape 2 – <b>le devis</b> : une offre de prix écrite. Tu calcules les montants avec des formules de tableur, puis tu l'envoies par e-mail. Sources : catalogue (P3), fiche client (P6), conditions de vente (P7), checklist B1.`,
+ 2:()=>`Étape 3 – <b>la commande du client</b>. Il a accepté le devis : tu mets le cachet « Reçu le », puis tu compares sa commande avec ton devis.`,
+ 3:()=>`Étape 4 – <b>l'accusé de réception</b> : tu confirmes au client que sa commande est acceptée.`,
+ 4:()=>`Étape 5 – <b>le bon de livraison</b>. Compare la commande, le bon de livraison et le devis : on facture seulement ce qui a été <b>livré et accepté</b>.`,
+ 5:()=>`Dernière étape – <b>la facture</b> : le document qui demande au client de payer.`
+};
+const TUTO_Q = {
+ 0:[{q:"Où trouves-tu le code d'un client ?", o:['Farde P6 – les fiches clients','Farde P3 – le catalogue','Farde P7 – les conditions de vente'], a:0, e:"Chaque client a sa fiche en P6 : code, adresse, conditions de paiement, remise."},
+    {q:"Ce client est une école. Quel prix prends-tu dans le catalogue ?", o:['Le prix pro HTVA','Le prix magasin TVAC'], a:0, e:"Écoles, administrations et entreprises paient le prix pro, hors TVA. La TVA est ajoutée sur le devis et la facture."},
+    {q:"Où trouves-tu le code d'un article ?", o:['Farde P3 – le catalogue','Farde P6 – les fiches clients','Farde P2 – l\'organigramme'], a:0, e:"Le catalogue (P3) donne le code, l'unité, les deux prix et le code TVA de chaque article."}],
+ 1:[{q:"Où trouves-tu le numéro du nouveau devis ?", o:['Dans le registre des devis : le dernier numéro + 1','C\'est la date du jour','C\'est le code du client'], a:0, e:"Les numéros se suivent sans trou : on prend le suivant dans le registre."},
+    {q:"Comment écris-tu le montant d'une ligne, comme dans un tableur ?", o:['=12*2,50','12 x 2,50','=12+2,50'], a:0, e:"Une formule commence par = et on multiplie avec * : quantité * prix unitaire."},
+    {q:"Où trouves-tu combien de temps le devis reste valable ?", o:['Farde P7 – conditions de vente, article 2','Farde P6 – fiche client','Fiche B7 – classer et archiver'], a:0, e:"Les conditions générales de vente (P7) fixent la validité des devis."}],
+ 2:[{q:"Que fais-tu en premier quand une commande arrive ?", o:['Je mets le cachet « Reçu le »','J\'envoie la facture','Je la range dans l\'armoire'], a:0, e:"Le cachet prouve la date de réception : sans lui, on ne traite pas la commande."},
+    {q:"Avec quel document compares-tu la commande du client ?", o:['Avec notre devis','Avec la facture','Avec le bon de livraison'], a:0, e:"Le client doit commander ce qu'on lui a proposé : mêmes articles, mêmes quantités, mêmes prix."}],
+ 3:[{q:"À quoi sert l'accusé de réception ?", o:['Confirmer au client que sa commande est acceptée','Demander au client de payer','Prouver que la marchandise est livrée'], a:0, e:"Il rassure le client et protège Papyrus : la commande est confirmée par écrit."},
+    {q:"Quel numéro cites-tu pour que le client s'y retrouve ?", o:['Le numéro de son bon de commande','Le numéro de notre facture','Notre numéro de TVA'], a:0, e:"On cite toujours la référence du client : le numéro de son bon de commande."}],
+ 4:[{q:"Qu'est-ce qu'on facture ?", o:['Ce qui a été livré et accepté','Ce qui a été commandé','Ce qui était dans le devis'], a:0, e:"Le bon de livraison signé fait foi : on facture ce que le client a reçu et accepté."},
+    {q:"Quantité à facturer = …", o:['quantité livrée – quantité refusée','quantité commandée – quantité livrée','quantité commandée + quantité livrée'], a:0, e:"Ce qui est refusé ou repris n'est pas facturé."}],
+ 5:[{q:"L'échéance d'une facture, c'est…", o:['la date de la facture + le délai de paiement de la fiche client','la date de livraison','la date du devis + 30 jours'], a:0, e:"Le délai de paiement est propre à chaque client : il est sur sa fiche (P6)."},
+    {q:"Le total à payer d'une facture est…", o:['TVA comprise (TVAC)','hors TVA (HTVA)'], a:0, e:"On part des prix HTVA, on ajoute la TVA : le client paie le total TVAC."}]
+};
+const TUTO_CHK = {
+ 0:["J'ai trouvé le code du client dans la fiche P6.","J'ai recopié le code de chaque article du catalogue (P3).","J'ai pris le bon prix : prix pro HTVA pour une école."],
+ 1:["Chaque montant de ligne a sa formule (=quantité*prix).","J'ai vérifié la remise (P6) et les frais de livraison (P7).","Mon e-mail a un objet, le devis en pièce jointe et une signature."],
+ 2:["J'ai mis le cachet « Reçu le ».","J'ai comparé chaque ligne de la commande avec le devis.","J'ai recalculé les montants avec mes formules."],
+ 3:["J'ai cité le numéro du bon de commande du client.","Le montant confirmé est TVA comprise.","Mon e-mail est poli, clair et signé."],
+ 4:["J'ai comparé commandé, livré et refusé pour chaque article.","Quantité à facturer = livrée – refusée.","J'ai rangé le bon de livraison (fiche B7)."],
+ 5:["Le numéro de facture suit le dernier du registre.","Échéance = date de la facture + délai de la fiche client.","Total à payer = total HTVA + TVA."]
+};
+function hintWhere(t){
+  const x=String(t).replace(/<[^>]+>/g,'');
+  const L=[[/\bP6\b|fiche client/i,'Ta farde, partie 6 : les fiches clients.'],[/\bP3\b|catalogue/i,'Ta farde, partie 3 : le catalogue.'],[/\bP7\b|conditions de vente|CGV/i,'Ta farde, partie 7 : les conditions de vente.'],[/\bB1\b/,'Ta farde : la checklist B1 (le devis).'],[/\bB7\b/,'Ta farde : la fiche B7 (classer et archiver).'],[/registre/i,'Le registre, sous le document à gauche.'],[/tampon|cachet/i,'Le tampon, au-dessus du document.'],[/bon de livraison|livrée|refusée/i,'Le bon de livraison, à gauche.'],[/commande/i,'Le bon de commande du client, à gauche.'],[/devis/i,'Ton devis, à gauche.'],[/formule|calcul|\*|additionne|=/i,'Un calcul : écris d\'abord la formule, puis utilise la calculatrice.'],[/\bobjet\b|copie|pièce jointe|\bCc\b/i,'Les règles de l\'e-mail : la fiche client (P6) et la checklist.']];
+  const f=L.find(([r])=>r.test(x)); return f?f[1]:'Le document reçu, à gauche.';
+}
+function buildTutoItems(step){
+  const g=tutoGet(), acc=g.mode!=='lance', items=[];
+  items.push({type:'info', sel:'.mission', t:TUTO_MISSION[step]()+(acc&&step<=1?'<br><small>🤝 Je te montre la 1re ligne d\'articles, ensuite c\'est à toi.</small>':'')});
+  (TUTO_Q[step]||[]).forEach(q=>items.push(Object.assign({type:'quiz'},q)));
+  if(step===2) items.push({type:'do', k:'_stamp', checks:[], sel:'#stamptool', t:'Prends le <b>tampon</b> et glisse-le dans le cadre en pointillés de la commande (ou clique sur le tampon, puis sur le cadre).', mode:'solo'});
+  const F=[], seen=new Set();
+  document.querySelectorAll('#form [data-k]').forEach(el=>{
+    const k=el.dataset.k; if(seen.has(k)) return; seen.add(k);
+    const checks=CHECKS.filter(c=>c.k===k); if(!checks.length) return;
+    const m=k.match(/^(.*?)(\d+)$/); const base=m?m[1]:k, idx=m?+m[2]:null;
+    F.push({k, base, idx, checks, t:tutoText(step,k,base,checks)});
+  });
+  const model = acc && step<=1 ? F.filter(f=>f.idx===0 && !/^cl_/.test(f.k)) : [];
+  if(model.length) items.push({type:'model', fields:model});
+  items.push({type:'free', fields:F.filter(f=>!model.includes(f))});
+  items.push({type:'check', list:TUTO_CHK[step]||[]});
+  items.push({type:'fix', fields:F});
+  items.push({type:'next'});
+  return items;
+}
+function tutoHint(){
+  if(!CO) return; const it=CO.items[CO.i]; if(!it||!it.fields) return;
+  const bad=it.fields.filter(f=>!itemPasses(f)); if(!bad.length) return;
+  const f = (CO.hk && bad.find(b=>b.k===CO.hk)) || bad[0];
+  if(CO.hk!==f.k){ CO.hk=f.k; CO.hf=f; }
+  CO.hlv=CO.hlv||{}; const lv=Math.min((CO.hlv[f.k]||0)+1, TUTO_MAXLV(CO.step)); if(lv===(CO.hlv[f.k]||0)) return;
+  CO.hlv[f.k]=lv; CO.used=(CO.used||0)+1; (CO.ub=CO.ub||{})[f.base]=(CO.ub[f.base]||0)+1;
+  const g=tutoGet(); g.hints=g.hints||{}; g.hints[CO.step]=(g.hints[CO.step]||0)+1; g.hb=g.hb||{}; const lab=(f.checks[0]||{}).label||f.base; g.hb[lab]=(g.hb[lab]||0)+1; tutoSet(g);
+  if(lv===3) fillItem(f);
+  coachPaint(true);
+}
+function tutoCheckAll(){ const b=document.querySelectorAll('#coachBox .cchk input'); const all=[...b].every(x=>x.checked); const go=$('cgo'); if(go) go.disabled=!all; }
+function tutoVerify(){ if(!DOS) return; verify(); const st=DOS.steps[DOS.cur]; if(CO){ CO.hk=null; const i=CO.items.findIndex(x=>x.type===(st.ok?'next':'fix')); if(i>=0){ CO.i=i-1; coachNext(); } } }
+function tutoQuizAns(j){
+  if(!CO) return; const it=CO.items[CO.i]; if(it.type!=='quiz') return;
+  it.ans=j; if(j===it.a) it.ok=true; else (it.bad=it.bad||[]).push(j);
+  coachPaint(false);
+}
+function coachHintBlock(it){
+  const f=CO.hk && it.fields && it.fields.find(x=>x.k===CO.hk); if(!f) return '';
+  if(itemPasses(f) && (CO.hlv[f.k]||0)<3) return `<div class="cok">✅ Bravo, la case « ${esc((f.checks[0]||{}).label||'')} » est juste.</div>`;
+  const lv=CO.hlv[f.k]||0, lab=esc((f.checks[0]||{}).label||'');
+  return `<div class="chint"><b>💡 Indice ${lv}/${TUTO_MAXLV(CO.step)}</b> – case « ${lab} »<br>`+
+    (lv===1?`📍 <b>Où chercher ?</b> ${hintWhere(f.t)}`: lv===2?`🧭 <b>Comment faire ?</b> ${f.t}` : `✍️ Je l'ai rempli pour toi. Regarde bien d'où vient la réponse : ${f.t}`)+`</div>`;
+}
+
 
 /* ---------- Textes de Marc ---------- */
 const P_ = () => esc(prenom()||'');
@@ -3939,7 +4055,7 @@ function coachEls(){
   if(!bb){ bb=document.createElement('div'); bb.id='coachBox'; document.body.appendChild(bb); }
   return {hl, bb};
 }
-function coachStop(){ if(CO&&CO.timer) clearInterval(CO.timer); CO=null; const h=$('coachHL'), b=$('coachBox'); if(h) h.remove(); if(b) b.remove(); document.body.classList.remove('coaching'); }
+function coachStop(){ if(CO&&CO.timer) clearInterval(CO.timer); CO=null; document.body.classList.remove('coachside'); const h=$('coachHL'), b=$('coachBox'); if(h) h.remove(); if(b) b.remove(); document.body.classList.remove('coaching'); }
 function fieldEl(k){ return document.querySelector(`#form [data-k="${k}"]`); }
 function visibleOf(el){
   if(!el) return null;
@@ -3969,7 +4085,7 @@ function fillItem(it){
   el.classList.remove('ko','rev'); el.classList.add('ok');
   if(/^cl_/.test(it.k)) shelfPaintAll();
 }
-function buildTutoItems(step){
+function buildTutoItemsV1(step){   /* ancienne formation pas à pas (v42), gardée pour mémoire */
   const items=[];
   (TUTO_INTRO[step]||[]).forEach(x=>items.push({type:'info', sel:x.sel, t:x.t()}));
   if(step===2) items.push({type:'do', k:'_stamp', checks:[], sel:'#stamptool', t:'Prends le <b>tampon</b> et glisse-le dans le cadre en pointillés de la commande (ou clique sur le tampon, puis sur le cadre). Il imprime « Reçu le » avec la date. Sans cachet, impossible de traiter la commande.', mode:'guided'});
@@ -4000,7 +4116,11 @@ function coachNext(){
   if(!CO) return;
   CO.i++;
   if(CO.i>=CO.items.length){ coachStop(); return; }
-  const it=CO.items[CO.i]; CO.errShown=false; CO.okAt=0;
+  const it=CO.items[CO.i]; CO.errShown=false; CO.okAt=0; CO.hk=null;
+  if(it.type==='model'){ it.fields.forEach(f=>fillItem(f)); }
+  if(it.type==='fix' || it.type==='next' || it.type==='check'){ const st=DOS.steps[DOS.cur];
+    if(it.type==='fix' && st.ok){ return coachNext(); }
+    if(it.type==='next' && st.ok){ tutoProg(CO.step); } }
   if(it.type==='do'){
     CO.lastVal=curVal(it.k);
     if(it.mode==='show' && (!itemPasses(it) || String(curVal(it.k)).trim()==='')) fillItem(it);
@@ -4009,6 +4129,9 @@ function coachNext(){
   coachPaint(true);
 }
 function coachTarget(it){
+  if(it.type==='quiz' || it.type==='check') return null;
+  if(it.type==='free' || it.type==='fix'){ return CO.hk ? visibleOf(fieldEl(CO.hk)) : null; }
+  if(it.type==='model') return visibleOf(fieldEl(it.fields[0].k))?.closest('tr') || visibleOf(fieldEl(it.fields[0].k));
   if(it.type==='verify') return document.querySelector('.work > .actions .b-g');
   if(it.type==='next') return $('btnNext');
   if(it.sel) return document.querySelector(it.sel);
@@ -4022,11 +4145,40 @@ function coachPaint(scroll){
   if(scroll && tg) tg.scrollIntoView({block:'center', behavior:'smooth'});
   const nDo=CO.items.filter(x=>x.type==='do').length, iDo=CO.items.slice(0,CO.i+1).filter(x=>x.type==='do').length;
   const av = `<div class="cav">${avatar3D(Object.assign({id:'coachm', bg:'#dcfce7'}, (ORG.find(m=>m.id==='marc')||{}).p||{}))}</div>`;
-  const head = `<div class="chd">${av}<div><b>Marc Dupont</b><small>${CO.mini?'Nouveau pour toi':'Ton tuteur • étape '+(CO.step+1)+'/6'+(nDo?' • case '+Math.min(iDo,nDo)+'/'+nDo:'')}</small></div>
-    <button class="cmin" onclick="coachMin()" title="Réduire">▁</button></div>`;
+  const head = `<div class="chd">${av}<div><b>Marc Dupont</b><small>${CO.mini?'Nouveau pour toi':'Ton tuteur • étape '+(CO.step+1)+'/6'+(tutoGet().mode==='lance'?' • 🚀 Je me lance':' • 🤝 Accompagne-moi')}</small></div>
+    ${DOS&&DOS.s&&DOS.s.tuto?'<button class="cquit" onclick="tutoQuit()" title="Quitter la formation et revenir au menu">✕ Quitter</button>':''}<button class="cmin" onclick="coachMin()" title="Réduire">▁</button></div>`;
   let body='', btns='';
   const tag = it.mode==='show'?'<span class="ctag show">👀 Je te montre</span>':it.mode==='guided'?'<span class="ctag guided">🤝 On le fait ensemble</span>':it.mode==='solo'?'<span class="ctag solo">💪 À toi</span>':'';
-  if(it.type==='info'){ body=it.t; btns=`<button class="btn b-g" onclick="coachDone()">J'ai compris →</button>`; }
+  const sub = DOS&&DOS.s&&DOS.s.tuto;
+  if(sub && it.type==='quiz'){
+    body=`<b>❓ ${esc(it.q)}</b><div class="cq">${it.o.map((o,j)=>`<button class="${it.ok&&j===it.a?'good':(it.bad||[]).includes(j)?'bad':''}" ${it.ok||(it.bad||[]).includes(j)?'disabled':''} onclick="tutoQuizAns(${j})">${esc(o)}</button>`).join('')}</div>`
+      + (it.ok?`<div class="cok">✅ ${esc(it.e)}</div>`: (it.bad||[]).length?`<div class="cerr">✏️ Pas tout à fait. Réfléchis encore : ${esc(it.e.split(':')[0].split('.')[0])}…</div>`:'');
+    btns = it.ok?`<button class="btn b-g" onclick="coachDone()">Continuer →</button>`:'';
+  }
+  else if(sub && it.type==='model'){ body=`<span class="ctag show">👀 Je te montre</span><br>J'ai rempli la <b>1re ligne d'articles</b> (cases en vert). Regarde d'où vient chaque valeur : le code et les prix sont dans le catalogue (P3). Fais les autres lignes de la même façon.`; btns=`<button class="btn b-g" onclick="coachDone()">À moi →</button>`; }
+  else if(sub && it.type==='free'){
+    const n=it.fields.length, f=it.fields.filter(x=>String(curVal(x.k)).trim()!=='' || itemPasses(x)).length;
+    body=`<span class="ctag solo">💪 À toi</span> Remplis toutes les cases de l'étape. <span class="cmut">(${f}/${n} remplies)</span><br><small>Bloqué(e) ? Demande un indice : Marc te dit d'abord <b>où chercher</b>, puis <b>comment faire</b>${TUTO_MAXLV(CO.step)>2?', puis il le fait avec toi':''}.</small>`+coachHintBlock(it);
+    btns=`<button class="btn b-s" onclick="tutoHint()">💡 Un indice</button><button class="btn b-g" onclick="coachDone()">J'ai fini, je me relis →</button>`;
+  }
+  else if(sub && it.type==='check'){
+    body=`<b>🔍 Relis-toi avant de faire vérifier</b> (la règle des quatre yeux commence par tes propres yeux) :<div class="cchk">${it.list.map((t,j)=>`<label><input type="checkbox" onchange="tutoCheckAll()"> ${esc(t)}</label>`).join('')}</div>`;
+    btns=`<button class="btn b-s" onclick="CO.i=CO.items.findIndex(x=>x.type==='free')-1;coachNext()">← Je corrige encore</button><button class="btn b-g" id="cgo" disabled onclick="tutoVerify()">✔ Je fais vérifier</button>`;
+  }
+  else if(sub && it.type==='fix'){
+    const n=it.fields.filter(x=>!itemPasses(x)).length;
+    body=`<b>Presque !</b> Il reste <b>${n} case${n>1?'s':''} en rouge</b>. Corrige-${n>1?'les':'la'}, puis fais vérifier à nouveau.`+coachHintBlock(it);
+    btns=`<button class="btn b-s" onclick="tutoHint()">💡 Un indice</button><button class="btn b-g" onclick="tutoVerify()">✔ Vérifier à nouveau</button>`;
+  }
+  else if(sub && it.type==='next'){
+    const st=DOS.steps[DOS.cur], u=CO.used||0, top=Object.entries(CO.ub||{}).sort((a,b)=>b[1]-a[1])[0];
+    const lab=top ? ((CHECKS.find(c=>c.k.replace(/\d+$/,'')===top[0])||{}).label||top[0]) : '';
+    body=`🎉 <b>Étape ${CO.step+1} réussie</b> ${st.tries<=1?'du premier coup':'après '+st.tries+' vérifications'}, avec <b>${u} indice${u>1?'s':''}</b>.`+
+      (u===0?'<br>💪 Sans aucune aide : bravo !': top?`<br>🔎 À surveiller : <b>${esc(lab)}</b>.`:'')+
+      `<br><small>Ta progression est enregistrée : tu peux t'arrêter ici et reprendre plus tard.</small>`;
+    btns = CO.step<5 ? `<button class="btn b-g" onclick="nextStep()">Étape suivante →</button>` : `<button class="btn b-g" onclick="nextStep()">🎓 Terminer ma formation</button>`;
+  }
+  else if(it.type==='info'){ body=it.t; btns=`<button class="btn b-g" onclick="coachDone()">J'ai compris →</button>`; }
   else if(it.type==='verify'){ const st=DOS.steps[DOS.cur]; body = st.ok ? 'Parfait !' : `Tout est rempli, ${P_()} ! Clique maintenant sur <b>✔ Vérifier</b> : l'application contrôle ton travail.`; }
   else if(it.type==='next'){ body = CO.step<5 ? `Bravo, étape ${CO.step+1} réussie ! Clique sur <b>Étape suivante →</b>.` : `Bravo, la facture est prête ! Clique sur le bouton bleu pour terminer ta formation.`; }
   else if(it.mode==='show'){ body=`${tag}<br>${it.t}<div class="cfill">✍️ Je l'ai rempli pour toi : regarde la case éclairée.</div>`; btns=`<button class="btn b-g" onclick="coachDone()">J'ai compris →</button>`; }
@@ -4037,8 +4189,10 @@ function coachPaint(scroll){
     if(CO.okAt) body+=`<div class="cok">✅ Bravo !</div>`;
     btns = CO.okAt ? '' : `<button class="btn b-s" onclick="coachShow()">👀 Montre-moi</button>`;
   }
-  bb.innerHTML = head + `<div class="cbody">${body}</div>` + (btns?`<div class="cbtns">${btns}</div>`:'');
-  bb.classList.toggle('min', !!CO.min);
+  const cb=bb.querySelector('.cbody');
+  if(cb && bb.dataset.btns===btns && bb.dataset.it===String(CO.i)) cb.innerHTML=body;   // mise à jour sans recréer les boutons (un clic en cours n'est pas perdu)
+  else { bb.innerHTML = head + `<div class="cbody">${body}</div>` + (btns?`<div class="cbtns">${btns}</div>`:''); bb.dataset.btns=btns; bb.dataset.it=String(CO.i); }
+  bb.classList.toggle('min', !!CO.min); const sd=['free','fix'].includes(it.type) && !!(DOS&&DOS.s&&DOS.s.tuto); bb.classList.toggle('side', sd); document.body.classList.toggle('coachside', sd);
   coachPlace();
 }
 function coachPlace(){
@@ -4064,6 +4218,15 @@ function coachTick(){
   if(!DOS || !$('form')){ coachStop(); return; }
   const it=CO.items[CO.i]; if(!it){ coachStop(); return; }
   coachPlace();
+  if(it.type==='free' || it.type==='fix'){
+    const st=DOS.steps[DOS.cur];
+    if(st.ok){ const i=CO.items.findIndex(x=>x.type==='next'); CO.i=i-1; coachNext(); return; }
+    if(it.type==='free' && st.tries>0){ const i=CO.items.findIndex(x=>x.type==='fix'); CO.i=i-1; coachNext(); return; }
+    const sig=it.fields.map(f=>String(curVal(f.k)).trim()?1:0).join('')+'|'+(CO.hk&&it.fields.some(f=>f.k===CO.hk&&itemPasses(f))?1:0);
+    if(sig!==CO.sig){ CO.sig=sig; coachPaint(false); }
+    return;
+  }
+  if(it.type==='check' && DOS.steps[DOS.cur].ok){ const i=CO.items.findIndex(x=>x.type==='next'); CO.i=i-1; coachNext(); return; }
   if(it.type==='verify'){ if(DOS.steps[DOS.cur].ok){ coachNext(); } return; }
   if(it.type==='next') return;   // nextStep() relance le coach sur l'étape suivante
   if(it.type!=='do' || it.mode==='show' || it.already) return;
@@ -4116,6 +4279,10 @@ function coachOnRender(){
   const items=miniItems(DOS.cur);
   if(items.length) setTimeout(()=>{ if(DOS) coachStart(DOS.cur, items, true); }, 450); else coachStop();
 }
+function tutoQuit(){
+  modalOpen(`<h3>Quitter la formation avec Marc ?</h3><p style="font-size:13.5px">Tu reviens au menu. Ta progression est enregistrée : tu reprendras à l'étape où tu t'es arrêté(e).</p>
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Continuer la formation</button><button class="btn b-w" onclick="modalClose();coachStop();document.body.classList.remove('tutomode');DOS=null;goHome()">✕ Quitter et revenir au menu</button></div>`);
+}
 function tutoFinish(){
   coachStop(); document.body.classList.remove('tutomode');
   const g=tutoGet(); g.done=true; g.date=new Date().toISOString(); tutoSet(g);
@@ -4123,6 +4290,8 @@ function tutoFinish(){
     <div class="badge">🎓</div>
     <h2>Bravo ${P_()}, tu es un stagiaire opérationnel !</h2>
     <p class="lead">Tu as traité ton premier dossier de vente complet : demande de prix, devis, commande, accusé de réception, bon de livraison et facture.</p>
+    ${(()=>{ const g=tutoGet(), h=g.hints||{}, tot=Object.values(h).reduce((a,b)=>a+b,0), top=Object.entries(g.hb||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      return `<p style="font-size:13.5px">💡 Indices demandés : <b>${tot}</b> (${[0,1,2,3,4,5].map(i=>'étape '+(i+1)+' : '+(h[i]||0)).join(' · ')}).${top.length?'<br>🔎 À retravailler en priorité : '+top.map(t=>'<b>'+esc(t[0])+'</b>').join(', ')+'.':' Sans aucun indice : impressionnant !'}</p>`; })()}
     <div class="flow"><span>📧 Demande de prix</span><i>→</i><span>🧾 Devis</span><i>→</i><span>📨 Commande</span><i>→</i><span>✉️ Accusé de réception</span><i>→</i><span>🚚 Bon de livraison</span><i>→</i><span>💶 Facture</span></div>
     <p style="margin-top:10px">Maintenant, ta carte de compétences s'ouvre : on avance une compétence à la fois. Je reste à côté : chaque fois que tu rencontres quelque chose de <b>nouveau</b> (une remise, deux taux de TVA, un escompte…), je viens te l'expliquer.</p>
     <div class="actions" style="margin-top:12px;justify-content:center"><button class="btn b-g" onclick="goCarte()">🗺️ Ouvrir ma carte de compétences</button><button class="btn b-s" onclick="goHome()">🏠 Accueil</button></div></div>`;
@@ -4197,7 +4366,8 @@ function teacherPanel(msg){
   modalOpen(`<h3>🔓 Espace professeur</h3>
    <table class="t" style="font-size:13px;margin:6px 0 10px"><tr><td>Élève</td><td><b>${esc(it.prenom||'—')}</b> ${it.debutant===true?'(débutant)':it.debutant===false?'(a déjà suivi des cours)':''}</td></tr>
     <tr><td>Parcours</td><td>palier <b>${P}</b> – ${PALIERS[P].t} • ${c&&c.res?c.res.length:0} dossier(s) terminé(s)</td></tr>
-    <tr><td>Formation avec Marc</td><td>${g.done?'✅ terminée':'⏳ pas encore faite'}</td></tr>
+    <tr><td>Formation avec Marc</td><td>${g.done?'✅ terminée':g.at?'⏳ en cours (étape '+(g.at+1)+')':'⏳ pas encore faite'}${g.mode?' – mode '+(g.mode==='lance'?'« Je me lance »':'« Accompagne-moi »'):''}</td></tr>
+    <tr><td>Indices demandés à Marc</td><td>${(()=>{ const h=g.hints||{}, tot=Object.values(h).reduce((a,b)=>a+b,0); const top=Object.entries(g.hb||{}).sort((a,b)=>b[1]-a[1]).slice(0,3); return tot?`<b>${tot}</b> (${[0,1,2,3,4,5].map(i=>(i+1)+' : '+(h[i]||0)).join(' · ')})${top.length?'<br><small>Le plus d\'aide sur : '+top.map(t=>esc(t[0])+' ('+t[1]+')').join(', ')+'</small>':''}`:'0'; })()}</td></tr>
     <tr><td>Mini-tutoriels vus</td><td>${(g.seen||[]).length}</td></tr>
     <tr><td>Code de progression</td><td class="mono">${it.prenom?progCode(it.prenom,P):'— (pas de prénom)'}</td></tr>
     <tr><td>Mode UQ2</td><td>${(()=>{ const u=uq2Get(), T=uq2Stars(u), L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1]; return `${L.length} épreuve(s) blanche(s)${l?` • dernière : ${UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(', ')}`:''} • ⭐ ${T.n} étoile(s) bonus / ${T.max}`; })()}</td></tr>
@@ -4206,7 +4376,7 @@ function teacherPanel(msg){
    <label class="pml">Mode défi : placer l'élève au palier
     <select id="tcPal" class="fld">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}" ${i===P?'selected':''}>${i} – ${PALIERS[i].t}</option>`).join('')}</select></label>
    <div class="actions" style="flex-wrap:wrap"><button class="btn b-g" onclick="setPalier(+$('tcPal').value); teacherPanel('Palier appliqué.')">Appliquer le palier</button>
-    <button class="btn b-s" onclick="(()=>{const g=tutoGet(); g.done=!g.done; tutoSet(g); teacherPanel(g.done?'Formation validée.':'Formation à refaire.');})()">${g.done?'Faire refaire la formation':'Valider la formation'}</button>
+    <button class="btn b-s" onclick="(()=>{const g=tutoGet(); g.done=!g.done; if(!g.done){ g.at=0; g.hints={}; g.hb={}; } tutoSet(g); teacherPanel(g.done?'Formation validée.':'Formation à refaire.');})()">${g.done?'Faire refaire la formation':'Valider la formation'}</button>
     <button class="btn b-s" onclick="(()=>{const g=tutoGet(); g.seen=[]; tutoSet(g); teacherPanel('Mini-tutoriels remis à zéro.');})()">Remettre les mini-tutoriels à zéro</button></div>
    ${msg?`<div class="fb good" style="margin:8px 0">✅ ${msg}</div>`:''}
    <div class="actions" style="justify-content:flex-end"><button class="btn b-b" onclick="modalClose(); goHome()">Fermer et revenir à l'accueil</button></div>`);
@@ -6429,7 +6599,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.11';
+const APP_VER='43.13';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){

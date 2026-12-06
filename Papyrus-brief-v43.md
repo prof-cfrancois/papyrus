@@ -202,10 +202,50 @@
 - **Bande-annonce** : « Des écoles. Des administrations. Des entreprises. Des particuliers. »
 - **Correction** : les noms de famille composés s'affichent correctement dans les bulles (« Karim El Amrani »).
 
+### v43.12 – TVA dans l'introduction, fin d'introduction au choix, sortie de la formation (6 décembre 2026)
+- **Cédric François, sur la TVA** (correction demandée par l'enseignant) :
+  - les professionnels paient le prix pro, hors TVA (HTVA) : sur la facture, on ajoute la TVA ;
+  - le total de la facture est donc toujours TVA comprise (TVAC) ;
+  - les particuliers paient le prix magasin, déjà TVA comprise (TVAC).
+- ⚠ **À valider** : la farde (P1, « Sa clientèle », texte de la Séquence 0) contient encore « reçoivent une facture au prix pro (HTVA) ». Elle n'a pas été modifiée, car elle reproduit le document papier mot pour mot.
+- **Fin de l'introduction** : elle ne lance plus de séquence d'apprentissage.
+  - Le bouton principal « 🏠 Aller au menu » mène au menu, où l'élève choisit.
+  - Pour un débutant, un bouton secondaire propose « Commencer tout de suite ma formation avec Marc ».
+- **Formation avec Marc** :
+  - un bouton « ✕ Quitter » est toujours visible dans la bulle de Marc ;
+  - il demande une confirmation, puis ramène au menu ;
+  - la formation recommence au début du dossier.
+
+### v43.13 – Formation avec Marc : « Essaie d'abord, Marc t'aide si tu bloques » (validée le 6 décembre 2026)
+- **Choix du mode** au premier lancement, mémorisé dans `papyrus_tuto.mode` :
+  - « 🤝 Accompagne-moi » : Marc remplit la 1re ligne d'articles aux étapes 1 et 2 ;
+  - « 🚀 Je me lance » : aucun exemple.
+- **Déroulé de chaque étape** :
+  1. mission en une bulle ;
+  2. 2 ou 3 questions de réflexion en un clic (`TUTO_Q`) ; une mauvaise réponse donne une piste, sans la solution ;
+  3. tampon (étape 3) ;
+  4. ligne modèle (mode « Accompagne-moi », étapes 1 et 2) ;
+  5. **travail libre** : l'élève remplit tout ; un bandeau en bas de l'écran affiche le nombre de cases remplies ;
+  6. **relecture** : 3 points à cocher (`TUTO_CHK`) avant « Je fais vérifier » ;
+  7. correction des cases en rouge, si besoin ;
+  8. **bilan** : réussite du premier coup ou nombre de vérifications, indices utilisés, point à surveiller.
+- **Indices à la demande** (bouton 💡), case par case :
+  - niveau 1 : où chercher ;
+  - niveau 2 : comment faire ;
+  - niveau 3 : Marc remplit la case ;
+  - aux étapes 5 et 6, le niveau 3 n'est plus disponible.
+- **Volume** : environ 30 bulles au lieu de 110 ; plus aucune case n'est dictée.
+- **Progression enregistrée par étape** (`papyrus_tuto.at`) : « Reprendre à l'étape X » ou « Recommencer ». « ✕ Quitter » garde la progression.
+- **Indices** (`papyrus_tuto.hints` par étape, `hb` par case) :
+  - visibles dans le bilan d'étape, sur l'écran de fin de formation et dans le panneau enseignant (total, détail par étape, 3 cases les plus aidées) ;
+  - **pas dans la carte de compétences** : la carte mesure la maîtrise (tests), les indices sont une aide d'apprentissage ;
+  - « Faire refaire la formation » remet les indices à zéro.
+- L'ancien parcours pas à pas reste dans le code (`buildTutoItemsV1`), mais il n'est plus utilisé.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.11'` ; `sw.js` : cache `papyrus-v43-11`.
+- `APP_VER = '43.13'` ; `sw.js` : cache `papyrus-v43-13`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
