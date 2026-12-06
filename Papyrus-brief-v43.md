@@ -1,4 +1,4 @@
-# Papyrus – Brief de reprise (v43 : Mode UQ2, 1re livraison)
+# Papyrus – Brief de reprise (v43.2 : Mode UQ2, 1re livraison)
 
 À joindre au premier message d'une nouvelle conversation, avec `index.html` (v43), `sw.js` et le brief « Mode UQ2 » (feuille de route). Il complète les briefs « version A » et v42 : garder les trois.
 
@@ -15,6 +15,27 @@
 - **« Comptant à la livraison » (C12)** : la date d'échéance de la facture est la date de la facture. La réponse « comptant » est aussi acceptée.
 
 ## Ce que contient la v43
+**Ajouté en v43.2 (6 décembre 2026, demande de l'enseignant)**
+- **Fiche client** : ajout du **code client** (ex. C03). C'est une remarque hors grille, affichée dans le détail de la tâche 2.
+- **Traduction en articles du catalogue (tâche 2)** : tableau séparé comme en v42. Chaque ligne reprend ce que l'élève a écrit dans sa fiche de lecture ; il ajoute le code et le prix pro HTVA (`e1.trc`, `e1.trp`).
+- **Devis et recalcul de la commande** : même tableau que le Mode défi (`uq2Quote`) :
+  - colonnes Code, Désignation, Qté, PU HTVA, Formule de calcul, Total HTVA, Réduction (%), Réduction (€), Formule de calcul, Total après réduction, Taux TVA ;
+  - pied de tableau : sous-total, frais de livraison, total HTVA, TVA par taux, total TVAC, avec une case « formule » à côté de chaque montant à calculer.
+  - La remise du devis (critère de la tâche 3) est la somme de la colonne « Réduction (€) ».
+- **Facture** : modèle du Mode défi (`uq2FactTable`) :
+  - description reprise de la commande, Qté, Prix unitaire, Remise (%), TVA, Formule de calcul, Montant HTVA ;
+  - une ligne de frais de port, les remises accordées (€), le sous-total HTVA, la TVA et le total à payer.
+  - Une ligne non facturée reçoit la quantité 0.
+- **La zone de calcul libre est remplacée par les cases « formule »** ; la remarque « tous les calculs sont détaillés » compte les formules écrites (hors grille).
+- La conformité UQ2 est respectée : le cahier des charges fixe les productions et les critères, pas la mise en page ; le brief v43 (5 bis) demande les modèles de la v42.
+
+**Ajouté en v43.1 (6 décembre 2026, demande de l'enseignant)**
+- **E-mail reçu** : il a l'aspect d'un vrai e-mail, comme en v42. Les champs De, À et Cc affichent les adresses complètes, les paragraphes sont aérés.
+- **Message au responsable (enveloppe 2)** : c'est une fenêtre « Nouveau message », comme en v42 : De (stagiaire@papyrus.be), À, Cc, Cci, Objet, corps et Signature. Il n'y a ni pièce jointe ni correcteur (pas d'aide pendant l'épreuve).
+  - L'indicateur de la tâche 4 ne porte que sur le contenu du message.
+  - Destinataire, objet, formules d'appel et de politesse, signature : remarques « hors grille », sans critère ajouté.
+- **Générateur v2 (`UQ2_GEN = 2`)** : jamais une quantité de 1, donc plus de « 1 boîtes ». Les codes créés avec la v43 gardent leur dossier, car chaque épreuve mémorise la version du générateur (`gen`).
+
 - **Farde papier** : P0 (mode d'emploi, « Où trouver quoi ? ») à P8, reproduits tels quels depuis la Séquence 0, P5 et toutes les checklists (A1 à B6) comprises. Pictogrammes des onglets inclus ; l'organigramme reprend le mur de la v42 (identique à l'image de la farde).
   - L'onglet « ➕ Hors farde » contient B7, E1 (e-mail), l'annuaire interne et la réglementation. Il est réservé à la partie 1 et absent du Mode UQ2.
 - **Corrections de la v42** :
@@ -30,7 +51,7 @@
   - entraînement sur une enveloppe, sans chronomètre ;
   - aucune aide ; seules la farde papier et une calculatrice sont disponibles.
 - **Dossiers** :
-  - code `UQ2-XXXX` qui redonne le même dossier (`uq2Gen(code)`, graine fixe, version `UQ2_GEN = 1`) ;
+  - code `UQ2-XXXX` qui redonne le même dossier (`uq2Gen(code, gen)`, graine fixe, version du générateur mémorisée avec chaque épreuve) ;
   - 6 canaux × 3 modèles de rédaction, 3 ordres des informations, 3 formulations par type de question ;
   - 6 types d'écart (quantité, article remplacé, prix, ligne ajoutée, ligne supprimée, date) ;
   - bon de livraison sans réserve, avec manquant, article abîmé ou erreur d'article ;
@@ -57,7 +78,7 @@
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43'` ; `sw.js` : cache `papyrus-v43`.
+- `APP_VER = '43.2'` ; `sw.js` : cache `papyrus-v43-2`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;

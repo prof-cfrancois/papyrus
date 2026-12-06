@@ -707,6 +707,10 @@ footer{text-align:center;color:var(--lt);font-size:11px;padding:10px 14px 20px}
 .uqdet{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:6px 0;background:#fff}.uqdet summary{cursor:pointer}
 .uqchk{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:4px 0 10px;font-size:12.5px}
 body.uq2mode #aide{display:none!important}
+.uqmail .bd p{margin:0 0 10px}.uqmail .bd .sig{margin-top:6px}
+.uqcopy .mailc .uqro{display:block}
+.uqlist{margin:0 0 10px}
+.uqt th .fex{display:block;font-weight:400;font-size:10.5px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -5262,7 +5266,7 @@ function errTable(){
    Cahier des charges UQ2 2026-2027 reproduit tel quel ; données et règles : farde papier (Séquence 0) uniquement.
    ===================================================================== */
 const UQ2_EXAM_DATE = D(2027,1,12);
-const UQ2_KEY = 'papyrus_uq2', UQ2_CFG_KEY = 'papyrus_uq2_cfg', UQ2_GEN = 1;   // UQ2_GEN : version du générateur (un code redonne le même dossier tant qu'elle ne change pas)
+const UQ2_KEY = 'papyrus_uq2', UQ2_CFG_KEY = 'papyrus_uq2_cfg', UQ2_GEN = 2;   // UQ2_GEN : version du générateur (un code redonne le même dossier tant qu'elle ne change pas)
 const UQ2_CLIENTS = ['C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12'];
 const UQ2_CANAUX = {mail:'E-mail du client',tel:'Message téléphonique',note:'Note interne',lettre:'Lettre du client',web:'Formulaire du site www.papyrus.be',comptoir:'Fiche « demande client » (comptoir)'};
 const UQ2_ECARTS = {qty:'quantité modifiée',art:'article remplacé',pu:'prix unitaire différent',add:'ligne ajoutée',suppr:'ligne supprimée',date:'date de livraison modifiée'};
@@ -5310,15 +5314,15 @@ function uq2RandCode(){ let s=''; for(let i=0;i<4;i++) s+=CODE_ABC[Math.floor(Ma
 function uq2NormCode(t){ const m=String(t||'').toUpperCase().replace(/\s/g,'').match(/^(UQ2-?)?([A-Z2-9]{4})$/); return m && [...m[2]].every(ch=>CODE_ABC.includes(ch)) ? 'UQ2-'+m[2] : null; }
 
 /* Génération : le dossier dépend UNIQUEMENT de son code (graine fixe). */
-function uq2Gen(code){ return withSeed(strSeed('uq2|'+UQ2_GEN+'|'+code), ()=>{ for(let t=0;t<300;t++){ const s=uq2GenOnce(code); if(s) return s; } return null; }); }
-function uq2GenOnce(code){
+function uq2Gen(code, gen){ gen=gen||UQ2_GEN; return withSeed(strSeed('uq2|'+gen+'|'+code), ()=>{ for(let t=0;t<300;t++){ const s=uq2GenOnce(code, gen); if(s) return s; } return null; }); }
+function uq2GenOnce(code, gen){
   const cid = pick(UQ2_CLIENTS), c = CLIENTS[cid], contact = pick(UQ2_CONTACTS[cid]);
   const canal = pick(Object.keys(UQ2_CANAUX));
   const n = pick([2,3,4,4,4,4,5,6]);
   let pool = UQ2_POOL(c); if(chance(0.8)) pool = pool.filter(x=>CAT[x].t===4);   // dictionnaires (6 %) : rarement
   const codes = shuffle(pool).slice(0,n); if(codes.length<n) return null;
   const sous = chance(0.5);                                    // total du devis sous le seuil de 150 € HTVA environ une fois sur deux
-  const qOf = code => { const [a,b]=QTY[code]||[2,10]; let q=Math.max(2,rnd(a,b)); if(sous) q=Math.max(1,Math.round(q*pick([0.2,0.3,0.4]))); return q; };
+  const qOf = code => { const [a,b]=QTY[code]||[2,10]; let q=Math.max(2,rnd(a,b)); if(sous) q=Math.max(gen>=2?2:1,Math.round(q*pick([0.2,0.3,0.4]))); return q; };   // v2 : jamais une seule pièce
   const req = codes.map(code=>({code, qty:qOf(code), w:pick(WORDS[code])}));
   const mode = chance(0.15) ? 'retrait' : 'livraison';
   const question = pick(Object.keys(UQ2_QD).filter(q=>mode==='livraison'||q!=='delai')), qi = rnd(0,2);   // pas de question sur le délai de livraison pour un retrait
@@ -5361,7 +5365,7 @@ function uq2GenOnce(code){
   if([dDemande,dDevis,dBC,dLivDem,dLivBC,dFact].some(d=>isWE(d)||isFerie(d))) return null;
   const bcNo = cid==='C04'?'UMONS-BC-'+rnd(1200,4800) : cid==='C05'?'HEH/'+rnd(300,900) : c.ass ? 'CMD-'+rnd(100,999) : dBC.getUTCFullYear()+'/'+String(rnd(90,240)).padStart(3,'0');
   const s = {
-    id:code, uq2:true, code, gen:UQ2_GEN, titre:`Épreuve blanche ${code} – ${cid} ${c.nom}`, niveau:'Mode UQ2', level:0, cid, part:false, web:null, contact, canal,
+    id:code, uq2:true, code, gen, titre:`Épreuve blanche ${code} – ${cid} ${c.nom}`, niveau:'Mode UQ2', level:0, cid, part:false, web:null, contact, canal,
     from:`${contact.nom} <${c.mail}>`, signer:contact.nom, signerF:`${contact.fn.charAt(0).toUpperCase()+contact.fn.slice(1)} — ${c.nom}`,
     dDemande, heure:String(rnd(8,16)).padStart(2,'0')+' h '+String(rnd(0,59)).padStart(2,'0'), req, hc:null, mode, dLivDem, question, qi, qText:UQ2_QD[question][qi], alt:null,
     V:Array.from({length:8},()=>rnd(0,999)), taker:pick(['Nadia Mertens','Marc Dupont']), auteur:pick(['karim','karim','cedric']), boss:null, devisLast, dDevis,
@@ -5431,7 +5435,7 @@ function uq2QInd(s, S){ return UQ2_QI[s.question][s.qi||0].replace('{S}',S); }
 function uq2ItemsProse(s){ const a=uq2Items(s); return listFr(a.map((t,i)=>i===0?t:t)); }
 function uq2DemDoc(s){
   const c=CLIENTS[s.cid], P=s.contact, S=P.nom, Sf=`${P.nom}, ${P.fn}`;
-  const items = uq2Items(s), list = items.map((t,i)=>`<div>– ${esc(t)}${i<items.length-1?' ;':'.'}</div>`).join('');
+  const items = uq2Items(s), list = `<div class="uqlist">${items.map((t,i)=>`<div>– ${esc(t)}${i<items.length-1?' ;':'.'}</div>`).join('')}</div>`;
   const q = s.qText, liv = uq2LivTxt(s,'nous');
   const nous = c.ecole ? 'notre établissement' : 'notre société';
   const parts = { // trois ordres possibles des informations
@@ -5444,9 +5448,9 @@ function uq2DemDoc(s){
   switch(s.canal){
     case 'mail': {
       const subj = pick3(s,['Demande de prix','Demande d\'offre – fournitures','Devis souhaité']);
-      return `<div class="mail"><div class="bar"><span class="dot" style="background:#ee6a5f"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#62c554"></span>&nbsp; Messagerie Papyrus</div>
+      return `<div class="mail uqmail"><div class="bar"><span class="dot" style="background:#ee6a5f"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#62c554"></span>&nbsp; Messagerie Papyrus</div>
        <div class="bd"><div class="subj">${esc(subj)}</div>
-       <div class="meta"><span>De :</span><span><b>${esc(S)}</b> &lt;${esc(c.mail)}&gt;</span><span>À :</span><span><span class="chip">info@papyrus.be</span></span><span>Cc :</span><span><span class="chip">Karim El Amrani</span> <span class="chip">Marc Dupont</span></span><span>Date :</span><span>${longD(s.dDemande)}, ${s.heure}</span></div>
+       <div class="meta"><span>De :</span><span><b>${esc(S)}</b> &lt;${esc(c.mail)}&gt;</span><span>À :</span><span><span class="chip">Papyrus SRL &lt;info@papyrus.be&gt;</span></span><span>Cc :</span><span><span class="chip">Karim El Amrani &lt;k.elamrani@papyrus.be&gt;</span> <span class="chip">Marc Dupont &lt;m.dupont@papyrus.be&gt;</span></span><span>Date :</span><span>${longD(s.dDemande)}, ${s.heure}</span></div>
        <p>Madame, Monsieur,</p>${body}<p>${pick3(s,['Nous vous remercions d\'avance pour votre réponse.','Dans l\'attente de votre offre, nous vous adressons nos salutations distinguées.','D\'avance, merci.'])}</p>
        <div class="sig"><b>${esc(S)}</b><br>${esc(P.fn.charAt(0).toUpperCase()+P.fn.slice(1))} — ${esc(c.nom)}<br><span style="color:#6b7280">${esc(c.adr)}, ${esc(c.loc)} • ${esc(c.tel)}</span></div></div></div>`;
     }
@@ -5548,11 +5552,12 @@ const uqm0 = (A,k) => { const v=uqm(A,k); return isNaN(v)?0:v; };
 const near2 = (a,b) => !isNaN(a) && !isNaN(b) && Math.abs(a-b)<0.0051;
 const inSet = (v, arr) => arr.some(e=>near2(v,e));
 const has = (t, re) => re.test(norm(t));
-function uqRows(A, P, N){
+function uqRows(A, P, N, codes){
   const R=[];
   for(let i=0;i<N;i++){
-    const code=uqv(A,P+'c'+i).replace(/\s/g,''), q=parseInt(uqv(A,P+'q'+i).replace(/\s/g,''),10), pu=uqm(A,P+'p'+i), m=uqm(A,P+'m'+i), rp=uqm(A,P+'rp'+i), re=uqm(A,P+'re'+i), n=uqm(A,P+'n'+i);
-    if(!code && isNaN(q) && isNaN(m) && isNaN(n)) continue;
+    const code=codes?codes[i]:uqv(A,P+'c'+i).replace(/\s/g,''), q=parseInt(uqv(A,P+'q'+i).replace(/\s/g,''),10), pu=uqm(A,P+'p'+i), m=uqm(A,P+'m'+i), rp=uqm(A,P+'rp'+i), re=uqm(A,P+'re'+i), n=uqm(A,P+'n'+i);
+    if(codes){ if(isNaN(q)||q===0) continue; const g=!isNaN(pu)?r2(q*pu):NaN; R.push({i, code, q, pu, g, rp, re:(!isNaN(g)&&!isNaN(m))?r2(g-m):NaN, net:m}); continue; }   // facture : « Montant HTVA » = montant après remise
+    if(!(code||'') && isNaN(q) && isNaN(m) && isNaN(n)) continue;
     const g = !isNaN(m) ? m : (!isNaN(q)&&!isNaN(pu) ? r2(q*pu) : NaN);
     const net = !isNaN(n) ? n : (!isNaN(g) ? r2(g-(isNaN(re)?0:re)) : NaN);
     R.push({i, code, q, pu, g, rp, re, net});
@@ -5562,9 +5567,9 @@ function uqRows(A, P, N){
 /* Pied d'un document chiffré, corrigé avec la règle de l'erreur non reportée :
    un montant est correct s'il est juste, OU s'il est calculé correctement à partir des montants de l'élève lui-même. */
 function uqCalc(A, P, N, s, sol, opt={}){
-  const R = uqRows(A,P,N), sum=k=>r2(R.reduce((a,r)=>a+(isNaN(r[k])?0:r[k]),0));
+  const R = uqRows(A,P,N,opt.codes), sum=k=>r2(R.reduce((a,r)=>a+(isNaN(r[k])?0:r[k]),0));
   const G=sum('g'), NET=sum('net');
-  const trem = uqm0(A,P+'trem'), mht = isNaN(uqm(A,P+'mht')) ? NET : uqm(A,P+'mht'), port = uqm0(A,P+'port'), htva = uqm(A,P+'htva'), ttc = uqm(A,P+'ttc');
+  const tremF = uqm(A,P+'trem'), trem = isNaN(tremF) ? (opt.codes?0:sum('re')) : tremF, mht = isNaN(uqm(A,P+'mht')) ? NET : uqm(A,P+'mht'), port = uqm0(A,P+'port'), htva = uqm(A,P+'htva'), ttc = uqm(A,P+'ttc');
   const TV=[1,2].map(j=>({tp:uqm(A,P+'tp'+j), tb:uqm(A,P+'tb'+j), tv:uqm(A,P+'tv'+j)})).filter(l=>!isNaN(l.tv)||!isNaN(l.tb));
   const tvaS = r2(TV.reduce((a,l)=>a+(isNaN(l.tv)?0:l.tv),0));
   // remise attendue à partir des lignes de l'élève (même règle de la fiche client)
@@ -5622,10 +5627,11 @@ function uq2Grade(s, A, envs){
     const ck = norm(c.cond.split(',')[0]);
     const condOk = cond.includes(ck);
     const k=[stvOk,remOk,condOk].filter(Boolean).length;
-    out.i5={ok:k===3, det:[['Statut TVA',stvOk,uqv(A,'e1.stv'),c.statut+(c.ass?' – '+c.tva:'')],['Remise',remOk,uqv(A,'e1.rem'),s.cid==='C03'?'5 % dès 250 € HTVA':'aucune remise'],['Conditions de paiement',condOk,uqv(A,'e1.cond'),c.cond]], score:`${k}/3`};
+    const cc=norm(uqv(A,'e1.ccode')).match(/^c0?(\d{1,2})$/), ccOk=!!cc && +cc[1]===+s.cid.slice(1);
+    out.i5={ok:k===3, det:[['(hors grille) Code client',ccOk,uqv(A,'e1.ccode'),s.cid],['Statut TVA',stvOk,uqv(A,'e1.stv'),c.statut+(c.ass?' – '+c.tva:'')],['Remise',remOk,uqv(A,'e1.rem'),s.cid==='C03'?'5 % dès 250 € HTVA':'aucune remise'],['Conditions de paiement',condOk,uqv(A,'e1.cond'),c.cond]], score:`${k}/3`};
   }
   if(want('i6')){
-    const R=uqRows(A,'e1.',7); let k=0; const det=[];
+    const R=[...Array(6).keys()].map(i=>({code:uqv(A,'e1.trc'+i).replace(/\s/g,''), pu:uqm(A,'e1.trp'+i)})).filter(r=>r.code); let k=0; const det=[];
     s.req.forEach(r=>{ const row=R.find(x=>x.code===r.code); const ok=!!row && near2(row.pu, CAT[r.code].p); if(ok) k++; det.push([`« ${r.w} »`, ok, row?`${row.code} – ${isNaN(row.pu)?'?':num2(row.pu)} €`:'—', `${r.code} – ${num2(CAT[r.code].p)} €`]); });
     const need=uq2Seuil(n,[3,4]);
     out.i6={ok:k>=need, det, score:`${k}/${n} (exigé : ${need})`};
@@ -5652,7 +5658,12 @@ function uq2Grade(s, A, envs){
       const what = UQ2_ECRE[e.t].test(msg); return [e, who&&what]; });
     const suite = /(contact|telephon|appel|confirm|verifi|demand|propos|accept|accord|valid|rappel|prevenir|previen|ecrire)/.test(msg);
     const ok = named.every(v=>v[1]) && suite && msg.length>10;
-    out.i8={ok, det:named.map(([e,o])=>[`Écart nommé : ${uq2EcLab(e)}`, o, '', 'article (code ou désignation) + nature de l\'écart']).concat([['Suite proposée',suite,'','ex. : contacter le client pour confirmer']]), score: ok?'complet':'incomplet'};
+    const raw=uqv(A,'e2.msg'), to=norm(uqv(A,'e2.to')), ob=uqv(A,'e2.obj'), sg=uqv(A,'e2.sig');
+    const form=[['(hors grille) À : Marc Dupont', /(dupont|marc)/.test(to), uqv(A,'e2.to'), 'm.dupont@papyrus.be'],
+      ['(hors grille) Objet court et précis', ob.length>=8, ob, 'ex. : Écarts sur le bon de commande n° …'],
+      ['(hors grille) Formule d\'appel et formule de politesse', /(monsieur|madame|bonjour)/i.test(raw) && /(cordialement|salutations|bien à vous|merci)/i.test(raw), '', 'Monsieur Dupont, … Bien cordialement,'],
+      ['(hors grille) Signature', sg.length>=5, sg, 'Prénom Nom – Stagiaire, service Administration & comptabilité – Papyrus SRL']];
+    out.i8={ok, det:named.map(([e,o])=>[`Écart nommé : ${uq2EcLab(e)}`, o, '', 'article (code ou désignation) + nature de l\'écart']).concat([['Suite proposée',suite,'','ex. : contacter le client pour confirmer']]).concat(form), score: ok?'complet':'incomplet'};
   }
   if(want('i11')){
     const C=uqCalc(A,'e2.',8,s,x.cmd);
@@ -5675,7 +5686,7 @@ function uq2Grade(s, A, envs){
     out.i9={ok:k===s.bc.lines.length, det, score:`${k}/${s.bc.lines.length}`};
   }
   if(want('i12')){
-    const C=uqCalc(A,'e3.',8,s,x.fac);
+    const C=uqCalc(A,'e3.',s.bc.lines.length,s,x.fac,{codes:s.bc.lines.map(l=>l.code)});
     const eTxt=uqv(A,'e3.ech'), eD=parseD(eTxt);
     const eOk = (!!eD && fmtD(eD)===fmtD(x.echeance)) || (/comptant/.test(c.cond) && /comptant/.test(norm(eTxt)));
     const L=[['Remise',C.rem],['Total HTVA',C.htva],['TVA',C.tva],['Total TVAC',C.ttc]];
@@ -5710,20 +5721,23 @@ function uq2Model(s){
   A['e1.livl']= s.mode==='retrait' ? 'Retrait au magasin' : 'Livraison '+c.l3;
   A['e1.livd']=isoD(s.dLivDem); A['e1.q']=s.qText;
   A['e1.stv']=c.ass?`Assujetti – ${c.tva}`:'Non assujetti (enseignement exempté – art. 44 CTVA)'; A['e1.rem']=s.cid==='C03'?'5 % dès 250 € HTVA':'Aucune'; A['e1.cond']=c.cond;
+  A['e1.ccode']=s.cid; s.req.forEach((r,i)=>{ A['e1.trc'+i]=r.code; A['e1.trp'+i]=num2(CAT[r.code].p); });
   A['e1.dno']=x.devisNo; A['e1.dval']=isoD(x.validite); A['e1.ddel']='2 jours ouvrables';
-  const fill=(P,d)=>{ d.rows.forEach((r,i)=>{ A[P+'c'+i]=r.code; A[P+'q'+i]=String(r.qty); A[P+'p'+i]=num2(r.pu); A[P+'m'+i]=num2(r.gross); A[P+'rp'+i]=r.rate?num2(r.rate*100):'0'; A[P+'re'+i]=num2(r.remB); A[P+'n'+i]=num2(r.netB); A[P+'tx'+i]=String(r.t); });
-    A[P+'trem']=num2(d.B.rem); A[P+'mht']=num2(d.B.mht); A[P+'port']=num2(d.port); A[P+'htva']=num2(d.B.sub);
-    let j=1; if(d.B.base21>0){ A[P+'tp'+j]='21'; A[P+'tb'+j]=num2(d.B.base21); A[P+'tv'+j]=num2(d.B.tva21); j++; } if(d.has6){ A[P+'tp'+j]='6'; A[P+'tb'+j]=num2(d.B.base6); A[P+'tv'+j]=num2(d.B.tva6); }
-    A[P+'ttc']=num2(d.B.ttc); };
-  fill('e1.',x.dev); fill('e2.',x.cmd); fill('e3.',x.fac);
-  A['e1.calc']=x.dev.rows.map(r=>`${r.qty} × ${num2(r.pu)} = ${num2(r.gross)}`+(r.rate?` ; ${num2(r.gross)} × ${num2(r.rate*100)} % = ${num2(r.remB)}`:'')).join('\n')+`\nTVA : ${num2(x.dev.B.base21)} × 21 % = ${num2(x.dev.B.tva21)}\nTotal TVAC : ${num2(x.dev.B.sub)} + ${num2(r2(x.dev.B.tva21+x.dev.B.tva6))} = ${num2(x.dev.B.ttc)}`;
+  const foot=(P,d)=>{ A[P+'port']=num2(d.port); A[P+'htva']=num2(d.B.sub); A[P+'fhtva']=`${num2(d.B.mht)} + ${num2(d.port)}`;
+    let j=1; if(d.B.base21>0){ A[P+'tp'+j]='21'; A[P+'tb'+j]=num2(d.B.base21); A[P+'tv'+j]=num2(d.B.tva21); A[P+'ftv'+j]=`${num2(d.B.base21)} × 21 %`; j++; } if(d.has6){ A[P+'tp'+j]='6'; A[P+'tb'+j]=num2(d.B.base6); A[P+'tv'+j]=num2(d.B.tva6); A[P+'ftv'+j]=`${num2(d.B.base6)} × 6 %`; }
+    A[P+'ttc']=num2(d.B.ttc); A[P+'fttc']=`${num2(d.B.sub)} + ${num2(r2(d.B.tva21+d.B.tva6))}`; };
+  const fill=(P,d)=>{ d.rows.forEach((r,i)=>{ A[P+'c'+i]=r.code; A[P+'d'+i]=short(r.code); A[P+'q'+i]=String(r.qty); A[P+'p'+i]=num2(r.pu); A[P+'f1_'+i]=`${r.qty} × ${num2(r.pu)}`; A[P+'m'+i]=num2(r.gross); A[P+'rp'+i]=r.rate?num2(r.rate*100):'0'; A[P+'re'+i]=num2(r.remB); if(r.rate) A[P+'f2_'+i]=`${num2(r.gross)} − ${num2(r.remB)}`; A[P+'n'+i]=num2(r.netB); A[P+'tx'+i]=String(r.t); });
+    A[P+'mht']=num2(d.B.mht); A[P+'fmht']=d.rows.map(r=>num2(r.netB)).join(' + '); foot(P,d); };
+  fill('e1.',x.dev); fill('e2.',x.cmd);
+  const F=x.fac; s.bc.lines.forEach((l,i)=>{ const r=F.rows.find(r=>r.code===l.code); if(!r){ A['e3.q'+i]='0'; return; } A['e3.q'+i]=String(r.qty); A['e3.p'+i]=num2(r.pu); A['e3.rp'+i]=r.rate?num2(r.rate*100):'0'; A['e3.f'+i]=`${r.qty} × ${num2(r.pu)}`+(r.rate?` − ${num2(r.remB)}`:''); A['e3.m'+i]=num2(r.netB); A['e3.tx'+i]=String(r.t); });
+  A['e3.trem']=num2(F.B.rem); foot('e3.',F); A['e3.fhtva']=F.rows.map(r=>num2(r.netB)).concat(F.port?[num2(F.port)]:[]).join(' + ');
   uq2CtlLines(s).forEach((L,i)=>{ A['e2.st'+i]=L.e?'e':'i'; A['e2.na'+i]=L.e?L.exp:''; });
-  A['e2.msg']=`Monsieur Dupont,\nEn contrôlant le bon de commande n° ${s.bc.no} avec notre devis ${x.devisNo}, j'ai relevé ${s.ecarts.length>1?'les écarts suivants':'l\'écart suivant'} : ${s.ecarts.map(uq2EcLab).join(' ; ')}.\nJe vous propose de contacter le client pour confirmer sa commande avant de l'accepter (aux prix du devis).\n[Prénom]`;
+  A['e2.to']='m.dupont@papyrus.be'; A['e2.cc']=''; A['e2.cci']=''; A['e2.obj']=`Écart${s.ecarts.length>1?'s':''} sur le bon de commande n° ${s.bc.no} (devis ${x.devisNo})`;
+  A['e2.msg']=`Monsieur Dupont,\n\nEn contrôlant le bon de commande n° ${s.bc.no} de ${c.nom} avec notre devis ${x.devisNo}, j'ai relevé ${s.ecarts.length>1?'les écarts suivants':'l\'écart suivant'} : ${s.ecarts.map(uq2EcLab).join(' ; ')}.\nJe vous propose de contacter le client pour confirmer sa commande avant de l'accepter (aux prix du devis).\n\nBien cordialement,`;
+  A['e2.sig']='[Prénom Nom] – Stagiaire, service Administration & comptabilité – Papyrus SRL';
   A['e2.prep']='Enzo Russo (magasinier-livreur)'; A['e2.val']='Sophie Lambert (cheffe magasinière)'; A['e2.reg']='Le registre des commandes clients'; A['e2.farde']='La farde « Commandes clients en cours »';
-  A['e2.calc']=`Nouveau total : ${num2(x.cmd.B.sub)} + ${num2(r2(x.cmd.B.tva21+x.cmd.B.tva6))} = ${num2(x.cmd.B.ttc)}`;
   s.bc.lines.forEach((l,i)=>{ A['e3.qc'+i]=String(l.qty); A['e3.ql'+i]=String(s.bl.livr[l.code]??l.qty); A['e3.qf'+i]=String(x.fq(l)); });
   A['e3.no']=s.fact.no; A['e3.ech']=fmtD(x.echeance)+(/comptant/.test(c.cond)?' (comptant)':''); A['e3.ref']=s.bc.no; A['e3.orig']=x.devisNo;
-  A['e3.calc']=`Total TVAC : ${num2(x.fac.B.sub)} + ${num2(r2(x.fac.B.tva21+x.fac.B.tva6))} = ${num2(x.fac.B.ttc)}`;
   return A;
 }
 /* Décision par compétence : au moins 2 indicateurs acquis sur 3 */
@@ -5783,12 +5797,12 @@ function uq2Start(mode, env, code){
   const st=uq2Get();
   let s, f;
   if(code){ s=uq2Gen(code); f=uq2Feat(s); } else { const P=uq2Pick(st.hist, uq2Cfg()); code=P.code; s=P.s; f=P.f; }
-  st.cur={code, mode, env:env||null, t0:uq2Now(), step:mode==='train'?env:1, sub:{}, auto:{}, ans:{}, done:false, f};
+  st.cur={code, gen:UQ2_GEN, mode, env:env||null, t0:uq2Now(), step:mode==='train'?env:1, sub:{}, auto:{}, ans:{}, done:false, f};
   uq2Set(st); uq2Open();
 }
 function uq2Open(){
   const st=uq2Get(), cur=st.cur; if(!cur) return uq2Home();
-  UQ.s=uq2Gen(cur.code); UQ.x=solve(UQ.s);
+  UQ.s=uq2Gen(cur.code, cur.gen||1); UQ.x=solve(UQ.s);
   FARDE_PAPER=true; document.body.classList.add('uq2mode');
   if(cur.done) return uq2Finish();
   if(uq2Catchup()) return;
@@ -5819,47 +5833,74 @@ const UDt = k => UQR.ro ? `<span class="uqro mono">${(()=>{ const d=parseD(UQR.A
 const USel = (k, opts) => UQR.ro ? `<span class="uqro">${esc((opts.find(o=>o[0]===UQR.A[k])||['',''])[1])||'&nbsp;'}</span>` : `<select class="fld" data-u="${k}"><option value="">—</option>${opts.map(([v,t])=>`<option value="${v}" ${UQR.A[k]===v?'selected':''}>${t}</option>`).join('')}</select>`;
 const UTx = (k, ph, rows=4) => UQR.ro ? `<div class="uqro uqrot">${esc(UQR.A[k]||'')||'&nbsp;'}</div>` : `<textarea class="fld" data-u="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(UQR.A[k]||'')}</textarea>`;
 const UTVA=[['21','21'],['12','12'],['6','6'],['0','0']];
-function uq2Table(P, N, title){
-  const rows=[...Array(N).keys()].map(i=>`<tr><td>${UI(P+'c'+i,'','mono','64px')}</td><td>${UI(P+'q'+i,'','num','60px')}</td><td>${UI(P+'p'+i,'','money','76px')}</td><td>${UI(P+'m'+i,'','money','86px')}</td><td>${UI(P+'rp'+i,'','num','50px')}</td><td>${UI(P+'re'+i,'','money','76px')}</td><td>${UI(P+'n'+i,'','money','86px')}</td><td>${USel(P+'tx'+i,UTVA)}</td></tr>`).join('');
-  const ft=(l,f)=>`<tr class="ft"><td colspan="6" class="ftl">${l}</td><td>${f}</td><td></td></tr>`;
-  return `<div class="tscroll"><table class="f uqt"><tr><th>Code</th><th>Qté</th><th>PU HTVA (€)</th><th>Montant HTVA (€)</th><th>Remise (%)</th><th>Remise (€)</th><th>Montant net HTVA (€)</th><th>TVA (%)</th></tr>${rows}
-   ${ft('Total des remises',UI(P+'trem','','money','86px'))}
-   ${ft('Sous-total des marchandises HTVA (après remises)',UI(P+'mht','','money','86px'))}
-   ${ft('Frais de port (CGV, art. 5)',UI(P+'port','','money','86px'))}
-   ${ft('<b>TOTAL HTVA</b>',UI(P+'htva','','money','86px'))}
-   ${[1,2].map(j=>ft(`TVA à ${UI(P+'tp'+j,'%','num','44px')} % sur une base de ${UI(P+'tb'+j,'','money','86px')} €`,UI(P+'tv'+j,'','money','86px'))).join('')}
-   ${ft('<b>TOTAL TVAC</b>',UI(P+'ttc','','money','86px'))}</table></div>
-   <div class="hint2">Une ligne par article. Récapitulatif TVA : une ligne par taux présent (la seconde reste vide s'il n'y a qu'un taux).</div>`;
+const UF = k => UI(k,'en chiffres…','mono','118px');
+const uqFt = (span, lab, f, m, after=1, cls='') => `<tr class="ft ${cls}"><td colspan="${span}" class="ftl">${lab}</td><td>${f}</td><td>${m}</td>${after?`<td colspan="${after}"></td>`:''}</tr>`;
+/* Devis et commande confirmée : tableau du Mode défi (formule à côté de chaque montant à calculer) */
+function uq2Quote(P, N, du){
+  const rows=[...Array(N).keys()].map(i=>`<tr><td>${UI(P+'c'+i,'','mono','58px')}</td><td>${UI(P+'d'+i,'','','150px')}</td><td>${UI(P+'q'+i,'','num','50px')}</td><td>${UI(P+'p'+i,'','money','68px')}</td>
+    <td>${UF(P+'f1_'+i)}</td><td>${UI(P+'m'+i,'','money','80px')}</td><td>${UI(P+'rp'+i,'0','num','46px')}</td><td>${UI(P+'re'+i,'','money','70px')}</td><td>${UF(P+'f2_'+i)}</td><td>${UI(P+'n'+i,'','money','80px')}</td><td>${USel(P+'tx'+i,UTVA)}</td></tr>`).join('');
+  const M=k=>UI(P+k,'','money','80px');
+  return `<div class="tscroll"><table class="f devis uqt"><tr><th>Code</th><th>Désignation</th><th class="r">Qté</th><th class="r">PU HTVA (€)</th><th>Formule de calcul<span class="fex">en chiffres<br>ex. : 25 × 4,10</span></th><th>Total HTVA (€)</th><th>Réduction (%)</th><th>Réduction (€)</th><th>Formule de calcul<span class="fex">en chiffres<br>ex. : 102,50 − 10,25</span></th><th>Total HTVA après réduction (€)</th><th>Taux TVA</th></tr>${rows}
+   ${uqFt(8,'Sous-total des marchandises HTVA (après réductions)',UF(P+'fmht'),M('mht'),1,'first')}
+   ${uqFt(8,'Frais de livraison non consignés (CGV, art. 5)','',M('port'))}
+   ${uqFt(8,`<b>TOTAL HTVA ${du}</b>`,UF(P+'fhtva'),M('htva'),1,'big')}
+   ${[1,2].map(j=>uqFt(8,`TVA à ${UI(P+'tp'+j,'%','num','44px')} % sur une base HTVA de ${UI(P+'tb'+j,'','money','80px')} €`,UF(P+'ftv'+j),M('tv'+j),1,'tva')).join('')}
+   ${uqFt(8,`<b>TOTAL TVAC ${du}</b>`,UF(P+'fttc'),M('ttc'),1,'big')}</table></div>
+   <div class="hint2" style="text-align:right">Écris la <b>formule</b> en chiffres, puis le résultat arrondi à 2 décimales. Récapitulatif TVA : une ligne par taux présent ; une ligne sans objet reste vide.</div>`;
+}
+/* Facture : modèle du Mode défi (description, qté, prix, remise, TVA, montant) + formule de calcul */
+function uq2FactTable(s){
+  const P='e3.', M=k=>UI(P+k,'','money','86px');
+  const rows=s.bc.lines.map((l,i)=>`<tr><td style="min-width:150px">[${l.code}] ${esc(CAT[l.code].d)}</td><td>${UI(P+'q'+i,'','num','56px')}</td><td>${UI(P+'p'+i,'','money','70px')}</td><td>${UI(P+'rp'+i,'0','num','46px')}</td><td>${USel(P+'tx'+i,UTVA)}</td><td>${UI(P+'f'+i,'en chiffres…','mono','170px')}</td><td>${M('m'+i)}</td></tr>`).join('');
+  return `<div class="tscroll"><table class="f uqt"><tr><th>Description</th><th>Qté</th><th>Prix unit. HTVA (€)</th><th>Remise (%)</th><th>TVA</th><th>Formule de calcul<span class="fex">ex. : 30 × 5,45 − 16,35</span></th><th>Montant HTVA (€)</th></tr>${rows}
+   <tr><td>Frais de port (CGV, art. 5)</td><td colspan="5" class="hint2">s'il y en a</td><td>${M('port')}</td></tr>
+   ${uqFt(5,'Remises accordées (total en €)','',M('trem'),0)}
+   ${uqFt(5,'<b>Sous-total HTVA</b>',UF(P+'fhtva'),M('htva'),0,'big')}
+   ${[1,2].map(j=>uqFt(5,`TVA à ${UI(P+'tp'+j,'%','num','44px')} % sur une base de ${UI(P+'tb'+j,'','money','80px')} €`,UF(P+'ftv'+j),M('tv'+j),0,'tva')).join('')}
+   ${uqFt(5,'<b>TOTAL À PAYER (TVAC)</b>',UF(P+'fttc'),M('ttc'),0,'big')}</table></div>
+   <div class="hint2" style="text-align:right">On ne facture que ce qui a été livré et accepté (règle des trois documents) : une ligne non facturée reçoit la quantité 0.</div>`;
+}
+function uq2MailForm(P){
+  const r=(lab,inner)=>`<div class="mrow"><label>${lab}</label><div>${inner}</div></div>`;
+  return `<div class="mailc"><div class="mch"><span class="dot" style="background:#ee6a5f"></span><span class="dot" style="background:#f5be4f"></span><span class="dot" style="background:#62c554"></span> &nbsp;✉️ Nouveau message</div>
+   <div class="mrow"><label>De</label><div class="mro">Stagiaire – Administration &amp; comptabilité – Papyrus SRL &lt;stagiaire@papyrus.be&gt;</div></div>
+   ${r('À',UI(P+'to','destinataire','','100%'))}${r('Cc',UI(P+'cc','copie à…','','100%'))}${r('Cci',UI(P+'cci','copie cachée…','','100%'))}${r('Objet',UI(P+'obj','objet du message','','100%'))}
+   <div class="mbody">${UTx(P+'msg','Rédige ton message ici…',8)}</div>
+   ${r('Signature',UI(P+'sig','ta signature','','100%'))}</div>`;
 }
 const uqRow = (l,f,sm='') => `<div class="frow"><label>${l}${sm?`<small>${sm}</small>`:''}</label><div>${f}</div></div>`;
-const uqCalcZone = (P) => `<div class="uqcz"><b>✍️ Zone de calcul détaillé</b> <span class="hint2">écris tes opérations (ex. : 30 × 5,45 = 163,50 ; 163,50 × 10 % = 16,35)</span>${UTx(P+'calc','30 × 5,45 = 163,50\n…',5)}</div>`;
+const uqCalcZone_v43 = (P) => `<div class="uqcz"><b>✍️ Zone de calcul détaillé</b> <span class="hint2">écris tes opérations (ex. : 30 × 5,45 = 163,50 ; 163,50 × 10 % = 16,35)</span>${UTx(P+'calc','30 × 5,45 = 163,50\n…',5)}</div>`;
 
 function uq2FormE1(s){
+  const lab=i=>UQR.ro?esc(UQR.A['e1.la'+i]||'')||'&nbsp;':`<span data-lab="${i}">${esc(UQR.A['e1.la'+i]||'')||'<i class="hint2">ligne '+(i+1)+' de ta fiche de lecture</i>'}</span>`;
   return `<div class="sec"><h4>1. Fiche de lecture de la demande de prix</h4>
     ${uqRow('Auteur de la demande','(nom et fonction) '+UI('e1.aut','','','100%'))}
     ${uqRow('Client concerné','(code et nom de la fiche P6) '+UI('e1.cli','','','100%'))}
     ${uqRow('Objet du message',UI('e1.obj','','','100%'))}
     <div style="margin:6px 0 2px"><b style="font-size:13px">Articles et quantités demandés</b> <span class="hint2">(avec les mots du client)</span></div>
     <table class="f"><tr><th style="width:90px">Quantité</th><th>Article demandé</th></tr>${[...Array(6).keys()].map(i=>`<tr><td>${UI('e1.lq'+i,'','num','80px')}</td><td>${UI('e1.la'+i,'','','100%')}</td></tr>`).join('')}</table>
-    ${uqRow('Livraison : où ?',UI('e1.livl','livraison chez… / retrait au magasin','','100%'))}
+    ${uqRow('Livraison : où ?',UI('e1.livl','','','100%'))}
     ${uqRow('Livraison : pour quand ?',UDt('e1.livd'))}
     ${uqRow('Question posée par le client',UI('e1.q','','','100%'))}</div>
-   <div class="sec"><h4>2. Fiche client <span class="tag">checklist B1, étape 1</span></h4>
-    ${uqRow('Statut TVA',UI('e1.stv','','','100%'))}${uqRow('Remise',UI('e1.rem','','','100%'))}${uqRow('Conditions de paiement',UI('e1.cond','','','100%'))}</div>
-   <div class="sec"><h4>3. Le devis <span class="tag">checklist B1</span></h4>
-    <div class="uqhead"><div><b>Papyrus SRL</b><br>ZAE du Brûlé 80, 7390 Quaregnon<br>TVA BE 0440.343.772 • RPM Mons • IBAN BE94 7320 2227 7214</div><div><b>DEVIS N°</b> ${UI('e1.dno','DEV-….-…','mono','140px')}<br>Date : <b>${fmtD(s.dDevis)}</b></div></div>
+   <div class="sec"><h4>2. Fiche client <span class="tag">P6 – checklist B1, étape 1</span></h4>
+    ${uqRow('Code client',UI('e1.ccode','C..','mono','90px'))}${uqRow('Statut TVA',UI('e1.stv','','','100%'))}${uqRow('Remise',UI('e1.rem','','','100%'))}${uqRow('Conditions de paiement',UI('e1.cond','','','100%'))}</div>
+   <div class="sec"><h4>3. Traduis la demande en articles du catalogue <span class="tag">P3</span></h4>
+    <table class="f"><tr><th>Article demandé (ta fiche de lecture)</th><th style="width:105px">Code</th><th style="width:110px">Prix pro HTVA (€)</th></tr>
+    ${[...Array(6).keys()].map(i=>`<tr><td>${lab(i)}</td><td>${UI('e1.trc'+i,'','mono','90px')}</td><td>${UI('e1.trp'+i,'','money','95px')}</td></tr>`).join('')}</table></div>
+   <div class="sec"><h4>4. Le devis <span class="tag">checklist B1</span></h4>
+    <div class="uqhead"><div><b>Papyrus SRL</b><br>ZAE du Brûlé 80, 7390 Quaregnon<br>TVA BE 0440.343.772 • RPM Mons • IBAN BE94 7320 2227 7214</div><div><b>OFFRE DE PRIX – DEVIS N°</b> ${UI('e1.dno','DEV-….-…','mono','140px')}<br>Date : <b>${fmtD(s.dDevis)}</b></div></div>
     ${uqRow('Offre valable jusqu\'au',UDt('e1.dval'))}${uqRow('Délai de livraison',UI('e1.ddel','','','220px'))}
-    ${uq2Table('e1.',7)}${uqCalcZone('e1.')}</div>`;
+    ${uq2Quote('e1.',7,'du devis')}</div>`;
 }
 function uq2FormE2(s, x){
   const L=uq2CtlLines(s);
   return `<div class="sec"><h4>1. Tableau de contrôle : bon de commande ↔ devis ${x.devisNo}</h4>
     <table class="f"><tr><th>Élément contrôlé</th><th style="width:130px">Résultat</th><th>Si écart : nature de l'écart</th></tr>
     ${L.map((l,i)=>`<tr><td>${esc(l.lab)}</td><td>${USel('e2.st'+i,[['i','conforme'],['e','écart']])}</td><td>${UI('e2.na'+i,'','','100%')}</td></tr>`).join('')}</table></div>
-   <div class="sec"><h4>2. Message au responsable (Marc Dupont)</h4><p class="hint2">Nomme chaque écart (article et nature) et propose une suite.</p>${UTx('e2.msg','Monsieur Dupont,\n…',6)}</div>
-   <div class="sec"><h4>3. Recalcul de la commande modifiée</h4>
+   <div class="sec"><h4>2. Message au responsable (Marc Dupont)</h4><p class="hint2">Rédige l'e-mail : nomme chaque écart (article et nature) et propose une suite.</p>${uq2MailForm('e2.')}</div>
+   <div class="sec"><h4>3. Recalcul de la commande modifiée – bon de commande n° ${esc(s.bc.no)}</h4>
     <div class="postit" style="margin:0 0 8px">📌 <b>Réponse de Marc Dupont</b> : « J'ai eu le client au téléphone : on accepte sa commande telle qu'elle est (articles et quantités du bon de commande), <b>aux prix du devis</b> (prix du catalogue pour un article ajouté), avec les conditions de sa fiche. Recalcule-la. »</div>
-    ${uq2Table('e2.',8)}${uqCalcZone('e2.')}</div>
+    ${uq2Quote('e2.',8,'de la commande')}</div>
    <div class="sec"><h4>4. Fiche de transmission interne <span class="tag">checklist A3</span></h4>
     ${uqRow('Qui prépare la commande ?',UI('e2.prep','','','100%'))}${uqRow('Qui valide ?',UI('e2.val','','','100%'))}
     ${uqRow('Où inscrire la commande ?',UI('e2.reg','','','100%'))}${uqRow('Où classer la commande ?',UI('e2.farde','','','100%'))}</div>`;
@@ -5870,12 +5911,12 @@ function uq2FormE3(s, x){
     <table class="f"><tr><th>Code</th><th>Désignation</th><th>Qté commandée</th><th>Qté livrée</th><th>Qté à facturer</th></tr>
     ${s.bc.lines.map((l,i)=>`<tr><td class="mono">${l.code}</td><td>${esc(short(l.code))}</td><td>${UI('e3.qc'+i,'','num','70px')}</td><td>${UI('e3.ql'+i,'','num','70px')}</td><td>${UI('e3.qf'+i,'','num','70px')}</td></tr>`).join('')}</table></div>
    <div class="sec"><h4>2. La facture de vente <span class="tag">checklist B3</span></h4>
-    <div class="uqhead"><div><b>Papyrus SRL</b><br>ZAE du Brûlé 80, 7390 Quaregnon<br>TVA BE 0440.343.772 • RPM Mons<br>IBAN BE94 7320 2227 7214 – BIC CREGBEBB</div><div><b>${esc(c.nom)}</b><br>${esc(c.adr)}<br>${esc(c.loc)}<br>${c.ass?'TVA : '+esc(c.tva):'Non assujetti à la TVA'}</div></div>
+    <div class="uqhead"><div><b style="color:var(--g)">Papyrus SRL</b><br>ZAE du Brûlé 80, 7390 Quaregnon<br>TVA BE 0440.343.772 • RPM Mons<br>IBAN BE94 7320 2227 7214 – BIC CREGBEBB</div><div><b>${esc(c.nom)}</b><br>${esc(c.adr)}<br>${esc(c.loc)}<br>${c.ass?'TVA : '+esc(c.tva):'Non assujetti à la TVA'}</div></div>
     <table class="f" style="margin-top:6px"><tr><th>Facture n°</th><th>Date de facturation</th><th>Date d'échéance</th><th>Référence client</th><th>Document d'origine</th></tr>
      <tr><td>${UI('e3.no','FA-….-…','mono','120px')}</td><td class="mono"><b>${fmtD(s.fact.d)}</b></td><td>${UI('e3.ech','jj/mm/aaaa','mono','120px')}</td><td>${UI('e3.ref','','mono','130px')}</td><td>${UI('e3.orig','','mono','130px')}</td></tr></table>
-    ${uq2Table('e3.',8)}
+    ${uq2FactTable(s)}
     <div style="font-size:12px;color:var(--mut);margin-top:6px">Conditions de paiement : ${esc(c.cond)} • Communication structurée : <span class="mono">${s.fact.ogm}</span> • Les marchandises restent la propriété de Papyrus SRL jusqu'au paiement complet (CGV, art. 7).</div>
-    ${uqCalcZone('e3.')}</div>`;
+    </div>`;
 }
 function uq2Docs(s, x, k){
   return withDos({s}, ()=>{
@@ -5896,7 +5937,7 @@ function uq2Render(msg){
    <div class="cols wide uqcols"><div><div class="panelT">📄 Contenu de l'enveloppe</div><div id="docs">${uq2Docs(s,x,k)}</div></div>
     <div class="work"><div class="panelT">✍️ Ta copie</div><div id="form">${form}</div>
      <div class="actions"><button class="btn b-g" onclick="uq2AskSubmit()">📨 Remettre l'enveloppe ${k}</button></div></div></div>`;
-  document.querySelectorAll('#form [data-u]').forEach(el=>{ const f=()=>{ cur.ans[el.dataset.u]=el.value; uq2SaveSoon(cur); }; el.addEventListener('input',f); el.addEventListener('change',f); });
+  document.querySelectorAll('#form [data-u]').forEach(el=>{ const f=()=>{ cur.ans[el.dataset.u]=el.value; uq2SaveSoon(cur); const m=el.dataset.u.match(/^e1\.la(\d)$/); if(m){ const t=document.querySelector(`[data-lab="${m[1]}"]`); if(t) t.innerHTML=esc(el.value)||'<i class="hint2">ligne '+(+m[1]+1)+' de ta fiche de lecture</i>'; } }; el.addEventListener('input',f); el.addEventListener('change',f); });
   clearInterval(UQ.timer); UQ.timer=setInterval(uq2Tick,1000); uq2Tick(); markScroll(); window.scrollTo({top:0});
 }
 function uq2SaveSoon(cur){ clearTimeout(UQ.saveT); UQ.saveT=setTimeout(()=>{ const st=uq2Get(); if(st.cur && st.cur.code===cur.code){ st.cur.ans=cur.ans; uq2Set(st); } },300); }
@@ -5916,18 +5957,27 @@ function uq2Submit(){
 function uq2Finish(){
   clearInterval(UQ.timer);
   const st=uq2Get(), cur=st.cur;
-  const s=uq2Gen(cur.code), envs = cur.mode==='exam'?[1,2,3]:[cur.env];
+  const s=uq2Gen(cur.code, cur.gen||1), envs = cur.mode==='exam'?[1,2,3]:[cur.env];
   const G=uq2Grade(s, cur.ans, envs), res=cur.mode==='exam'?uq2Decide(G):{};
-  const entry={code:cur.code, d:new Date().toISOString(), mode:cur.mode, env:cur.env, f:cur.f||uq2Feat(s), ind:Object.fromEntries(Object.entries(G).map(([k,v])=>[k,v.ok])), res, ans:cur.ans, auto:cur.auto, gen:UQ2_GEN};
+  const entry={code:cur.code, d:new Date().toISOString(), mode:cur.mode, env:cur.env, f:cur.f||uq2Feat(s), ind:Object.fromEntries(Object.entries(G).map(([k,v])=>[k,v.ok])), res, ans:cur.ans, auto:cur.auto, gen:cur.gen||1};
   st.hist.push(entry); st.hist.forEach((h,i)=>{ if(i<st.hist.length-20) delete h.ans; });
   st.cur=null; uq2Set(st);
   uq2Result(st.hist.length-1, true);
+}
+/* Formules écrites à côté des montants calculés (consigne « tous les calculs sont détaillés » : remarque, pas un critère) */
+function uq2FxCount(s, A, envs){
+  let need=0, ok=0; const f=k=>{ need++; if(/\d\s*[×x*\/+−–-]\s*\d/.test(uqv(A,k))) ok++; };
+  envs.forEach(e=>{
+    if(e===1||e===2){ const P='e'+e+'.'; let nl=0; for(let i=0;i<8;i++){ if(uqv(A,P+'m'+i)){ nl++; f(P+'f1_'+i); } if(uqm0(A,P+'re'+i)>0) f(P+'f2_'+i); } if(nl>1) f(P+'fmht'); ['fhtva','ftv1','fttc'].forEach(k=>f(P+k)); }
+    if(e===3){ let nl=0; s.bc.lines.forEach((l,i)=>{ if(uqm0(A,'e3.m'+i)>0){ nl++; f('e3.f'+i); } }); if(nl+(uqm0(A,'e3.port')>0?1:0)>1) f('e3.fhtva'); ['ftv1','fttc'].forEach(k=>f('e3.'+k)); }
+  });
+  return {need, ok};
 }
 function uq2Review(i){ uq2Result(i, false); }
 function uq2Result(i, fresh){
   leaveScreens(); uq2Leave(); FARDE_PAPER=true; document.body.classList.add('uq2mode');
   const st=uq2Get(), h=st.hist[i]; if(!h) return uq2Home();
-  const s=uq2Gen(h.code), envs = h.mode==='exam'?[1,2,3]:[h.env];
+  const s=uq2Gen(h.code, h.gen||1), envs = h.mode==='exam'?[1,2,3]:[h.env];
   const G = h.ans ? uq2Grade(s, h.ans, envs) : Object.fromEntries(Object.entries(h.ind).map(([k,v])=>[k,{ok:v,det:[],score:''}]));
   const res = h.mode==='exam' ? uq2Decide(G) : {};
   const miss = UQ2_IND.filter(ind=>G[ind.id] && !G[ind.id].ok);
@@ -5940,7 +5990,8 @@ function uq2Result(i, fresh){
     <table class="cl"><tr><th>Élément</th><th></th><th>Ta réponse</th><th>Réponse attendue</th></tr>${G[ind.id].det.map(d=>`<tr><td>${esc(d[0])}</td><td>${d[1]?'✓':'✗'}</td><td>${esc(d[2]||'')}</td><td>${esc(d[3]||'')}</td></tr>`).join('')}</table></details>`).join('');
   const sfBtns = [...new Set(miss.flatMap(ind=>ind.sf))].map(id=>COMP[id]?`<button class="btn b-s" onclick="uq2Leave();openComp('${id}')">${esc(COMP[id].n)} ${esc(COMP[id].t)}</button>`:'').join(' ');
   const autoTxt = h.auto && Object.keys(h.auto).length ? `<div class="fb bad" style="margin:8px 0">⏰ Enveloppe(s) ${Object.keys(h.auto).join(', ')} remise(s) automatiquement à l'heure limite.</div>` : '';
-  const calcRem = h.ans && envs.some(k=>!(h.ans['e'+k+'.calc']||'').match(/\d\s*[×x*\/+−-]\s*\d/)) ? `<div class="hint2">✍️ Remarque (hors grille) : « tous les calculs sont détaillés » — ta zone de calcul ${envs.length>1?'d\'une enveloppe au moins ':''}est vide ou incomplète.</div>` : '';
+  const fx = h.ans ? uq2FxCount(s, h.ans, envs) : null;
+  const calcRem = fx && fx.need ? `<div class="hint2">✍️ Remarque (hors grille) : « tous les calculs sont détaillés » — ${fx.ok} formule(s) écrite(s) sur ${fx.need} montant(s) à calculer.</div>` : '';
   $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="uq2Home()">← Mode UQ2</button><h2 style="margin:0">📋 Résultat – ${h.mode==='exam'?'épreuve blanche':'enveloppe '+h.env} <span class="mono">${esc(h.code)}</span></h2></div>
    <p class="lead">${esc(s.cid)} – ${esc(CLIENTS[s.cid].nom)} • demande reçue par : ${esc(UQ2_CANAUX[s.canal])} • ${fmtD(new Date(h.d))}</p>${autoTxt}
    <div class="marcsay" style="margin:10px 0">${marcAv(60)}<div class="bub">${h.mode!=='exam'?`Voici ta grille pour l'enveloppe ${h.env}. ${miss.length?'Relis les points en rouge.':'Tout est acquis : bravo !'}`:all?`<b>Tu es prêt(e) pour l'UQ2 !</b> Les quatre compétences sont acquises.`:`<b>Il te manque : </b>${Object.entries(res).filter(([,r])=>!r.ok).map(([pf])=>'compétence '+pf).join(', ')||'—'}. ${miss.length?'Indicateurs non acquis : '+miss.map(ind=>'tâche '+ind.t).join(', ')+'.':''}`}</div></div>
@@ -5960,7 +6011,7 @@ function uq2CopyHtml(s, A, envs){
   try{ return envs.map(k=>`<h3 style="margin:12px 0 6px">${UQ2_ENV_T[k]}</h3>`+(k===1?uq2FormE1(s):k===2?uq2FormE2(s,x):uq2FormE3(s,x))).join(''); } finally { UQR=save; }
 }
 function uq2ShowCopy(i, model){
-  const h=uq2Get().hist[i]; const s=uq2Gen(h.code), envs=h.mode==='exam'?[1,2,3]:[h.env];
+  const h=uq2Get().hist[i]; const s=uq2Gen(h.code, h.gen||1), envs=h.mode==='exam'?[1,2,3]:[h.env];
   const A = model ? uq2Model(s) : (h.ans||{});
   openViewer(`${model?'✅ Corrigé':'🧾 Ma copie'} – ${esc(h.code)}`, `<div class="uqcopy">${uq2CopyHtml(s,A,envs)}</div>`);
 }
@@ -6001,7 +6052,7 @@ if(!introGet().done || /[?#&]intro\b/i.test(location.search+location.hash)) intr
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER = '43';
+const APP_VER = '43.2';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
