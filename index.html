@@ -780,6 +780,9 @@ body.coachside{padding-bottom:170px}
 @media print{#helpFab{display:none}}
 .ptoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:90;background:#14532d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;transition:opacity .5s}.ptoast.out{opacity:0}
 .sololist{display:flex;flex-direction:column;gap:8px;margin:10px 0}.sololist label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}.sololist input{margin-top:3px;width:18px;height:18px}
+.cdrop{border:3px dashed var(--line2);border-radius:14px;padding:26px;text-align:center;font-weight:700;color:var(--mut);cursor:pointer;margin:10px 0;background:#fafafa}.cdrop.on,.cdrop:hover{border-color:var(--g);background:var(--gbg);color:var(--g)}
+.ctab td{vertical-align:top;font-size:12.5px}.ctab tr[onclick]{cursor:pointer}.ctab tr[onclick]:hover td{background:#f0fdf4}.ctab tr.calert td:last-child{color:#b45309;font-weight:600}
+.teamsol{font-size:13.5px;line-height:1.6;margin:6px 0 10px 18px}
 </style>
 </head>
 <body>
@@ -2286,8 +2289,25 @@ function openSave(){
      <button class="btn b-b" onclick="$('saveFile').click()">📂 Reprendre ma progression</button>
      <input type="file" id="saveFile" accept=".json,application/json" style="display:none" onchange="loadProgress(this)"></div>
    </div>
+   <div class="card" style="margin:10px 0 0"><h3>📤 Envoyer à mon professeur</h3><p style="font-size:13px">Ton professeur suit ta progression à distance : crée ton fichier, puis dépose-le dans le devoir <b>« Papyrus »</b> sur <b>Teams</b>.</p>
+    <button class="btn b-g" onclick="closeViewer();sendToTeacher()">📤 Envoyer ma progression à mon professeur</button></div>
    <div id="saveMsg" style="margin-top:10px"></div>
    <p class="hint2" style="margin-top:10px">Conseil : garde toujours le même nom de fichier ; la nouvelle sauvegarde remplace l'ancienne.</p>`);
+}
+/* v43.20 : envoi de la progression au professeur (fichier à déposer dans un devoir Teams) */
+function sendToTeacher(){
+  const data={}; SAVE_KEYS.forEach(k=>data[k]=lsGet(k));
+  const prenom=savePrenom(), d=new Date(), jour=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const pack={app:'papyrus-salle-entrainement', version:SAVE_VER, kind:'envoi-prof', appVer:APP_VER, date:d.toISOString(), prenom, data};
+  const nom=`Papyrus_${(prenom||'eleve').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9-]+/g,'-')}_${jour}.json`;
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(pack)],{type:'application/json'})); a.download=nom;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
+  modalOpen(`<h3>📤 Ton fichier est prêt : <span class="mono" style="font-size:14px">${esc(nom)}</span></h3>
+   <p style="font-size:13.5px">Il se trouve dans ton dossier <b>Téléchargements</b>. Dépose-le maintenant dans <b>Teams</b> :</p>
+   <ol class="teamsol"><li>Ouvre <b>Teams</b>, puis l'équipe de ta classe.</li><li>Clique sur <b>Devoirs</b>, puis sur le devoir <b>« Papyrus »</b> donné par ton professeur.</li>
+    <li>Clique sur <b>+ Ajouter un travail</b> (ou « Joindre »), puis <b>Charger depuis cet appareil</b>.</li><li>Choisis le fichier <b>${esc(nom)}</b> dans <b>Téléchargements</b>.</li><li>Clique sur <b>Rendre</b>.</li></ol>
+   <p class="hint2">Ce fichier contient ta progression dans Papyrus (rien d'autre). Il sert aussi de sauvegarde : « 💾 Ma sauvegarde › Reprendre » l'accepte.</p>
+   <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="sendToTeacher()">↻ Télécharger à nouveau</button><button class="btn b-g" onclick="modalClose()">C'est rendu ✔</button></div>`);
 }
 async function saveProgress(){
   const data={}; SAVE_KEYS.forEach(k=>data[k]=lsGet(k));
@@ -2925,7 +2945,7 @@ function goHome(){
   $('app').innerHTML=`<div class="mhead"><h2>Bonjour ${esc(g.prenom)} !</h2><span class="hint2">Choisis un chapitre. <a href="#" onclick="notMe();return false">Ce n'est pas toi ?</a></span></div>
    <div class="chlist">${CHAPITRES.map((c,i)=>`<button class="chap" onclick="${c.go}"><span class="chn">Chapitre ${i+1}</span><span class="chic">${c.ic}</span><span class="cht"><b>${esc(c.t)}</b><small>${esc(c.st)}</small></span><span class="chst">${c.stat?c.stat():''}</span><span class="chgo">Ouvrir →</span></button>`).join('')}
     <div class="chap chsoon"><span class="chic">➕</span><span class="cht"><b>D'autres chapitres arriveront ici</b><small>Ton professeur les ajoutera au fil de l'année.</small></span></div></div>
-   <p class="welsm" style="margin-top:14px"><a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
+   <p class="welsm" style="margin-top:14px"><a href="#" onclick="sendToTeacher();return false">📤 Envoyer ma progression à mon professeur (Teams)</a> · <a href="#" onclick="introStart();return false">🎬 Voir ou revoir l'introduction</a> · <a href="#" onclick="openCodeEntry();return false">🔑 J'ai un code de progression</a></p>`;
 }
 function goChap(){
   uq2Leave(); if(typeof coachStop==='function') coachStop(); document.body.classList.remove('tutomode');
@@ -4458,6 +4478,96 @@ function codeApply(){
   setTimeout(()=>{ modalClose(); const ia=$('intro'); if(ia && !ia.classList.contains('hidden')) introEnd(); goHome(); }, 1300);
 }
 /* --- Espace professeur --- */
+/* v43.20 : tableau de classe – lit les fichiers envoyés par les élèves (rien n'est enregistré) */
+let CLASSE=[];
+function withData(data, fn){
+  const orig=Storage.prototype.getItem;
+  Storage.prototype.getItem=function(k){ return /^papyrus_/.test(k) ? (data[k]??null) : orig.call(this,k); };
+  try{ return fn(); } finally { Storage.prototype.getItem=orig; }
+}
+function classSummary(pack){
+  return withData(pack.data||{}, ()=>{
+    const it=introGet(), g=tutoGet(), c=store.get()||{palier:1,res:[]}, u=uq2Get(), cg=cibleGet();
+    const comps=COMPS.map(x=>({id:x.id, n:x.n, t:x.t, st:cst(x.id)}));
+    const nm=comps.filter(x=>mastered(x.st)).length, fl=comps.filter(x=>x.st.flag||x.st.remed.active);
+    const ex=u.hist.filter(h=>h.mode==='exam'), le=ex[ex.length-1];
+    const hints=Object.values(g.hints||{}).reduce((a,b)=>a+b,0);
+    const moy=c.res&&c.res.length?c.res.slice(-5).reduce((a,r)=>a+(+r.moy||0),0)/Math.min(5,c.res.length):null;
+    return {prenom:pack.prenom||it.prenom||'—', date:new Date(pack.date), deb:it.debutant, tuto:g.done?'terminée':g.at?'étape '+(g.at+1):'—', tmode:g.mode, solo:!!g.solo,
+      hints, help:g.help||0, hb:g.hb||{}, nm, nc:COMPS.length, fl, comps, niv:c.palier||1, nd:c.res?c.res.length:0, moy, res:c.res||[],
+      cible:cg.last||{}, nex:ex.length, le, ab:(u.ab||[]).length, abL:u.ab||[], uh:u.hist, stars:uq2Stars(u).n};
+  });
+}
+function classAlerts(r){
+  const A=[], days=(Date.now()-r.date)/864e5;
+  if(days>7) A.push(`fichier vieux de ${Math.floor(days)} jours`);
+  if(r.ab) A.push(`${r.ab} épreuve${r.ab>1?'s':''} abandonnée${r.ab>1?'s':''}`);
+  if(r.le && r.le.res && UQ2_COMP.some(c=>r.le.res[c[0]] && !r.le.res[c[0]].ok)) A.push('dernière épreuve blanche : compétence non acquise');
+  if(r.fl.length) A.push(`${r.fl.length} savoir-faire en remédiation`);
+  if(r.hints>=10) A.push(`${r.hints} indices`);
+  if(r.help>=3) A.push(`${r.help} appels à l'aide`);
+  if(r.deb && r.tuto!=='terminée') A.push('formation avec Marc pas terminée');
+  return A;
+}
+function teacherClass(){
+  leaveScreens(); crumb([['Espace professeur'],['Tableau de classe']],true);
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="goHome()">← Menu</button><h2 style="margin:0">👥 Tableau de classe</h2></div>
+   <p class="lead" style="margin-top:6px">Glisse ici les fichiers <b>Papyrus_Prénom_date.json</b> rendus par tes élèves dans le devoir Teams (tous en même temps).</p>
+   <div id="cdrop" class="cdrop" onclick="$('cfiles').click()">📥 Glisse les fichiers ici, ou clique pour les choisir<input type="file" id="cfiles" multiple accept=".json,application/json" style="display:none" onchange="classLoad(this.files);this.value=''"></div>
+   <p class="hint2">🔒 Les fichiers sont lus sur cet ordinateur et <b>ne sont enregistrés nulle part</b> : fermer ou recharger la page vide le tableau. Plusieurs fichiers du même élève : seul le plus récent est gardé.</p>
+   <div id="cmsg"></div><div id="ctab"></div></div>`;
+  const dz=$('cdrop');
+  dz.addEventListener('dragover',e=>{ e.preventDefault(); dz.classList.add('on'); });
+  dz.addEventListener('dragleave',()=>dz.classList.remove('on'));
+  dz.addEventListener('drop',e=>{ e.preventDefault(); dz.classList.remove('on'); classLoad(e.dataTransfer.files); });
+  classRender();
+}
+async function classLoad(files){
+  const bad=[];
+  for(const f of [...files]){
+    try{ const p=JSON.parse(await f.text()); if(!p || p.app!=='papyrus-salle-entrainement' || !p.data) throw 0;
+      const r=classSummary(p); r.file=f.name;
+      const i=CLASSE.findIndex(x=>norm(x.prenom)===norm(r.prenom));
+      if(i<0) CLASSE.push(r); else if(r.date>CLASSE[i].date) CLASSE[i]=r;
+    }catch(e){ bad.push(f.name); }
+  }
+  CLASSE.sort((a,b)=>a.prenom.localeCompare(b.prenom,'fr'));
+  $('cmsg').innerHTML=bad.length?`<div class="fb bad">❌ Fichier(s) ignoré(s), ce ne sont pas des fichiers Papyrus : ${bad.map(esc).join(', ')}</div>`:'';
+  classRender();
+}
+function classRender(){
+  const T=$('ctab'); if(!T) return;
+  if(!CLASSE.length){ T.innerHTML=''; return; }
+  const ok=v=>v?'<b style="color:var(--ok)">O</b>':'<b style="color:var(--ko)">N</b>';
+  T.innerHTML=`<div class="actions" style="margin:10px 0"><button class="btn b-s" onclick="classCSV()">📊 Exporter pour Excel</button><button class="btn b-s" onclick="window.print()">🖨 Imprimer</button><button class="btn b-w" onclick="CLASSE=[];classRender()">Vider le tableau</button><span class="hint2">${CLASSE.length} élève(s)</span></div>
+   <div class="tscroll"><table class="t ctab"><tr><th>Élève</th><th>Fichier du</th><th>Formation<br>avec Marc</th><th>Parcours<br>d'apprentissage</th><th>Entraînement<br>ciblé</th><th>Dossiers<br>complets</th><th>Épreuves blanches UQ2<br><small>dernière : ${UQ2_COMP.map(c=>c[0]).join(' · ')}</small></th><th>Indices /<br>aide</th><th>À surveiller</th></tr>
+   ${CLASSE.map((r,i)=>{ const A=classAlerts(r); return `<tr class="${A.length?'calert':''}" onclick="classDetail(${i})" title="Clique pour le détail">
+     <td><b>${esc(r.prenom)}</b>${r.deb?' <small>(débutant)</small>':''}</td><td>${fmtD(r.date)}</td>
+     <td>${r.tuto}${r.tmode?`<br><small>${r.tmode==='lance'?'🚀':'🤝'}${r.solo?' 🙋 seul(e)':''}</small>`:''}</td>
+     <td><i class="mbar"><i style="width:${Math.round(100*r.nm/r.nc)}%"></i></i> ${r.nm}/${r.nc}</td>
+     <td>${STEPS.map((S,j)=>r.cible[j]!=null?`<span class="note n${r.cible[j]}" title="${esc(S.t)}">${j+1}:${NOTE_LAB[r.cible[j]]}</span>`:'').join(' ')||'—'}</td>
+     <td>niveau <b>${r.niv}</b>/10<br><small>${r.nd} dossier(s)${r.moy!=null?' • moy. '+r.moy.toFixed(1).replace('.',',')+'/5':''}</small></td>
+     <td>${r.nex} passée(s)${r.le&&r.le.res?'<br>'+UQ2_COMP.map(c=>r.le.res[c[0]]?ok(r.le.res[c[0]].ok):'—').join(' · '):''}${r.ab?`<br><small style="color:var(--ko)">🏳 ${r.ab} abandon(s)</small>`:''}</td>
+     <td>${r.hints} / ${r.help}</td><td>${A.length?'⚠ '+A.join(' ; '):'✅'}</td></tr>`; }).join('')}</table></div><div id="cdet"></div>`;
+}
+function classDetail(i){
+  const r=CLASSE[i], E=$('cdet'); if(!r||!E) return;
+  E.innerHTML=`<div class="card" style="margin-top:12px"><h3>👤 ${esc(r.prenom)} <small style="font-weight:400">– fichier ${esc(r.file||'')} du ${fmtD(r.date)}</small></h3>
+   <h4>🧭 Parcours d'apprentissage</h4><table class="t"><tr><th>Savoir-faire</th><th>Leçon</th><th>Exercices</th><th>Tests (niveaux)</th><th>État</th></tr>
+    ${r.comps.map(x=>{ const st=x.st, L=st.tests.map(t=>NOTE_LAB[t.lv]).join(' → '); return `<tr><td>${esc(x.n)} ${esc(x.t)}</td><td>${st.lesson?'✔':'—'}</td><td>${st.exOk}/${st.exN}</td><td>${L||'—'}</td><td>${mastered(st)?'✅ maîtrisé':st.remed.active?'🔁 remédiation':st.tests.length?'⏳ pas encore':'—'}</td></tr>`; }).join('')}</table>
+   <h4>🏆 Dossiers complets – derniers dossiers</h4>${r.res.length?`<table class="t"><tr><th>N°</th><th>Niveau</th><th>Dossier</th><th>Moyenne</th></tr>${r.res.slice(-8).reverse().map(x=>`<tr><td>${x.num}</td><td>${x.palier}</td><td>${esc(String(x.titre||'').replace(/^Dossier /,''))}</td><td>${x.moy!=null?(+x.moy).toFixed(1).replace('.',','):'—'}</td></tr>`).join('')}</table>`:'<p class="hint2">Aucun dossier.</p>'}
+   <h4>📝 Épreuves blanches UQ2</h4>${r.uh.length?`<table class="t"><tr><th>Date</th><th>Code</th><th>Type</th>${UQ2_COMP.map(c=>`<th>${c[0]}</th>`).join('')}<th>⭐</th></tr>${r.uh.slice().reverse().map(h=>`<tr><td>${fmtD(new Date(h.d))}</td><td class="mono">${esc(h.code)}</td><td>${h.mode==='exam'?'complète':'enveloppe '+h.env}</td>${UQ2_COMP.map(c=>`<td>${h.res&&h.res[c[0]]?(h.res[c[0]].ok?'O':'N'):'—'}</td>`).join('')}<td>${h.b||0}</td></tr>`).join('')}</table>`:'<p class="hint2">Aucune épreuve terminée.</p>'}
+   ${r.abL.length?`<p>🏳 Abandons : ${r.abL.map(a=>`${fmtD(new Date(a.d))} <span class="mono">${esc(a.code)}</span> (enveloppe ${a.step||a.env})`).join(' • ')}</p>`:''}
+   ${Object.keys(r.hb).length?`<p>💡 Cases où Marc a le plus aidé : ${Object.entries(r.hb).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>esc(e[0])+' ('+e[1]+')').join(', ')}</p>`:''}</div>`;
+  E.scrollIntoView({behavior:'smooth'});
+}
+function classCSV(){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const H=['Élève','Fichier du','Débutant','Formation','Savoir-faire maîtrisés','Niveau dossiers','Nb dossiers','Moyenne 5 derniers','Épreuves blanches','Abandons'].concat(UQ2_COMP.map(c=>'Dernière UQ2 '+c[0])).concat(['Indices','Appels à l\'aide','À surveiller']);
+  const L=CLASSE.map(r=>[r.prenom, fmtD(r.date), r.deb?'oui':'non', r.tuto, r.nm+'/'+r.nc, r.niv, r.nd, r.moy!=null?r.moy.toFixed(1).replace('.',','):'', r.nex, r.ab].concat(UQ2_COMP.map(c=>r.le&&r.le.res&&r.le.res[c[0]]?(r.le.res[c[0]].ok?'O':'N'):'')).concat([r.hints, r.help, classAlerts(r).join(' ; ')]));
+  const txt='﻿'+[H].concat(L).map(l=>l.map(q).join(';')).join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'})); a.download=`Papyrus_classe_${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),1000);
+}
 function openTeacher(){
   modalOpen(`<h3>🔒 Espace professeur</h3>
    <label class="pml">Code professeur<input id="tcCode" class="fld" type="password" autocomplete="off" onkeydown="if(event.key==='Enter')teacherLogin()"></label>
@@ -4481,8 +4591,8 @@ function teacherPanel(msg){
     <tr><td>Mini-tutoriels vus</td><td>${(g.seen||[]).length}</td></tr>
     <tr><td>Code de progression</td><td class="mono">${it.prenom?progCode(it.prenom,P):'— (pas de prénom)'}</td></tr>
     <tr><td>Mode UQ2</td><td>${(()=>{ const u=uq2Get(), T=uq2Stars(u), L=u.hist.filter(h=>h.mode==='exam'), l=L[L.length-1]; return `${L.length} épreuve(s) blanche(s)${(u.ab||[]).length?` • <b>${u.ab.length} abandonnée(s)</b>`:''}${l?` • dernière : ${UQ2_COMP.map(c=>c[0]+' '+(l.res&&l.res[c[0]]?(l.res[c[0]].ok?'O':'N'):'—')).join(', ')}`:''} • ⭐ ${T.n} étoile(s) bonus / ${T.max}`; })()}</td></tr>
-    <tr><td>Carte de compétences</td><td><b>${COMPS.filter(c=>mastered(cst(c.id))).length}</b> / ${COMPS.length} maîtrisée(s)${COMPS.some(c=>cst(c.id).flag)?` • <b style="color:var(--ko)">⚠ ${COMPS.filter(c=>cst(c.id).flag).length} signalement(s)</b>`:''}</td></tr></table>
-   <div class="actions" style="margin:0 0 10px"><button class="btn b-g" onclick="modalClose(); teacherCarte()">🗺️ Carte de l'élève</button><button class="btn b-g" onclick="modalClose(); teacherLessons()">📚 Leçons imprimables</button><button class="btn b-g" onclick="uq2TeacherCfg()">🎯 Paramètres UQ2</button></div>
+    <tr><td>Parcours d'apprentissage</td><td><b>${COMPS.filter(c=>mastered(cst(c.id))).length}</b> / ${COMPS.length} maîtrisée(s)${COMPS.some(c=>cst(c.id).flag)?` • <b style="color:var(--ko)">⚠ ${COMPS.filter(c=>cst(c.id).flag).length} signalement(s)</b>`:''}</td></tr></table>
+   <div class="actions" style="margin:0 0 10px"><button class="btn b-b" onclick="modalClose(); teacherClass()">👥 Tableau de classe (fichiers Teams)</button><button class="btn b-g" onclick="modalClose(); teacherCarte()">🗺️ Parcours de l'élève</button><button class="btn b-g" onclick="modalClose(); teacherLessons()">📚 Leçons imprimables</button><button class="btn b-g" onclick="uq2TeacherCfg()">🎯 Paramètres UQ2</button></div>
    <label class="pml">Dossiers complets : placer l'élève au niveau
     <select id="tcPal" class="fld">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="${i}" ${i===P?'selected':''}>${i} – ${PALIERS[i].t}</option>`).join('')}</select></label>
    <div class="actions" style="flex-wrap:wrap"><button class="btn b-g" onclick="setPalier(+$('tcPal').value); teacherPanel('Niveau appliqué.')">Appliquer le niveau</button>
@@ -6735,7 +6845,7 @@ if(/[?#&]intro\b/i.test(location.search+location.hash)) introStart();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='43.19';
+const APP_VER='43.20';
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){

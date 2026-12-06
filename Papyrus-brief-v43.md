@@ -305,10 +305,30 @@
   - Elle propose ensuite « Étape suivante → ».
 - Avec Marc présent, rien ne change (bulle de relecture et bilan de Marc).
 
+### v43.20 – Suivi à distance via Teams (solution A, 6 décembre 2026)
+- **Élève : « 📤 Envoyer ma progression à mon professeur »** (lien sur le menu principal et carte dans « 💾 Ma sauvegarde ») :
+  - télécharge `Papyrus_Prénom_AAAA-MM-JJ.json` : toutes les clés `SAVE_KEYS`, avec `kind:'envoi-prof'` et `appVer` ;
+  - affiche les 5 étapes pour le rendre dans le devoir Teams « Papyrus » ;
+  - le fichier sert aussi de sauvegarde (« Reprendre » l'accepte).
+- **Professeur : 🔒 Espace professeur › « 👥 Tableau de classe »** (`teacherClass`) :
+  - on glisse (ou on choisit) tous les fichiers en une fois ;
+  - les fichiers qui ne viennent pas de Papyrus sont signalés et ignorés ; pour un même prénom, seul le fichier le plus récent est gardé.
+- **Contenu du tableau**, un élève par ligne :
+  - formation avec Marc (état, mode, travail seul) ;
+  - parcours d'apprentissage (n/17) ;
+  - entraînement ciblé (dernière note par étape) ;
+  - dossiers complets (niveau, nombre de dossiers, moyenne des 5 derniers) ;
+  - épreuves blanches (nombre, O/N par compétence de la dernière, abandons) ;
+  - indices et appels à l'aide ;
+  - « À surveiller » (`classAlerts`) : fichier de plus de 7 jours, abandon, compétence non acquise, remédiation, 10 indices ou plus, 3 appels à l'aide ou plus, formation non terminée.
+- **Détail d'un élève** (clic sur sa ligne) : les 17 savoir-faire (leçon, exercices, suite des tests, état), les derniers dossiers, toutes les épreuves blanches, les abandons et les cases les plus aidées.
+- **Export** « Excel » (CSV, séparateur `;`, BOM UTF-8) et impression.
+- **Confidentialité** : les fichiers sont lus en mémoire seulement et rien n'est enregistré. Le recalcul passe par `withData`, qui redirige temporairement `localStorage.getItem` vers le fichier ; la progression stockée sur l'ordinateur du professeur n'est pas touchée.
+
 ## Technique
 - Bloc « VERSION C — MODE UQ2 » juste avant l'initialisation (`$('regdate')…; goHome();`).
 - Données de la farde papier : `FARDE0` (HTML généré depuis la Séquence 0).
-- `APP_VER = '43.19'` ; `sw.js` : cache `papyrus-v43-19`.
+- `APP_VER = '43.20'` ; `sw.js` : cache `papyrus-v43-20`.
 - Tests réalisés :
   - 1000 dossiers : solution cohérente, même dossier pour un même code, copie modèle = 12/12, copie vide = 0 ;
   - anti-répétition sur 60 dossiers ;
