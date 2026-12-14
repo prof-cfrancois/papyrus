@@ -1,6 +1,6 @@
 /* Papyrus – service worker (fonctionnement hors connexion)
    À CHAQUE LIVRAISON : changer le numéro de version ci-dessous. */
-const VERSION = 'papyrus45-v46-11';   // V46.11 (le corps du devis reprend la fiche de lecture) – garder le préfixe papyrus45-
+const VERSION = 'papyrus45-v46-12';   // V46.12 (report des cases identiques dans chaque enveloppe) – garder le préfixe papyrus45-
 const CORE = ['./', 'index.html'];
 const EXTRA = ['manifest.webmanifest', 'apple-touch-icon.png', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
