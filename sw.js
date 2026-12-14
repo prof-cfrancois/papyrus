@@ -1,6 +1,6 @@
 /* Papyrus – service worker (fonctionnement hors connexion)
    À CHAQUE LIVRAISON : changer le numéro de version ci-dessous. */
-const VERSION = 'papyrus-v43-22';
+const VERSION = 'papyrus45-v46-10';   // V46.10 (facture : ligne « Remises accordées » facultative ; lettre O tolérée dans le code client) – garder le préfixe papyrus45-
 const CORE = ['./', 'index.html'];
 const EXTRA = ['manifest.webmanifest', 'apple-touch-icon.png', 'favicon-32.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
@@ -17,7 +17,7 @@ self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skip
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('papyrus-') && k !== VERSION).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.startsWith('papyrus45-') && k !== VERSION).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
