@@ -1071,13 +1071,24 @@ body.uq2mode .hdrArm{display:none}
 .fxhead{display:flex;gap:8px;align-items:center;font-size:13.5px}.fxtabs{display:flex;gap:6px;margin:6px 0 0}
 .fxlist{list-style:none;margin:6px 0 0;padding:0}.fxlist li{display:flex;gap:7px;align-items:flex-start;padding:5px 6px;border-radius:8px;cursor:pointer;font-size:12.8px;border-left:4px solid #dc2626;margin-bottom:4px;background:#fffbfb}.fxlist li:hover{background:#f8fafc}
 .fxlist li.fx-ok{border-left-color:#16a34a;background:#f7fdf9}.fxlist li.fx-marc{border-left-color:#2563eb;background:#f5f9ff}.fxex{color:#334155;font-size:12.3px;margin-top:2px}
+/* V46.13 : correction avec Marc dans la copie, dès la remise (erreurs en rouge, pistes, 2 essais) */
+.fxlist li.cur{background:#fef9c3!important;box-shadow:inset 0 0 0 2px #f59e0b}
+.sttab .stn{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;margin-left:2px}
+.sttab .stn.ok{background:#16a34a}.fxlist li.fx-ok>.ornum{background:#16a34a}.fxlist li.fx-marc>.ornum{background:#2563eb}
+.uqbar.uqcx{border-color:#2563eb}.uqbar.uqcx .uqclock b{color:var(--g)}
+#split[data-cx] .fxmarc{outline-style:dashed!important}
+#split[data-cx] .fxpanel{border-color:#2563eb}
+.cf-zoom .uqbar.uqcx .cxh,.cf-zoom .uqbar.uqcx .uqclock{display:none}
+#split[data-cx].stack .spr{scroll-margin-top:calc(var(--hh,64px) + var(--bh,0px) + 8px)}
+#split[data-cx].stack .fxpanel{max-height:calc(26vh / var(--z,1))!important}
+.hresume.hcor{background:#eef6ff;border-color:#bfdbfe}
 </style>
 </head>
 <body>
 
 <header>
   <div class="hd">
-    <div class="brand"><img src="data:image/webp;base64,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" alt="Papyrus"><div><b>Papyrus SRL – Épreuves blanches UQ</b><small>Entraînement aux épreuves de qualification – V46.12</small></div></div>
+    <div class="brand"><img src="data:image/webp;base64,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" alt="Papyrus"><div><b>Papyrus SRL – Épreuves blanches UQ</b><small>Entraînement aux épreuves de qualification – V46.13</small></div></div>
     <div class="hbtns">
       <button class="btn b-g" onclick="goHome()">🏠 Menu</button>
       <button class="btn b-s" onclick="confortOpen()" title="Taille du texte, police, couleurs, règle de lecture, aides">Aa Mon confort</button>
@@ -2104,6 +2115,8 @@ function goHome(){
   const nEnv=u.hist.filter(h=>h.mode==='train').length, nEx=u.hist.filter(uq2IsCert).length;
   $('app').innerHTML=`<div class="mhead"><h2>Bonjour ${esc(g.prenom)} !</h2><span class="hint2">${n>0?`<b>J – ${n}</b> avant l'UQ2 · `:''}<a href="#" onclick="notMe();return false">Ce n'est pas toi ?</a></span></div>
    ${cur?`<div class="hresume"><div>⏳ <b>Tu as un travail en cours</b> : ${cur.mode==='exam'?(cur.am&&cur.am!=='exam'?'épreuve guidée':'examen blanc'):'enveloppe '+cur.env} <span class="mono">${esc(cur.code)}</span>.${cur.pz?' <b>⏸️ En pause</b> : le chronomètre est arrêté.':''}</div><button class="btn b-g" onclick="uq2Open()">▶ Reprendre</button><button class="btn b-s" onclick="uq2AbandonAsk()">Abandonner</button></div>`:''}
+   ${(()=>{ const i=u.hist.length-1, h=u.hist[i]; if(!uq2CorTodo(h)) return '';   // V46.13 : la correction du dernier travail remis n'est pas terminée (la sonnerie a pu l'interrompre)
+     return `<div class="hresume hcor"><div>🗣️ <b>${h.oral&&h.oral.fx?'Ta correction avec Marc n\'est pas terminée':'Ta dernière copie attend sa correction avec Marc'}</b> : ${h.mode==='exam'?'examen blanc':'enveloppe '+h.env} <span class="mono">${esc(h.code)}</span>.</div><button class="btn b-b" onclick="uq2Oral(${i})">▶ ${h.oral&&h.oral.fx?'Reprendre la correction':'Corriger ma copie avec Marc'}</button></div>`; })()}
    <p class="hlead">Combien de temps as-tu ?</p>
    <div class="hgrid">
     <button class="htile" onclick="cpStart()"><span class="htime">5 minutes</span><b>🕵️ Contrôler une copie</b><small>Trouve les erreurs du stagiaire précédent, corrige-les et explique-les à Marc, comme à l'oral.</small><span class="hst">${c.hist.length?pl(c.hist.length,'copie contrôlée','copies contrôlées'):'à découvrir'}</span></button>
@@ -2597,7 +2610,7 @@ function ttsRun(){ clearTimeout(TTS_T); TTS_T=setTimeout(ttsAttach,200); }
 function ttsAttach(){
   if(!amGet().tts || !('speechSynthesis' in window)) return;
   GL_BUSY=true;
-  try{ document.querySelectorAll('#app .mission, #app #form .sec > h4, #app .lead, #app .hlead, #app .marcsay .bub, #app .orcall > div, #app .orb, #pmodal.open .ttsr').forEach(el=>{ if(el.querySelector('.ttsb')) return; if(el.matches('.orb') && el.querySelector('input,select,textarea')) return;
+  try{ document.querySelectorAll('#app .mission, #app #form .sec > h4, #app .lead, #app .hlead, #app .marcsay .bub, #app .orcall > div, #app .orb, #app .fxhead > div, #app .fxlist li > div, #pmodal.open .ttsr').forEach(el=>{ if(el.querySelector('.ttsb')) return; if(el.matches('.orb') && el.querySelector('input,select,textarea')) return;
     const b=document.createElement('button'); b.type='button'; b.className='ttsb'; b.title='Lire à voix haute'; b.textContent='🔊'; b.onclick=ev=>{ ev.stopPropagation(); ttsSay(el); }; el.appendChild(b); }); }
   finally{ GL_BUSY=false; }
 }
@@ -3442,7 +3455,7 @@ function uq2PauseNow(){
    <p class="hint2">Le jour de l'épreuve, il n'y a pas de pause. Quand tu le peux, entraîne-toi d'une traite.</p>
    <div class="actions" style="margin-top:12px"><button class="btn b-g" onclick="uq2Open()">▶ Reprendre l'épreuve</button><button class="btn b-s" onclick="goHome()">← Menu</button></div></div>`;
 }
-function uq2Leave(){ try{ if(UQ.timer) uq2PzStart(true); }catch(e){} PJU=null; dwCloseAll(); if($('drawer').classList.contains('ffloat')) closeFarde(); clearInterval(UQ.timer); UQ.timer=null; clearInterval(UQ.next); UQ.next=null; FARDE_PAPER=false; document.body.classList.remove('uq2mode'); }
+function uq2Leave(){ try{ uq2CorSaveNow(true); }catch(e){} try{ if(UQ.timer) uq2PzStart(true); }catch(e){} PJU=null; dwCloseAll(); if($('drawer').classList.contains('ffloat')) closeFarde(); clearInterval(UQ.timer); UQ.timer=null; clearInterval(UQ.next); UQ.next=null; FARDE_PAPER=false; document.body.classList.remove('uq2mode'); }
 
 /* ---------- accueil du Mode UQ2 ---------- */
 /* v46 : pour l'élève, tout part du menu (3 boutons). L'ancien écran à modes reste accessible depuis l'espace professeur (uq2Hub). */
@@ -4140,7 +4153,7 @@ const splitRoom = () => !SPLIT.need || splitPc(SPLIT.tight||SPLIT.need) >= SPLIT
 const splitPref = () => { try{ return JSON.parse(localStorage.getItem('papyrus_split')||'{}')||{}; }catch(e){ return {}; } };
 const splitSave = (k,v) => { const o=splitPref(); o[k]=v; try{ localStorage.setItem('papyrus_split', JSON.stringify(o)); }catch(e){} };
 /* taille de départ du volet des documents : côte à côte = 44 % de la largeur (moins s'il faut de la place au tableau) ; l'un sur l'autre = 40 % de la hauteur */
-const splitDef = () => { if(SPLIT.tb) return 42; if(!SPLIT.need) return 44;
+const splitDef = () => { if(SPLIT.tb) return String(SPLIT.key)[0]==='c' ? 32 : 42;   /* V46.13 : pendant la correction avec Marc (clé « c… »), la copie garde plus de hauteur */ if(!SPLIT.need) return 44;
   const a=splitPc(SPLIT.need); if(a>=SPLIT_MIN || !SPLIT.tight) return Math.max(24, Math.min(44, a));   // la place suffit pour le tableau confortable
   return Math.max(SPLIT_MIN, Math.min(36, splitPc(SPLIT.tight))); };                                      // sinon : tableau resserré, documents à 36 % (34 % au minimum)
 const splitDocs = () => [...document.querySelectorAll('#docs .uqd, #docs .tdoc')];
@@ -4403,14 +4416,14 @@ function uq2Render(msg){
 }
 function uq2SaveSoon(cur){ clearTimeout(UQ.saveT); UQ.saveP=cur; UQ.saveT=setTimeout(uq2SaveNow,300); }
 function uq2SaveNow(){ clearTimeout(UQ.saveT); const cur=UQ.saveP; UQ.saveP=null; if(!cur) return; const st=uq2Get(); if(st.cur && st.cur.code===cur.code){ st.cur.ans=cur.ans; uq2Set(st); } }   // v46.7 : aussi appelée quand la page se ferme
-const uq2Flush=()=>{ try{ uq2SaveNow(); if(document.querySelector('#split #form [data-u]')){ const st=uq2Get(); if(st.cur && !st.cur.done) uq2Collect(); } }catch(e){} };   // v46.7
+const uq2Flush=()=>{ try{ uq2CorSaveNow(true); }catch(e){} try{ uq2SaveNow(); if(document.querySelector('#split #form [data-u]') && !document.querySelector('#split[data-cx]')){ const st=uq2Get(); if(st.cur && !st.cur.done) uq2Collect(); } }catch(e){} };   // v46.7
 window.addEventListener('pagehide', ()=>{ uq2Flush(); try{ if(UQ.timer && document.querySelector('#split #form [data-u]')) uq2PzStart(true); }catch(e){} });   // v46.8 : fermer la page met l'épreuve en pause
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') uq2Flush(); });   // v46.9 : écouteur rétabli (depuis la v46.8, il se trouvait derrière le commentaire de la ligne précédente et ne s'exécutait plus)
-function uq2Collect(){ const st=uq2Get(); if(!st.cur) return st; document.querySelectorAll('#form [data-u]').forEach(el=>st.cur.ans[el.dataset.u]=el.value); uq2Set(st); return st; }
+function uq2Collect(){ const st=uq2Get(); if(!st.cur || document.querySelector('#split[data-cx]')) return st;   /* V46.13 : l'écran de correction d'un travail remis n'écrit jamais dans le travail en cours */ document.querySelectorAll('#form [data-u]').forEach(el=>st.cur.ans[el.dataset.u]=el.value); uq2Set(st); return st; }
 function uq2AskSubmit(){
   const st=uq2Collect(), k=st.cur.step;
   const nSt=UQ2_ENV_STEPS[k].map(j=>'étape '+j+' ('+UQ2_STEPS[j].t.toLowerCase()+')').join(' et ');
-  modalOpen(`<h3>📨 Remettre l'enveloppe ${k} ?</h3><p style="font-size:13.5px">L'enveloppe ${k} contient l'${nSt}. As-tu tout complété ? Une enveloppe remise est <b>verrouillée</b> : tu ne pourras plus y revenir.${st.cur.am==='env'?' Marc la corrige ensuite avec toi ; le chronomètre s\'arrête pendant la correction.':st.cur.mode==='exam'&&k<3?' Tu reçois ensuite l\'enveloppe '+(k+1)+'.':''}</p>
+  modalOpen(`<h3>📨 Remettre l'enveloppe ${k} ?</h3><p style="font-size:13.5px">L'enveloppe ${k} contient l'${nSt}. As-tu tout complété ? Une enveloppe remise est <b>verrouillée</b> : tu ne pourras plus y revenir.${st.cur.am==='env'?' Marc la corrige ensuite avec toi ; le chronomètre s\'arrête pendant la correction.':st.cur.mode==='exam'&&k<3?' Tu reçois ensuite l\'enveloppe '+(k+1)+'.':' Marc te montre ensuite tes erreurs, en rouge dans ta copie, et t\'aide à les corriger.'}</p>
    <div class="actions" style="justify-content:flex-end"><button class="btn b-s" onclick="modalClose()">Pas encore</button><button class="btn b-g" onclick="modalClose();uq2Submit()">Oui, je remets</button></div>`);
 }
 function uq2Submit(){
@@ -4435,8 +4448,10 @@ function uq2Finish(){
   if(cur.pp) entry.pp=1;
   if(cur.pzn) entry.pz={n:cur.pzn, ms:cur.pzd||0};   // v46.8 : pauses d'une minute ou plus
   if(guided){ entry.ans1=cur.ans1||{}; entry.flog=cur.flog||{}; }
-  st.hist.push(entry); st.hist.forEach((h,i)=>{ if(i<st.hist.length-20){ delete h.ans; delete h.ans1; } });
+  st.hist.push(entry); st.hist.forEach((h,i)=>{ if(i<st.hist.length-20){ delete h.ans; delete h.ans1; if(h.oral) delete h.oral.fx; } });
   st.cur=null; uq2Set(st);
+  /* V46.13 (demande de l'enseignant, 15/12/2026) : s'il y a des erreurs, l'élève voit tout de suite sa copie, erreurs en rouge, et les corrige avec Marc */
+  if(!guided && uq2IsPaper(entry) && uq2CorCount(entry)>0) return uq2Oral(st.hist.length-1);
   uq2Result(st.hist.length-1, true);
 }
 /* v45.1 : sur papier, le corrigé montre les calculs comme sur une copie (10 × 4,45) */
@@ -4466,7 +4481,8 @@ function uq2Result(i, fresh){
   const missO = miss.filter(ind=>!(h.oral && h.oral.phase===2 && h.oral.ind && h.oral.ind[ind.id]));   // v46.8 : ce qui reste non acquis après l'oral
   const OR = h.oral && h.oral.phase===2 ? h.oral : null, resO = OR && h.mode==='exam' ? (h.resO || uq2Decide(G, Object.fromEntries(Object.entries(OR.ind||{}).filter(([,v])=>v)))) : null;
   const nPts = h.ans ? uq2Points(s, h.ans, envs).P.length : 0;
-  const blind = uq2Blind(h, nPts, OR); UQ2_BLIND_I = blind ? i : -1;
+  const cx = !!h.ans && UQP, nErr = cx ? uq2CorCount(h) : nPts;   // V46.13 : « comme sur papier », toutes les cases fausses sont à corriger avec Marc (pas seulement celles de la grille)
+  const blind = uq2Blind(h, nErr, OR); UQ2_BLIND_I = blind ? i : -1;
   const all = Object.keys(res).length===4 && Object.values(res).every(r=>r.ok);
   const allO = !!resO && Object.keys(resO).length===4 && Object.values(resO).every(r=>r.ok);
   const n=s.req.length, nCtl=uq2CtlLines(s).length;
@@ -4489,11 +4505,11 @@ function uq2Result(i, fresh){
    <p class="lead">${esc(s.cid)} – ${esc(CLIENTS[s.cid].nom)} • demande reçue par : ${esc(UQ2_CANAUX[s.canal])} • ${fmtD(new Date(h.d))}</p>${autoTxt}
    <div class="marcsay" style="margin:10px 0">${marcAv(60)}<div class="bub">${h.mode!=='exam'?(OR?`Voici ta grille après notre retour sur l'enveloppe ${h.env}. ${missO.length?`Il reste ${missO.length} point${missO.length>1?'s':''} en rouge après l'oral : refais une enveloppe ${h.env} pour ${missO.length>1?'les':'le'} travailler.`:miss.length?'Après l\'oral, tous les points de la grille sont acquis. Bravo !':'Tout est acquis : bravo !'}`:`Voici ta grille pour l'enveloppe ${h.env}. ${miss.length?'Relis les points en rouge.':'Tout est acquis : bravo !'}`):(OR&&!all&&allO)?`<b>Après le retour avec Marc, les quatre compétences sont acquises.</b> À l'écrit, il te manquait : ${Object.entries(res).filter(([,r])=>!r.ok).map(([pf])=>'compétence '+pf).join(', ')}. Vise maintenant la réussite dès l'écrit.`:all?(uq2Streak(h)>=UQ2_READY_N?`<b>Tu es prêt(e) pour l'UQ2 !</b> Les quatre compétences sont acquises, ${uq2Streak(h)} épreuves d'affilée.`:`<b>Bravo : les quatre compétences sont acquises sur ce dossier.</b> Pour être prêt(e) le jour J, réussis encore ${UQ2_READY_N-uq2Streak(h)} épreuve${UQ2_READY_N-uq2Streak(h)>1?'s':''} en conditions d'examen, d'affilée.`):`<b>Il te manque : </b>${Object.entries(res).filter(([,r])=>!r.ok).map(([pf])=>'compétence '+pf).join(', ')||'—'}. ${miss.length?'À retravailler : '+[...new Set(miss.map(ind=>ind.t))].map(t=>'tâche '+t).join(', ')+'.':''}`}</div></div>
    <div class="tscroll"><table class="t uqgrid"><tr><th>Indicateurs : l'apprenant…</th><th>Tâche</th><th>Critère de réussite</th><th>Écrit</th><th>Après l'oral</th><th>Comp. acquise</th></tr>${rows}</table></div>
-   <p class="hint2">Compétence acquise : au moins 2 indicateurs acquis sur 3. « Après l'oral » : un indicateur non acquis à l'écrit devient acquis si, au retour avec Marc, tu repères tes erreurs, tu les corriges <b>et</b> tu sais les expliquer avec tes mots. Dans l'application, c'est toi qui le dis ; le jour de l'oral, c'est ton professeur qui en juge.${OR?'':' La colonne se remplit après le retour avec Marc.'}</p>
-   ${h.ans?`<div class="orcall">${marcAv(46)}<div>${OR?`<b>Retour avec Marc terminé</b> : ${OR.nOk} erreur(s) sur ${OR.n} corrigée(s) et expliquée(s).`:nPts?`<b>Viens me voir pour le retour !</b> ${uq2Guided(h) ? `Je te montre où ${nPts>1?'sont tes '+nPts+' erreurs':'est ton erreur'} : tu essaies de ${nPts>1?'les':'la'} corriger, puis je te pose mes questions, comme à l'oral.` : `Il reste <b>${nPts} erreur${nPts>1?'s':''}</b> dans ton travail. Comme à l'oral : tu ${nPts>1?'les':'la'} repères, tu ${nPts>1?'les':'la'} corriges, puis tu réponds à mes questions.`}`:`<b>Aucune erreur dans la grille.</b> Tu peux quand même revoir ton travail avec moi.`}</div><button class="btn b-g" onclick="uq2Oral(${i})">🗣️ ${OR?'Revoir les explications de Marc':h.oral?'Reprendre le retour avec Marc':'Commencer le retour avec Marc'}</button></div>`:''}${calcRem}
+   <p class="hint2">Compétence acquise : au moins 2 indicateurs acquis sur 3. « Après l'oral » : un indicateur non acquis à l'écrit devient acquis si, avec Marc, tu corriges toi-même tes erreurs (avant qu'il n'inscrive la réponse) <b>et</b> tu sais les expliquer avec tes mots. Dans l'application, c'est toi qui le dis ; le jour de l'oral, c'est ton professeur qui en juge.${OR?'':' La colonne se remplit après le retour avec Marc.'}</p>
+   ${h.ans?`<div class="orcall">${marcAv(46)}<div>${OR?(OR.fx?`<b>Correction avec Marc terminée.</b>${OR.n?` Erreurs de la grille corrigées par toi et expliquées : ${OR.nOk} sur ${OR.n}.`:''}`:`<b>Retour avec Marc terminé</b> : ${OR.nOk} erreur(s) sur ${OR.n} corrigée(s) et expliquée(s).`):nErr?(cx?`<b>${h.oral&&h.oral.fx?'Ta correction n\'est pas terminée.':'Viens corriger ta copie avec moi !'}</b> J'ai entouré en rouge <b>${nErr} case${nErr>1?'s':''}</b> dans ta copie. Tu ${nErr>1?'les':'la'} corriges avec mes pistes, puis tu réponds à mes questions, comme à l'oral.`:`<b>Viens me voir pour le retour !</b> ${nPts>1?'Tes '+nPts+' erreurs sont entourées':'Ton erreur est entourée'} en rouge dans ton travail : tu ${nPts>1?'les':'la'} corriges, puis tu réponds à mes questions, comme à l'oral.`):`<b>Aucune erreur${cx?'':' dans la grille'}.</b> Tu peux quand même revoir ton travail avec moi.`}</div><button class="btn b-g" onclick="uq2Oral(${i})">🗣️ ${OR?(OR.fx&&!OR.n?'Revoir ma copie corrigée':'Revoir les explications de Marc'):cx&&nErr?(h.oral&&h.oral.fx?'Reprendre la correction avec Marc':'Corriger ma copie avec Marc'):h.oral?'Reprendre le retour avec Marc':'Commencer le retour avec Marc'}</button></div>`:''}${calcRem}
    ${bonusHtml}${h.bm&&!UQP?'<p class="hint2">🎓 Épreuve en conditions d\'examen : <b>+1 étoile Papyrus</b>.</p>':''}
-   ${(OR||!nPts)?uq2NextBox(h):''}
-   ${blind?`<div class="fb info" style="margin-top:12px">🔒 <b>Le détail de la correction et le corrigé s'afficheront après le retour avec Marc.</b> À l'oral, tu n'auras pas le corrigé : c'est à toi de repérer tes erreurs, de les corriger et de les expliquer.</div>`:`<h3 style="margin-top:12px">🔎 Le détail, tâche par tâche</h3>${det}`}
+   ${(OR||!nErr)?uq2NextBox(h):''}
+   ${blind?`<div class="fb info" style="margin-top:12px">🔒 <b>Le détail de la correction et le corrigé s'afficheront après la correction avec Marc.</b> Essaie d'abord de corriger toi-même, avec ses pistes : à l'oral, tu n'auras pas le corrigé.</div>`:`<h3 style="margin-top:12px">🔎 Le détail, tâche par tâche</h3>${det}`}
    <div class="actions noprint" style="margin-top:14px"><button class="btn b-s" onclick="uq2ShowCopy(${i},false)">🧾 Ma copie</button>${blind?'':`<button class="btn b-s" onclick="uq2ShowCopy(${i},true)">✅ Le corrigé</button>`}<button class="btn b-s" onclick="window.print()">🖨 Imprimer</button></div>
 </div>`;
   window.scrollTo({top:0});
@@ -4809,19 +4825,24 @@ function uq2Expl(p, s, x){
 }
 
 /* ---------- état du retour (enregistré dans l'historique) ---------- */
-function uq2OralGet(i){ const h=uq2Get().hist[i]; return (h&&h.oral)||{phase:(h&&uq2Guided(h))?1:0, sel:{}, cor:{}, src:{}, exp:{}, seen:{}}; }   // v46.4 : temps 0 = l'élève repère
+/* V46.13 (demande de l'enseignant, 15/12/2026) : le temps « Tu repères » (V46.4) est supprimé. Dès que Marc a corrigé, l'élève voit ses erreurs en rouge.
+   Un retour commencé avec la V46.12 et pas terminé repart dans la nouvelle correction ; un retour terminé (phase 2) reste tel quel. */
+function uq2OralGet(i){ const h=uq2Get().hist[i], fresh=()=>({phase:1, sel:{}, cor:{}, src:{}, exp:{}, seen:{}}); let o=(h&&h.oral)||fresh();
+  if(h && !uq2Guided(h) && o.phase<2 && !o.fx){ if(uq2IsPaper(h)) o=fresh(); else if(o.phase===0){ o.phase=1; o.sel={}; delete o.spot; } }
+  return o; }
 function uq2OralSet(i, o){ const st=uq2Get(); if(!st.hist[i]) return; st.hist[i].oral=o; uq2Set(st); }
 function uq2OralCtx(i){
   const h=uq2Get().hist[i]; if(!h||!h.ans) return null;
   const s=uq2Gen(h.code, h.gen||1), envs=h.mode==='exam'?[1,2,3]:[h.env];
-  UQ2_AR=h.ar||1; ORTHO_CTX=(h.amen||[]).includes('ortho');
+  UQP=uq2IsPaper(h); UQ2_AR=h.ar||1; ORTHO_CTX=(h.amen||[]).includes('ortho');   // V46.13 : UQP fixé ici aussi (la correction peut s'ouvrir sans passer par l'écran de résultat)
   const {G,P}=uq2Points(s, h.ans, envs);
   return {h, s, x:solve(s), envs, G, P};
 }
 /* Après l'oral : un indicateur non acquis devient acquis si le critère est atteint avec les erreurs corrigées ET justifiées */
 function uq2OralEval(ctx, o){
   const {s, h, envs, G, P}=ctx, ok={}, ind={};
-  P.forEach(p=>{ ok[p.id] = (!o.spot || o.spot[p.id]!==false) && uq2PtCheck(p, s, h.ans, envs, o.cor[p.id]) && (o.exp ? o.exp[p.id]===true : p.src.includes(o.src[p.id])); });   // v46.4 : repérée ET corrigée ET expliquée
+  const stu = o.fx ? uq2CorStu(ctx, o) : null;   // V46.13 : correction dans la copie → l'erreur compte si l'élève l'a corrigée lui-même (avant que Marc n'inscrive la réponse) ET expliquée
+  P.forEach(p=>{ ok[p.id] = stu ? (!!stu[p.id] && !!o.exp && o.exp[p.id]===true) : ((!o.spot || o.spot[p.id]!==false) && uq2PtCheck(p, s, h.ans, envs, o.cor[p.id]) && (o.exp ? o.exp[p.id]===true : p.src.includes(o.src[p.id]))); });   // v46.4 : repérée ET corrigée ET expliquée
   Object.keys(G).forEach(id=>{
     if(G[id].ok){ ind[id]=true; return; }
     if(id==='i8'){ ind[id]=!!ok['i8:all']; return; }
@@ -4829,7 +4850,7 @@ function uq2OralEval(ctx, o){
     const k=D.filter((d,j)=>d[1] || ok[id+':'+G[id].det.indexOf(d)]).length;
     ind[id]= k>=uq2Need(id, tot, s);
   });
-  return {ok, ind};
+  return {ok, ind, stu};
 }
 
 /* ---------- l'écran du retour avec Marc ---------- */
@@ -4841,8 +4862,10 @@ function uq2OralCells(ctx){
   return has;
 }
 function uq2Oral(i, step, keepY){
+  leaveScreens();   // (enregistre d'abord une correction en cours)
   const ctx=uq2OralCtx(i); if(!ctx){ uq2Result(i,false); return; }
-  leaveScreens(); uq2Leave(); FARDE_PAPER=true; document.body.classList.add('uq2mode');
+  if(uq2CorOn(ctx.h, uq2OralGet(i))) return uq2Cor(i, step);   // V46.13 : épreuve « comme sur papier » → correction dans la copie, erreurs en rouge
+  uq2Leave(); FARDE_PAPER=true; document.body.classList.add('uq2mode');
   crumb([['Résultat','uq2Review('+i+')'],['Retour avec Marc']]);
   const {h, s, x, envs, P}=ctx, o=uq2OralGet(i), ph=o.phase;
   const steps=envs.flatMap(e=>UQ2_ENV_STEPS[e]);
@@ -4859,25 +4882,28 @@ function uq2Oral(i, step, keepY){
   const intro = ph===0
     ? `<b>Temps 1 – Tu repères.</b> Il y a <b>${nAll} erreur${nAll>1?'s':''}</b> à trouver dans ton travail ; les onglets te disent combien à chaque étape. <b>Clique sur les cases que tu penses fausses.</b> Je ne te dis pas encore lesquelles : à l'oral, c'est toi qui repères.`
     : ph===1
-    ? (P.length ? `<b>Temps 2 – Tu corriges.</b> ${o.spot?`Tu avais repéré <b>${nSpot} erreur${nSpot>1?'s':''} sur ${nToSpot}</b>. `:''}Les ${P.length} erreurs sont maintenant entourées en rouge. Pour chacune : <b>corrige ta réponse</b>. Je ne te donne pas encore la solution : essaie d'abord ! Ensuite, je te poserai une question sur chaque erreur, comme à l'oral.` : `Je n'ai trouvé <b>aucune erreur</b> dans la grille. Bravo ! Il n'y a rien à corriger.`)
-    : `<b>Temps 3 – Je te questionne, comme à l'oral.</b> Pour chaque erreur : réponds à ma question <b>à voix haute</b>, puis regarde ma réponse et dis-moi si tu avais dit l'essentiel. ${P.length?`${o.spot?'Repérées, corrigées':'Corrigées'} et expliquées : <b>${Object.values(E.ok).filter(Boolean).length} / ${P.length}</b>.`:''}`;
+    ? (P.length ? `<b>Temps ${o.spot?2:1} – Tu corriges.</b> ${o.spot?`Tu avais repéré <b>${nSpot} erreur${nSpot>1?'s':''} sur ${nToSpot}</b>. `:''}Les ${P.length} erreurs sont maintenant entourées en rouge. Pour chacune : <b>corrige ta réponse</b>. Je ne te donne pas encore la solution : essaie d'abord ! Ensuite, je te poserai une question sur chaque erreur, comme à l'oral.` : `Je n'ai trouvé <b>aucune erreur</b> dans la grille. Bravo ! Il n'y a rien à corriger.`)
+    : `<b>Temps ${o.spot?3:2} – Je te questionne, comme à l'oral.</b> ${P.length?`Pour chaque erreur${o.fx?' de la grille':''} : réponds à ma question <b>à voix haute</b>, puis regarde ma réponse et dis-moi si tu avais dit l'essentiel. ${o.spot?'Repérées, corrigées':o.fx?'Corrigées par toi':'Corrigées'} et expliquées : <b>${Object.values(E.ok).filter(Boolean).length} / ${P.length}</b>.`:'Je n\'ai pas de question : aucune erreur dans la grille.'}`;
   const bubbles = ph===0 ? '<div id="orspot"></div>' : PS.length ? PS.map(p=>uq2OralBubble(p, ctx, o, E)).join('') : `<div class="orb ok">${marcAv(34)}<div>Rien à corriger à cette étape. 👍</div></div>`;
-  const UQR0=UQR; UQR={A:h.ans, ro:true}; let copy=''; try{ copy=uq2StepCore(step, s, x); } finally { UQR=UQR0; }
+  const UQR0=UQR; UQR={A:(ph===2&&o.fx)?o.fx.A:h.ans, ro:true}; let copy=''; try{ copy=uq2StepCore(step, s, x); } finally { UQR=UQR0; }   // V46.13 : après la correction dans la copie, on relit la copie corrigée
   const nav = `<div class="actions" style="margin-top:12px">${idx>0?`<button class="btn b-s" onclick="uq2OralSave();uq2Oral(${i},${steps[idx-1]})">← Étape ${steps[idx-1]}</button>`:''}${idx<steps.length-1?`<button class="btn b-b" onclick="uq2OralSave();uq2Oral(${i},${steps[idx+1]})">Étape ${steps[idx+1]} →</button>`:''}
     ${ph===0?`<button class="btn b-g" onclick="uq2OralSpotAsk(${i})">✅ J'ai repéré : Marc me montre</button>`:ph===1?`<button class="btn b-g" onclick="uq2OralAskDone(${i})">✅ J'ai fini : Marc me questionne</button>`:`<button class="btn b-g" onclick="uq2Review(${i})">📋 Voir ma grille « après l'oral »</button>`}</div>`;
-  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="uq2OralSave();uq2Review(${i})">← Résultat</button><h2 style="margin:0">🗣️ Retour avec Marc – <span class="mono">${esc(h.code)}</span></h2></div>
+  $('app').innerHTML=`<div class="card"><div class="ch-top"><button class="btn b-s" onclick="uq2OralSave();uq2Review(${i})">← Résultat</button><h2 style="margin:0">🗣️ ${ph===2&&o.fx?'Les questions de Marc':'Retour avec Marc'} – <span class="mono">${esc(h.code)}</span></h2></div>
     <div class="orph">${o.spot||ph===0?`<span class="${ph===0?'on':'done'}">1. Tu repères</span><span>→</span>`:''}<span class="${ph===1?'on':ph===2?'done':''}">${o.spot||ph===0?'2':'1'}. Tu corriges</span><span>→</span><span class="${ph===2?'on':''}">${o.spot||ph===0?'3':'2'}. Marc te questionne, tu expliques</span></div>
     <div class="marcsay" style="margin:8px 0">${marcAv(56)}<div class="bub">${intro}</div></div>
     <div class="ortabs">${tabs}</div>
-    <div class="orgrid"><div class="orcopy"><div class="panelT">🧾 Ta production – étape ${step} : ${esc(UQ2_STEPS[step].t)}</div><div class="uqcopy${ph===0?' cpcopy':''}" id="orcopy">${copy}</div></div>
+    <div class="orgrid"><div class="orcopy"><div class="panelT">🧾 ${ph===2&&o.fx?'Ta copie corrigée':'Ta production'} – étape ${step} : ${esc(UQ2_STEPS[step].t)}${ph===2&&o.fx?' <span class="hint2" style="font-weight:400">(vert : corrigé par toi ; bleu : réponse inscrite par Marc)</span>':''}</div><div class="uqcopy${ph===0?' cpcopy':''}" id="orcopy">${copy}</div></div>
      <div class="ormarc"><div class="panelT">🧑‍💼 Marc ${ph===0?'t\'écoute':ph===1?'te montre où regarder':'te questionne'}</div>${bubbles}</div></div>${nav}</div>`;
   if(ph===0){   // temps 1 : rien n'est entouré ; l'élève clique sur les cases qu'il pense fausses
     document.querySelectorAll('#orcopy [data-ro]').forEach(el=>{ el.classList.add('cpcell'); el.addEventListener('click',()=>uq2OralPick(el.dataset.ro)); });
     uq2OralSpotPaint();
   } else {
     // cases en erreur : entourées et numérotées dans la copie
+    /* V46.13 : après la correction dans la copie, on relit la copie corrigée – bleu = réponse inscrite par Marc, vert = case corrigée par l'élève (toutes les cases, pas seulement celles de la grille) */
+    if(ph===2 && o.fx){ const mkAll=Object.assign({}, ...Object.values(o.fx.st||{}).map(f=>f.mk||{}));
+      document.querySelectorAll('#orcopy [data-ro]').forEach(el=>{ const k=el.dataset.ro; if(mkAll[k]) el.classList.add('fxmarc'); else if(String(o.fx.A[k]??'')!==String(h.ans[k]??'')) el.classList.add('fxok'); }); }
     PS.forEach(p=>p.keys.forEach((k,m)=>{ const el=document.querySelector(`#orcopy [data-ro="${k}"]`); if(!el) return;
-      el.classList.add('orerr'); if(E && E.ok[p.id]) el.classList.add('orfix');
+      if(!(ph===2 && o.fx)){ el.classList.add('orerr'); if(E && E.ok[p.id]) el.classList.add('orfix'); }
       if(m===0 || !p.keys.slice(0,m).some(k2=>document.querySelector(`#orcopy [data-ro="${k2}"]`))) el.insertAdjacentHTML('beforebegin',`<span class="ornum">${p.n}</span>`); }));
     // cases que l'élève avait choisies à tort : en gris
     const bad=((o.sel||{})[step]||[]).filter(k=>!PS.some(p=>p.keys.includes(k)));
@@ -4944,13 +4970,13 @@ function uq2OralBubble(p, ctx, o, E){
   if(ph1) return `<div class="orb"><span class="ornum">${p.n}</span><div><div class="orq">${marcAv(28)} <b>${esc(p.lab)}</b> ${spTag}: ${o.spot&&o.spot[p.id]===false?'tu ne l\'avais pas vue. Regarde bien cette case : il y a une erreur.':'regarde bien cette case. Il y a une erreur.'}</div>${fields}</div></div>`;
   /* v46.2 : temps 2 = la question de Marc (comme à l'oral), la réponse à voix haute, puis la réponse de Marc et l'auto-évaluation */
   const old=!o.exp;   // retour terminé avant la v46.2 : jugé sur la source choisie dans la farde
-  const cOk=uq2PtCheck(p, s, h.ans, ctx.envs, o.cor[p.id]), ex = old ? (p.src.includes(o.src[p.id])?true:undefined) : o.exp[p.id], seen = old || !!(o.seen&&o.seen[p.id]);
+  const cOk = o.fx ? !!(E.stu && E.stu[p.id]) : uq2PtCheck(p, s, h.ans, ctx.envs, o.cor[p.id]), ex = old ? (p.src.includes(o.src[p.id])?true:undefined) : o.exp[p.id], seen = old || !!(o.seen&&o.seen[p.id]);
   const show=(t,v)=>{ const L={mode:[['livraison','Livraison chez le client'],['retrait','Retrait au magasin']],question:UQ2_QOPT,ctl:[['i','Oui, identique'],['e','Non, écart']]}[t]; const o2=L&&L.find(o=>o[0]===v); return o2?o2[1]:(t==='date'&&parseD(v)?fmtD(parseD(v)):v); };
   const yourCor = Object.keys(cor).length ? p.inp.map(([k,t])=>show(t,cor[k])).filter(v=>String(v??'').trim()!=='').map(v=>esc(String(v))).join(' • ') : '';
   const Q=(ctx.QM||(ctx.QM=oralQAll(ctx.P, s, h.code)))[p.id] || oralQ(oralKey(p), s, h.code);
-  const verdict = cOk&&ex===true ? '<span class="orv ok">✅ Corrigé et expliqué</span>' : cOk ? `<span class="orv mid">🟡 Bien corrigé${ex===false?' – explication à revoir':''}</span>` : ex===true ? '<span class="orv mid">🟡 Bien expliqué, mais la correction n\'est pas encore juste</span>' : '<span class="orv ko">❌ Pas encore corrigé</span>';
+  const verdict = cOk&&ex===true ? '<span class="orv ok">✅ Corrigé et expliqué</span>' : cOk ? `<span class="orv mid">🟡 Bien corrigé${ex===false?' – explication à revoir':''}</span>` : o.fx ? (ex===true ? '<span class="orv mid">🟡 Bien expliqué – la réponse, c\'est Marc qui l\'a inscrite</span>' : '<span class="orv ko">✍️ Réponse inscrite par Marc</span>') : ex===true ? '<span class="orv mid">🟡 Bien expliqué, mais la correction n\'est pas encore juste</span>' : '<span class="orv ko">❌ Pas encore corrigé</span>';
   return `<div class="orb ${cOk&&ex===true?'ok':''}"><span class="ornum">${p.n}</span><div style="flex:1"><div class="orq"><b>${esc(p.lab)}</b> ${spTag}${verdict}</div>
-    <div class="orme">À l'écrit : <i>${esc(p.yours||'—')}</i>${yourCor?`<br>Ta correction : <i>${yourCor.slice(0,300)}</i>`:''}</div>
+    <div class="orme">À l'écrit : <i>${esc(p.yours||'—')}</i>${o.fx?`<br>Correction : ${cOk?'✅ faite par toi':'✍️ réponse inscrite par Marc, après tes 2 essais'}`:yourCor?`<br>Ta correction : <i>${yourCor.slice(0,300)}</i>`:''}</div>
     <div class="orask">🗣️ <b>Marc te demande :</b> « ${esc(Q.q)} »</div>
     ${seen ? `<div class="orex">${marcAv(28)}<div>${oralLead(Q)}${uq2Expl(p, s, x)}${oralTL(oralKey(p), s, x)}${oralDefs(Q)}<div class="orsrc">📁 Dans ta farde : ${p.src.map(uq2SrcLab).map(esc).join(' ou ')}</div></div></div>
       ${old?'':`<div class="orself"><span>Avais-tu dit l'essentiel, avec tes mots ?</span><button class="btn b-s ${ex===true?'yes':''}" onclick="uq2OralMark(${ORAL.i},'${p.id}',true)">✅ Oui</button><button class="btn b-s ${ex===false?'no':''}" onclick="uq2OralMark(${ORAL.i},'${p.id}',false)">🔁 Pas encore</button></div>`}`
@@ -4979,6 +5005,7 @@ function uq2OralDone(i){
   o.phase=2; o.d=new Date().toISOString(); o.ind=E.ind; o.nOk=Object.values(E.ok).filter(Boolean).length; o.n=ctx.P.length;
   uq2OralSet(i,o);
   const st=uq2Get(); if(st.hist[i] && st.hist[i].mode==='exam'){ st.hist[i].resO=uq2Decide(ctx.G, Object.fromEntries(Object.entries(E.ind).filter(([,v])=>v))); uq2Set(st); }
+  if(o.fx && !ctx.P.length) return uq2Review(i);   // V46.13 : aucune erreur dans la grille → pas de question, la grille s'affiche
   uq2Oral(i, (ctx.P[0]&&ctx.P[0].step)||undefined);
 }
 
@@ -5258,22 +5285,163 @@ function uq2FixCheck(){
 /* repère les cases de la correction dans le document et affiche les pistes de Marc */
 function uq2FixPaint(cur, k){
   const f=cur.fix, ph1=f.ph===1, I=uq2FixItems(cur,[k]), sel=key=>document.querySelector(`#form [data-u="${key}"]`)||document.querySelector(`#form [data-ro="${key}"]`);
+  /* V46.13 : dans la correction d'un travail remis, les couleurs suivent la dernière vérification, pas la frappe en cours : une case ne passe au vert qu'après « Vérifier » */
+  if(cur.cx && ph1) I.forEach(o=>{ o.ok = !f.first[o.id] || !!f.when[o.id]; });
   const show=I.filter(o=>ph1 ? (!o.ok || f.first[o.id]) : (f.first[o.id] || f.marc[o.id]));
   const pos=o=>{ const el=o.k.map(sel).find(Boolean); return el?el:null; };
   show.sort((a,b)=>{ const ea=pos(a), eb=pos(b); if(!ea||!eb) return ea?-1:1; return ea.compareDocumentPosition(eb)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1; });
   show.forEach((o,n)=>{ o.n=n+1; const cls=f.marc[o.id]?'fxmarc':o.ok?'fxok':'fxbad'; let first=true;
-    o.k.forEach(key=>{ const el=sel(key); if(!el) return; el.classList.add(cls); if(first){ el.insertAdjacentHTML('beforebegin',`<span class="ornum fxn ${cls}" data-fxn="${n+1}">${n+1}</span>`); first=false; } }); });
+    o.k.forEach(key=>{ const el=sel(key); if(!el) return;
+      /* V46.13 : une case encore fausse reste rouge, même si une autre remarque sur la même case est réglée ; la case renvoie à sa piste (data-fxi) */
+      if(cls==='fxbad'){ el.classList.remove('fxok','fxmarc'); el.classList.add(cls); el.dataset.fxi=n+1; } else if(!el.classList.contains('fxbad')){ el.classList.add(cls); if(!el.dataset.fxi) el.dataset.fxi=n+1; }
+      if(first){ el.insertAdjacentHTML('beforebegin',`<span class="ornum fxn ${cls}" data-fxn="${n+1}">${cur.cx&&cls==='fxok'?'✓ ':''}${n+1}</span>`); first=false; } }); });
   const nBad=show.filter(o=>!o.ok).length, other=f.steps.filter(j=>j!==k);
   const row=o=>{ const st=f.marc[o.id]?'marc':o.ok?'ok':'bad', tried=f.tries>0;
     const txt = !ph1 ? (f.marc[o.id] ? `✍️ <b>Marc a inscrit la réponse :</b> ${esc(o.exp)}<div class="fxex">${o.ex}</div>` : `✅ Corrigé${f.when[o.id]?' (essai '+f.when[o.id]+')':''}. <span class="fxex">${o.ex}</span>`)
       : o.ok ? `✅ Corrigé${f.when[o.id]?' (essai '+f.when[o.id]+')':''}` : `💡 ${tried&&f.first[o.id]?o.h2:o.h1}`;
-    return `<li class="fx-${st}" onclick="uq2FixGoTo(${o.n})"><span class="ornum">${o.n}</span><div><b>${esc(o.lab)}</b><br>${txt}${!ph1&&o.src?`<div class="orsrc">📁 ${esc(o.src)}</div>`:''}</div></li>`; };
+    return `<li class="fx-${st}" data-fxli="${o.n}" onclick="uq2FixGoTo(${o.n})"><span class="ornum">${o.n}</span><div><b>${esc(o.lab)}</b><br>${txt}${!ph1&&o.src?`<div class="orsrc">📁 ${esc(o.src)}</div>`:''}</div></li>`; };
   const head = ph1
-    ? (nBad ? `<b>${f.tries===0?'J\'ai entouré':'Il reste'} ${nBad} case${nBad>1?'s':''} à revoir.</b> Corrige-les directement dans ton document, avec mes pistes. ${f.tries===0?`Tu as ${UQ2_FIX_TRIES} essais.`:'Dernier essai : ensuite, je t\'explique.'}` : `<b>Tout est juste sur cette étape.</b>${other.length?' Regarde l\'autre étape.':''}`)
-    : f.perfect ? '<b>Aucune erreur : bravo !</b> Tu peux continuer.'
-    : `<b>Correction terminée.</b> ${show.filter(o=>!f.marc[o.id]).length} case(s) corrigée(s) par toi, ${show.filter(o=>f.marc[o.id]).length} par moi (en bleu). La suite repart sur des données justes.`;
+    ? (nBad ? `<b>${f.tries===0?'J\'ai entouré en rouge':'Il reste'} ${nBad} case${nBad>1?'s':''} à revoir.</b> ${nBad>1?'Corrige-les':'Corrige-la'} directement dans ${cur.cx?'ta copie':'ton document'}, avec mes pistes. ${f.tries===0?`Tu as ${UQ2_FIX_TRIES} essais.`:'Dernier essai : ensuite, j\'inscris les réponses et je t\'explique.'}${cur.cx?' <span class="hint2">Clique sur une case rouge : sa piste se surligne ici.</span>':''}` : `<b>Tout est juste sur cette étape.</b>${cur.cx?' Clique sur « Vérifier ».':other.length?' Regarde l\'autre étape.':''}`)
+    : f.perfect ? (cur.cx?'<b>Aucune erreur à cette étape : bravo !</b>':'<b>Aucune erreur : bravo !</b> Tu peux continuer.')
+    : `<b>Correction terminée.</b> ${show.filter(o=>!f.marc[o.id]).length} case(s) corrigée(s) par toi, ${show.filter(o=>f.marc[o.id]).length} par moi (en bleu). ${cur.cx?'Lis mes explications, puis continue.':'La suite repart sur des données justes.'}`;
   const tabs = other.length ? `<div class="fxtabs">${f.steps.map(j=>`<button class="ortab ${j===k?'on':''}" onclick="uq2Go(${j})">Étape ${j}</button>`).join('')}</div>` : '';
   $('form').insertAdjacentHTML('beforebegin', `<div class="fxpanel"><div class="fxhead">${marcAv(40)}<div>${head}</div></div>${tabs}${show.length?`<ol class="fxlist">${show.map(row).join('')}</ol>`:''}</div>`);
+  { const fm=$('form'); if(fm && !fm.dataset.fxf){ fm.dataset.fxf='1'; fm.addEventListener('focusin', ev=>{ const el=ev.target.closest ? ev.target.closest('[data-fxi]') : null; uq2FixHi(el?el.dataset.fxi:null); }); } }   // V46.13 : la piste de la case où l'on écrit se surligne dans le panneau
+}
+function uq2FixHi(n){
+  const pan=document.querySelector('.fxpanel'); if(!pan) return;
+  pan.querySelectorAll('.fxlist li.cur').forEach(li=>li.classList.remove('cur')); if(n==null) return;
+  const li=pan.querySelector(`.fxlist li[data-fxli="${n}"]`); if(!li) return;
+  li.classList.add('cur'); pan.scrollTop=Math.max(0, li.offsetTop - (pan.clientHeight - li.offsetHeight)/2);
+}
+/* =====================================================================
+   V46.13 – CORRECTION AVEC MARC DANS LA COPIE, DÈS LA REMISE (demande de l'enseignant, 15/12/2026)
+   Pour « M'entraîner sur une enveloppe » et « Examen blanc » (épreuves « comme sur papier »).
+   Avant (V46.4 à V46.12) : l'élève devait d'abord retrouver ses erreurs dans une copie où rien n'était marqué (temps « Tu repères »).
+   Maintenant : dès que Marc a corrigé, l'élève voit sa copie ; TOUTES les cases fausses sont entourées en rouge et numérotées
+   (cases de la grille, cases hors grille, calculs détaillés : les cases de uq2Cells). Puis, étape par étape :
+     1. Marc donne une piste par case rouge ; l'élève corrige dans sa copie et clique sur « Vérifier » (2 essais par étape) :
+        une case juste passe au vert, une case encore fausse reçoit une piste plus précise ;
+     2. après le 2e essai, Marc inscrit la bonne réponse (en bleu) et l'explique ;
+     3. quand toutes les étapes sont corrigées : les questions de Marc, comme à l'oral (inchangé : une question par erreur de la grille).
+   « Après l'oral » : une erreur de la grille compte si l'élève l'a corrigée lui-même (essai 1 ou 2) ET expliquée (uq2CorStu, uq2OralEval).
+   État : h.oral = {phase:1 (correction) | 2 (questions), fx:{A:copie de travail, st:{étape:{tries, ph, perfect, first, when, marc, mk, was, n0}}}, exp, seen, ind, nOk, n}
+          was = ce que l'élève avait écrit dans les cases où Marc a inscrit la réponse.
+   La copie remise (h.ans) et la note à l'écrit (h.ind, h.res) ne changent jamais. Rien n'est recopié d'une étape à l'autre pendant la correction.
+   Mécanique : celle de la correction sur place de la v43.49 (uq2FixItems, uq2FixPaint), appliquée à un travail remis.
+   Épreuve passée hors « comme sur papier » (réglage du professeur) : ancien retour, sans le temps « Tu repères » (les erreurs de la grille sont entourées en rouge).
+   Pour revenir à la V46.12 : uq2CorOn renvoie false et uq2OralGet repart de phase:0 ; retirer la ligne « V46.13 » de uq2Finish et le bloc « V46.13 » de goHome.
+   ===================================================================== */
+let UQC={i:null, k:null, o:null, t:null, id:''}, UQC_LAST=0;
+/* un double-clic sur « Vérifier » ne doit pas consommer deux essais, ni faire sauter les explications de Marc : un second clic dans la seconde qui suit est ignoré */
+const uq2CorFast = () => Date.now()-UQC_LAST < 900;
+const uq2CorOn = (h, o) => !!h && !!h.ans && !uq2Guided(h) && uq2IsPaper(h) && !!o && o.phase===1;
+const uq2CorTodo = h => !!h && !!h.ans && !uq2Guided(h) && uq2IsPaper(h) && (!h.oral || h.oral.phase<2) && uq2CorCount(h)>0;   // une copie « comme sur papier » qui a des erreurs et dont la correction n'est pas finie
+const uq2CorSteps = h => (h.mode==='exam'?[1,2,3]:[h.env]).flatMap(e=>UQ2_ENV_STEPS[e]);
+const uq2CorSess = (h, o, k) => ({cx:1, code:h.code, gen:h.gen||1, ar:h.ar||1, amen:h.amen||[], pp:1, mode:h.mode, env:h.env, ans:o.fx.A, fix:k!=null?o.fx.st[k]:null});
+/* nombre de cases fausses dans la copie remise */
+function uq2CorCount(h){
+  if(!h || !h.ans) return 0;
+  const s=uq2Gen(h.code, h.gen||1), x=solve(s), P0=UQP, A0=UQ2_AR, O0=ORTHO_CTX;
+  UQP=uq2IsPaper(h); UQ2_AR=h.ar||1; ORTHO_CTX=(h.amen||[]).includes('ortho');
+  try{ return uq2CorSteps(h).reduce((a,k)=>a+uq2Cells(k, s, x, h.ans).filter(c=>!c.ok).length, 0); } finally { UQP=P0; UQ2_AR=A0; ORTHO_CTX=O0; }
+}
+function uq2CorInit(h, o){
+  if(o.fx) return false;
+  o.fx={A:Object.assign({}, h.ans), st:{}};
+  const c=uq2CorSess(h, o, null);
+  uq2CorSteps(h).forEach(k=>{ const bad=uq2FixItems(c,[k]).filter(z=>!z.ok);
+    o.fx.st[k]={steps:[k], tab:k, tries:0, ph:bad.length?1:2, perfect:!bad.length, first:Object.fromEntries(bad.map(z=>[z.id,1])), when:{}, marc:{}, mk:{}, fin:[], was:{}, n0:bad.length}; });
+  return true;
+}
+function uq2Cor(i, k){
+  const spy=$('spr')?$('spr').scrollTop:0, spl=$('spl')?$('spl').scrollTop:0, spk=SPLIT.key;
+  leaveScreens();   // enregistre d'abord ce qui vient d'être tapé (uq2Leave → uq2CorSaveNow)
+  const ctx=uq2OralCtx(i); if(!ctx){ uq2Result(i,false); return; }
+  const {h, s, x, G, P}=ctx, o=uq2OralGet(i);
+  if(!uq2CorOn(h, o)){ uq2Oral(i); return; }
+  FARDE_PAPER=true; document.body.classList.add('uq2mode');
+  crumb([['Résultat','uq2CorQuit()'],['Correction avec Marc']]);
+  UQP=true; UQ.s=s; UQ.x=x;
+  if(uq2CorInit(h, o)) uq2OralSet(i, o);
+  const steps=uq2CorSteps(h), F=o.fx.st, bad={};
+  steps.forEach(j=>{ bad[j] = F[j].ph===1 ? Object.keys(F[j].first).filter(id=>!F[j].when[id]).length : 0; });   // cases encore rouges après la dernière vérification
+  if(k==null || !steps.includes(k)) k = steps.find(j=>F[j].ph===1) ?? steps[0];
+  const f=F[k], c=uq2CorSess(h, o, k), ro=f.ph===2, next=steps.find(j=>F[j].ph===1 && j!==k);
+  UQC={i, k, o, t:null, id:h.code+'|'+h.d};
+  UQR={A:o.fx.A, ro};
+  const nI=Object.keys(G).length, okI=Object.values(G).filter(g=>g.ok).length, nLeft=steps.reduce((a,j)=>a+bad[j],0);
+  const autoK=Object.keys(h.auto||{}), note = autoK.length && steps.every(j=>!F[j].tries) ? `<div class="fb bad" style="margin:8px 0">⏰ Heure limite dépassée : enveloppe${autoK.length>1?'s':''} ${autoK.join(', ')} remise${autoK.length>1?'s':''} automatiquement, en l'état.</div>` : '';
+  const tabs=steps.map(j=>{ const S=UQ2_STEPS[j], d=F[j].ph===2;
+    return `<button type="button" role="tab" aria-selected="${j===k}" class="sttab ${j===k?'on':''} ${d?'done':''}" onclick="uq2CorGo(${j})" title="Étape ${j} – ${esc(S.t)} : ${d?(F[j].perfect?'aucune erreur':'corrigée'):bad[j]+' case(s) à corriger'}"><b>${j}</b><span>${esc(S.t)}</span>${d?'<em class="stn ok" aria-label="corrigée">✓</em>':`<em class="stn" aria-label="${bad[j]} à corriger">${bad[j]}</em>`}</button>`; }).join('');
+  const main = !ro ? `<button class="btn b-g" onclick="uq2CorCheck()"><span>🔎 Vérifier<span class="lb"> mes corrections</span> (essai ${f.tries+1} / ${UQ2_FIX_TRIES})</span></button>`
+    : next!=null ? `<button class="btn b-g" onclick="uq2CorGo(${next})">Étape ${next} : ${bad[next]} case${bad[next]>1?'s':''} à corriger →</button>`
+    : `<button class="btn b-g" onclick="uq2CorDone()">${P.length?'✅ J\'ai fini : Marc me questionne':'📋 Voir ma grille'}</button>`;
+  const aides = amGet().aides?'<button class="btn b-s" onclick="aideMemoire()" title="Aide-mémoire (aménagement)"><span>📐<span class="lb"> Aide-mémoire</span></span></button><button class="btn b-s" onclick="calOuvr()" title="Calendrier des jours ouvrables (aménagement)"><span>📅<span class="lb"> Jours</span></span></button>':'';
+  $('app').innerHTML=`<div class="uqbar uqcx"><div><b>🗣️ Correction avec Marc</b> <span class="cxh"><span class="hint2">${h.mode==='exam'?'examen blanc':'enveloppe '+h.env}</span> <span class="mono" style="color:var(--mut)">${esc(h.code)}</span></span></div><div class="sttabs" role="tablist" aria-label="Étapes à corriger">${tabs}</div>
+    <div class="uqclock">📋 À l'écrit : <b>${okI} point${okI>1?'s':''} sur ${nI}</b> <span class="uqtot">· ${nLeft?`${nLeft} case${nLeft>1?'s':''} à corriger`:'tout est corrigé'}</span></div>
+    <div class="uqbtns">${aides}${main}<button class="btn b-s" onclick="uq2CorQuit()" title="Voir ta grille. Ta correction est enregistrée : tu pourras la reprendre."><span>📋<span class="lb"> Ma grille</span></span></button></div></div>
+   ${note}
+   <div class="dossier one">
+    <div>
+     <div class="split" id="split" data-cx="1">
+      <div class="spl" id="spl"><div class="panelT">📄 Les documents</div><div class="sptabs" id="sptabs" role="tablist"></div><div id="docs">${uq2StepDocs(s,x,k)}${uq2Mine(c,s,x,k)}</div></div>
+      <div class="spbar" id="spbar" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Largeur des deux volets" title="Glisse cette barre pour régler la taille des deux volets (double-clic : taille de départ)"><button type="button" onclick="splitSwap()" title="Changer la disposition : documents à côté du travail, ou au-dessus" aria-label="Changer la disposition : documents à côté du travail, ou au-dessus">⬓</button></div>
+      <div class="spr work" id="spr"><div class="panelT">✍️ Ta copie – étape ${k} : ${esc(UQ2_STEPS[k].t)}</div><div id="form">${uq2Step(k,s,x)}</div>
+       <div class="actions">${main}</div></div>
+     </div></div></div><button type="button" id="spdock" class="btn b-b" onclick="splitPeek()" title="Ouvrir le document dans une fenêtre, sans quitter ton travail">📄 Documents</button>`;
+  splitInit('c'+k); if(spk==='c'+k){ if($('spr')) $('spr').scrollTop=spy; if($('spl')) $('spl').scrollTop=spl; }
+  uq2FixPaint(c, k);
+  if(!ro) document.querySelectorAll('#form [data-u]').forEach(el=>{ const g=()=>{ o.fx.A[el.dataset.u]=el.value; uq2CorSaveSoon(); }; el.addEventListener('input',g); el.addEventListener('change',g); });
+  markScroll(); window.scrollTo({top:0});
+  /* écran étroit (volets l'un sous l'autre) : on arrive sur la copie et les pistes de Marc, pas sur les documents */
+  setTimeout(()=>{ const sp=$('split'), R=$('spr'); if(sp && R && sp.dataset.cx && sp.classList.contains('stack')) R.scrollIntoView({block:'start'}); }, 220);
+}
+function uq2CorCollect(){ const o=UQC.o; if(!o || !o.fx) return; document.querySelectorAll('#split[data-cx] #form [data-u]').forEach(el=>{ o.fx.A[el.dataset.u]=el.value; }); }
+function uq2CorSaveSoon(){ clearTimeout(UQC.t); UQC.t=setTimeout(()=>uq2CorSaveNow(false),300); }
+/* enregistre la correction affichée (seulement tant que son écran est là : un état plus ancien n'écrase jamais un état plus récent) */
+function uq2CorSaveNow(collect){
+  clearTimeout(UQC.t); UQC.t=null; const o=UQC.o; if(UQC.i==null || !o) return;
+  if(!document.querySelector('#split[data-cx]')){ UQC.o=null; return; }
+  if(collect) uq2CorCollect();
+  const st=uq2Get(), h=st.hist[UQC.i]; if(!h || h.code+'|'+h.d!==UQC.id) return;
+  h.oral=o; uq2Set(st);
+}
+function uq2CorGo(k){ if(uq2CorFast()) return; uq2CorSaveNow(true); const i=UQC.i; UQC.o=null; if(i!=null) uq2Cor(i, k); }
+function uq2CorQuit(){ uq2CorSaveNow(true); const i=UQC.i; UQC.o=null; if(i!=null) uq2Review(i); else goHome(); }
+function uq2CorCheck(){
+  if(uq2CorFast()) return; UQC_LAST=Date.now();
+  uq2CorSaveNow(true);
+  const i=UQC.i, k=UQC.k, o=UQC.o; UQC.o=null; if(i==null || !o || !o.fx) return;
+  const ctx=uq2OralCtx(i), f=o.fx.st[k]; if(!ctx || !f || f.ph!==1){ if(ctx) uq2Cor(i,k); return; }
+  UQP=true; UQ.s=ctx.s; UQ.x=ctx.x;
+  const c=uq2CorSess(ctx.h, o, k), A=o.fx.A;
+  f.tries++;
+  let I=uq2FixItems(c,[k]);
+  I.forEach(z=>{ if(z.ok && f.first[z.id] && !f.when[z.id]) f.when[z.id]=f.tries; if(!z.ok && !f.first[z.id]) f.first[z.id]=1; if(!z.ok) delete f.when[z.id]; });
+  Object.keys(f.first).forEach(id=>{ if(!f.when[id] && !I.some(z=>z.id===id)) f.when[id]=f.tries; });   // une remarque qui n'a plus lieu d'être (ligne en trop effacée, ligne manquante remplie) est réglée
+  let bad=I.filter(z=>!z.ok);
+  if(bad.length && f.tries>=UQ2_FIX_TRIES){   // après le dernier essai, Marc inscrit les bonnes réponses (plusieurs passages : un montant corrigé peut en entraîner un autre)
+    for(let n=0;n<4 && bad.length;n++){ bad.forEach(z=>{ f.marc[z.id]=1; Object.entries(z.fix).forEach(([kk,v])=>{ if(!(kk in f.was)) f.was[kk]=A[kk]??''; A[kk]=v; f.mk[kk]=1; }); }); bad=uq2FixItems(c,[k]).filter(z=>!z.ok); }
+  }
+  if(!bad.length || f.tries>=UQ2_FIX_TRIES) f.ph=2;
+  uq2OralSet(i, o); uq2Cor(i, k);
+}
+/* ce que l'élève a corrigé lui-même : la grille recalculée sur sa copie, sans les réponses inscrites par Marc */
+function uq2CorStu(ctx, o){
+  const {s, h, envs, P}=ctx, A=Object.assign({}, o.fx.A); Object.values(o.fx.st||{}).forEach(f=>Object.assign(A, f.was||{}));
+  const P0=UQP, A0=UQ2_AR, O0=ORTHO_CTX, R={}; UQP=uq2IsPaper(h); UQ2_AR=h.ar||1; ORTHO_CTX=(h.amen||[]).includes('ortho');
+  let G2; try{ G2=uq2Grade(s, A, envs); } finally { UQP=P0; UQ2_AR=A0; ORTHO_CTX=O0; }
+  P.forEach(p=>{ const g=G2[p.ind]; if(!g){ R[p.id]=false; return; }
+    if(p.ind==='i8'){ R[p.id]=g.det.filter(d=>!isHG(d[0])).every(d=>d[1]); return; }
+    const d=(g.det[p.j] && g.det[p.j][0]===p.lab) ? g.det[p.j] : g.det.find(d=>d[0]===p.lab); R[p.id]=!!(d && d[1]); });
+  return R;
+}
+function uq2CorDone(){
+  if(uq2CorFast()) return;
+  uq2CorSaveNow(true); const i=UQC.i; UQC.o=null; if(i==null) return;
+  const o=uq2OralGet(i); if(!o.fx || !Object.values(o.fx.st).every(f=>f.ph===2)){ uq2Cor(i); return; }
+  uq2OralDone(i);
 }
 function uq2FixGoTo(n){ const b=document.querySelector(`#form [data-fxn="${n}"]`); if(!b) return; const el=b.nextElementSibling; (el||b).scrollIntoView({behavior:'smooth', block:'center'}); if(el && el.focus) setTimeout(()=>el.focus(),300); }
 function uq2FixNext(){
@@ -5413,7 +5581,7 @@ showWelcome();
    APPLICATION INSTALLABLE HORS CONNEXION (en ligne : https://…/papyrus/)
    Depuis une clé USB (file://), rien de tout ceci n'est activé : l'application fonctionne comme avant.
    ===================================================================== */
-const APP_VER='46.12'; try{ document.getElementById('appver').textContent=APP_VER; }catch(e){}
+const APP_VER='46.13'; try{ document.getElementById('appver').textContent=APP_VER; }catch(e){}
 (function(){
   const web = /^https?:$/.test(location.protocol);
   if(web){
